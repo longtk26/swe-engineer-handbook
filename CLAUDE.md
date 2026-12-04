@@ -14,6 +14,9 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | `concepts/<track>/NN-<section>/<concept>.md` | One page per concept |
 | `templates/` | `concept.md`, `section.md`, `feature.md`: copy these, never start from a blank page |
 | `docs/features/` | How the handbook works, one page per feature, indexed in `README.md` |
+| `PRODUCT.md`, `DESIGN.md` | Design standard for the website: who it's for and what it can do; tokens and rules for how it looks |
+| `apps/api/` | Go Gin API that reads the Markdown and serves it under `/api/v1` ([F06](docs/features/F06-handbook-website.md)) |
+| `apps/web/` | Next.js website that renders the handbook (F06, W2) |
 | `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json` |
 
 ## Skills
@@ -67,6 +70,6 @@ Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is in
 
 - Conventional Commits: `<type>(<scope>): <summary>`, imperative, lowercase, no period, at most 72 characters.
   - Types: `docs` (handbook content), `feat` (a new handbook feature), `chore`, `fix`, `refactor`.
-  - Scopes: `ai`, `backend`, `frontend`, `devops`, `features`, `templates`, `repo`.
+  - Scopes: `ai`, `backend`, `frontend`, `devops` (content tracks), `features`, `templates`, `repo`, `api` and `web` (the website apps in `apps/`).
   - Example: `docs(ai): draft section 02 how llms work`.
 - One section or one feature per commit. Commit only when the owner asks.
