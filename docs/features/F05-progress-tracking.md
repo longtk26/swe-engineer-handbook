@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| Planned | [F01 Handbook structure](F01-handbook-structure.md), [F03 Review workflow](F03-review-workflow.md) |
+| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F03 Review workflow](F03-review-workflow.md) |
 
 ## In short
 
@@ -14,21 +14,25 @@ A track has dozens of pages. Without one overview it's hard to know where you ar
 
 ## How it works
 
-The track README (for example `concepts/ai/README.md`) has one table per section:
+The track README (for example [concepts/ai/README.md](../../concepts/ai/README.md)) has one table per section:
 
 ```markdown
 ### 02 How LLMs Work
 
-| Concept | Group | Status |
-|---|---|---|
-| [Tokens](02-how-llms-work/tokens.md) | Core LLM Elements | ✅ approved |
-| [Context window](02-how-llms-work/context-window.md) | Common Terminology | 📝 draft |
-| Sampling parameters | Core LLM Elements | ⬜ not-started |
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| [Tokens](02-how-llms-work/tokens.md) | Core LLM Elements | | ✅ approved |
+| [Sampling parameters](02-how-llms-work/sampling-parameters.md) | Core LLM Elements | Sampling Parameters, Temperature, Top-K, Top-P, Repetition Penalties | 📝 draft |
+| Chain of thought | Prompting Techniques | CoT | ⬜ not-started |
 ```
 
-Above the tables, a summary line counts pages per status for the whole track, e.g. `12 approved · 6 draft · 1 needs-rewrite · 51 not-started`.
+- **Covers** lists the roadmap topics a page includes when it combines several of them, so every roadmap topic can be traced to a page.
+- A concept that isn't written yet has no link, only its name.
+- A roadmap topic explained on another page gets the status `↪` and points there, e.g. `↪ 03 Function calling`.
 
-A concept that isn't written yet has no link, only its name.
+Above the tables, a summary line counts pages per status for the whole track, e.g. `0 approved · 10 draft · 0 needs-rewrite · 82 not-started (92 pages)`.
+
+Each section README repeats the status of its own pages, grouped as on the roadmap.
 
 ## Rules
 
@@ -37,5 +41,5 @@ A concept that isn't written yet has no link, only its name.
 
 ## Next steps
 
-- M1: create the AI track README with all 18 sections and every concept listed as `not-started`.
+- Backend, Frontend and DevOps get the same index when their tracks start.
 - Later, maybe: a small script that rebuilds the tables from each page's `status`, so they can't drift.

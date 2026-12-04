@@ -8,7 +8,7 @@ Each track follows the structure of a [roadmap.sh](https://roadmap.sh) roadmap: 
 
 | Track | Based on | Status |
 |---|---|---|
-| [AI Engineer](concepts/ai/) | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | Starting |
+| [AI Engineer](concepts/ai/) | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | In progress: sections 01–02 drafted |
 | Backend | [roadmap.sh/backend](https://roadmap.sh/backend) | Planned |
 | Frontend | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Planned |
 | DevOps | [roadmap.sh/devops](https://roadmap.sh/devops) | Planned |

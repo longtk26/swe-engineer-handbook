@@ -10,7 +10,7 @@ How the handbook works. Each feature has its own page, written in plain language
 | [F02](F02-concept-template.md) | Concept page template | In progress | F01, F03, F04 | Every concept page has the same sections, so pages are easy to scan and review |
 | [F03](F03-review-workflow.md) | Review workflow | Done | F02, F05 | Claude drafts, you review, and only you mark a page approved |
 | [F04](F04-diagrams.md) | Diagrams | Done | F02 | draw.io diagrams saved as `.drawio.svg`: an image in the page, editable in draw.io |
-| [F05](F05-progress-tracking.md) | Progress tracking | Planned | F01, F03 | A table in each track's README shows the status of every concept |
+| [F05](F05-progress-tracking.md) | Progress tracking | In progress | F01, F03 | A table in each track's README shows the status of every concept |
 
 **Status:** *Planned* = agreed, not built yet. *In progress* = partly built, or may still change. *Done* = working as described.
 

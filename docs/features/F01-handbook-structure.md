@@ -52,10 +52,10 @@ concepts/
 ## Rules
 
 - Folder and file names are lowercase and hyphenated. Section folders start with a two-digit number in roadmap order.
-- Product groups share one comparison page, so a track stays readable (about 70 pages for AI instead of about 190).
+- Product groups share one comparison page, and closely related topics can share a page (the page's **Covers** column in the track README lists which roadmap topics it includes). This keeps a track readable: 92 pages for AI instead of about 190.
 - The structure follows the roadmap; the text never copies it. See the writing rules in [CLAUDE.md](../../CLAUDE.md).
 
 ## Next steps
 
-- M1: create `concepts/ai/` with all 18 sections listed, then write sections 01 and 02 as the pilot.
+- AI track: the index lists all 18 sections; sections 01 and 02 are drafted as the pilot. Sections 03 to 18 follow, one per review round.
 - Backend, Frontend and DevOps follow once the AI track is done. The order is still open.
