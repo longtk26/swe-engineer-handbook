@@ -41,5 +41,5 @@ Each section README repeats the status of its own pages, grouped as on the roadm
 
 ## Next steps
 
-- Backend, Frontend and DevOps get the same index when their tracks start.
+- Frontend and Backend have their indexes; DevOps gets one when its track starts.
 - Later, maybe: a small script that rebuilds the tables from each page's `status`, so they can't drift.

@@ -36,8 +36,8 @@ concepts/
 | Track | Folder | Roadmap | When |
 |---|---|---|---|
 | AI Engineer | `concepts/ai/` | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | First |
-| Backend | `concepts/backend/` | [roadmap.sh/backend](https://roadmap.sh/backend) | Later |
-| Frontend | `concepts/frontend/` | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Later |
+| Frontend | `concepts/frontend/` | [roadmap.sh/frontend](https://roadmap.sh/frontend) | In progress |
+| Backend | `concepts/backend/` | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress |
 | DevOps | `concepts/devops/` | [roadmap.sh/devops](https://roadmap.sh/devops) | Later |
 
 **How a roadmap becomes folders.** A roadmap.sh roadmap has three levels: the main topics down its middle, groups of subtopics beside each one, and the subtopics themselves. They map like this:
@@ -53,9 +53,19 @@ concepts/
 
 - Folder and file names are lowercase and hyphenated. Section folders start with a two-digit number in roadmap order.
 - Product groups share one comparison page, and closely related topics can share a page (the page's **Covers** column in the track README lists which roadmap topics it includes). This keeps a track readable: 92 pages for AI instead of about 190.
+- **A shared topic lives in one track.** When several roadmaps list the same topic, it gets one page in the track where it fits best, and the other tracks list it with `↪` and point there:
+
+  | Topic | Lives in | Pointed to from |
+  |---|---|---|
+  | Internet, HTML, CSS, JavaScript | Frontend | Backend |
+  | Git and repository hosting, HTTPS, HTTP caching | Backend | Frontend |
+  | CORS, CSP | Frontend | Backend |
+  | AI in Development (LLMs, prompting, agents, MCP, AI coding tools) | AI | Frontend, Backend |
+
 - The structure follows the roadmap; the text never copies it. See the writing rules in [CLAUDE.md](../../CLAUDE.md).
 
 ## Next steps
 
 - AI track: the index lists all 18 sections; sections 01 and 02 are drafted as the pilot. Sections 03 to 18 follow, one per review round.
-- Backend, Frontend and DevOps follow once the AI track is done. The order is still open.
+- Frontend (46 pages, 21 sections) and Backend (56 pages, 22 sections) are indexed; their first sections are drafted.
+- DevOps comes later.
