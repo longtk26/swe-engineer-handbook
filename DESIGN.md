@@ -1,0 +1,543 @@
+---
+version: alpha
+name: "Handbook Reader"
+description: "A calm, studious documentation reader for one engineer's handbook: paper-like light mode, quiet dark mode, one blue accent."
+colors:
+  background: "#FAFAF7"
+  background-dark: "#13161B"
+  foreground: "#1C2230"
+  foreground-dark: "#E4E7EC"
+  card: "#FEFEFC"
+  card-dark: "#191D23"
+  card-foreground: "#1C2230"
+  card-foreground-dark: "#E4E7EC"
+  popover: "#FEFEFC"
+  popover-dark: "#1C2027"
+  popover-foreground: "#1C2230"
+  popover-foreground-dark: "#E4E7EC"
+  primary: "#2D58A6"
+  primary-dark: "#8EAEEB"
+  primary-foreground: "#FAFAF7"
+  primary-foreground-dark: "#10213F"
+  secondary: "#EAF0FA"
+  secondary-dark: "#1C2638"
+  secondary-foreground: "#1F3B70"
+  secondary-foreground-dark: "#C9D7F3"
+  muted: "#F1F1EC"
+  muted-dark: "#1C2027"
+  muted-foreground: "#575E6C"
+  muted-foreground-dark: "#9AA2AF"
+  accent: "#ECEBE4"
+  accent-dark: "#252A33"
+  accent-foreground: "#1C2230"
+  accent-foreground-dark: "#E4E7EC"
+  success: "#1E6E3F"
+  success-dark: "#7CCB98"
+  success-soft: "#E6F4EA"
+  success-soft-dark: "#15291D"
+  warning: "#7D4C00"
+  warning-dark: "#E6C06A"
+  warning-soft: "#FBF1DC"
+  warning-soft-dark: "#2C2412"
+  destructive: "#B42318"
+  destructive-dark: "#F2A39B"
+  border: "#E2E2DA"
+  border-dark: "#2A2F37"
+  ring: "#2D58A6"
+  ring-dark: "#8EAEEB"
+  figure: "#FEFEFC"
+  figure-dark: "#EEEFEA"
+  figure-foreground: "#1C2230"
+  figure-foreground-dark: "#1C2230"
+typography:
+  display-lg:
+    fontFamily: "Source Serif 4"
+    fontSize: 36px
+    fontWeight: 600
+    lineHeight: 1.15
+    letterSpacing: -0.01em
+  headline-md:
+    fontFamily: "Source Serif 4"
+    fontSize: 26px
+    fontWeight: 600
+    lineHeight: 1.25
+  title-md:
+    fontFamily: "IBM Plex Sans"
+    fontSize: 18px
+    fontWeight: 600
+    lineHeight: 1.4
+  body-lg:
+    fontFamily: "IBM Plex Sans"
+    fontSize: 17px
+    fontWeight: 400
+    lineHeight: 1.7
+  body-md:
+    fontFamily: "IBM Plex Sans"
+    fontSize: 15px
+    fontWeight: 400
+    lineHeight: 1.5
+  label-md:
+    fontFamily: "IBM Plex Sans"
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 1.3
+  code-md:
+    fontFamily: "IBM Plex Mono"
+    fontSize: 14px
+    fontWeight: 400
+    lineHeight: 1.6
+  numeric:
+    fontFamily: "IBM Plex Sans"
+    fontSize: 13px
+    fontWeight: 500
+    lineHeight: 1.3
+    fontFeature: "tnum"
+spacing:
+  xs: 4px
+  sm: 8px
+  md: 12px
+  lg: 16px
+  xl: 24px
+  2xl: 32px
+  3xl: 48px
+  4xl: 64px
+rounded:
+  sm: 4px
+  md: 6px
+  lg: 10px
+  full: 9999px
+motion:
+  fast:
+    duration: 120ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  standard:
+    duration: 200ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+components:
+  page:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.body-lg}"
+  page-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.foreground-dark}"
+    typography: "{typography.body-lg}"
+  site-header:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.body-md}"
+    height: 56px
+  site-header-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.foreground-dark}"
+    typography: "{typography.body-md}"
+    height: 56px
+  sidebar-link:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 6px 12px
+  sidebar-link-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.muted-foreground-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 6px 12px
+  sidebar-link-active:
+    backgroundColor: "{colors.accent}"
+    textColor: "{colors.accent-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 6px 12px
+  sidebar-link-active-dark:
+    backgroundColor: "{colors.accent-dark}"
+    textColor: "{colors.accent-foreground-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 6px 12px
+  toc-link:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.label-md}"
+  toc-link-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.muted-foreground-dark}"
+    typography: "{typography.label-md}"
+  toc-link-active:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.primary}"
+    typography: "{typography.label-md}"
+  toc-link-active-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.primary-dark}"
+    typography: "{typography.label-md}"
+  link:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.primary}"
+  link-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.primary-dark}"
+  tldr:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.card-foreground}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.lg}"
+    padding: 16px 20px
+  tldr-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.card-foreground-dark}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.lg}"
+    padding: 16px 20px
+  inline-code:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.code-md}"
+    rounded: "{rounded.sm}"
+    padding: 1px 5px
+  inline-code-dark:
+    backgroundColor: "{colors.muted-dark}"
+    textColor: "{colors.foreground-dark}"
+    typography: "{typography.code-md}"
+    rounded: "{rounded.sm}"
+    padding: 1px 5px
+  code-block:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.code-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+  code-block-dark:
+    backgroundColor: "{colors.muted-dark}"
+    textColor: "{colors.foreground-dark}"
+    typography: "{typography.code-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+  figure:
+    backgroundColor: "{colors.figure}"
+    textColor: "{colors.figure-foreground}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+  figure-dark:
+    backgroundColor: "{colors.figure-dark}"
+    textColor: "{colors.figure-foreground-dark}"
+    rounded: "{rounded.lg}"
+    padding: 16px
+  figure-caption:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.label-md}"
+  figure-caption-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.muted-foreground-dark}"
+    typography: "{typography.label-md}"
+  self-check:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.card-foreground}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.lg}"
+    padding: 12px 16px
+  self-check-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.card-foreground-dark}"
+    typography: "{typography.body-lg}"
+    rounded: "{rounded.lg}"
+    padding: 12px 16px
+  callout-note:
+    backgroundColor: "{colors.warning-soft}"
+    textColor: "{colors.warning}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 12px 16px
+  callout-note-dark:
+    backgroundColor: "{colors.warning-soft-dark}"
+    textColor: "{colors.warning-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 12px 16px
+  badge-approved:
+    backgroundColor: "{colors.success-soft}"
+    textColor: "{colors.success}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+  badge-approved-dark:
+    backgroundColor: "{colors.success-soft-dark}"
+    textColor: "{colors.success-dark}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+  badge-draft:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.secondary-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+  badge-draft-dark:
+    backgroundColor: "{colors.secondary-dark}"
+    textColor: "{colors.secondary-foreground-dark}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+  badge-needs-rewrite:
+    backgroundColor: "{colors.warning-soft}"
+    textColor: "{colors.warning}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+  badge-needs-rewrite-dark:
+    backgroundColor: "{colors.warning-soft-dark}"
+    textColor: "{colors.warning-dark}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+  badge-not-started:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+  badge-not-started-dark:
+    backgroundColor: "{colors.muted-dark}"
+    textColor: "{colors.muted-foreground-dark}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: 2px 8px
+  progress-count:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.numeric}"
+  progress-count-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.muted-foreground-dark}"
+    typography: "{typography.numeric}"
+  track-row:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.card-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px 20px
+  track-row-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.card-foreground-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px 20px
+  pager-link:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.card-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 12px 16px
+  pager-link-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.card-foreground-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 12px 16px
+  button-primary:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.primary-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    padding: 8px 14px
+  button-primary-dark:
+    backgroundColor: "{colors.primary-dark}"
+    textColor: "{colors.primary-foreground-dark}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    padding: 8px 14px
+  button-ghost:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    size: 36px
+  button-ghost-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.foreground-dark}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    size: 36px
+  menu:
+    backgroundColor: "{colors.popover}"
+    textColor: "{colors.popover-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 4px
+  menu-dark:
+    backgroundColor: "{colors.popover-dark}"
+    textColor: "{colors.popover-foreground-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 4px
+  error-state:
+    backgroundColor: "{colors.card}"
+    textColor: "{colors.destructive}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px 20px
+  error-state-dark:
+    backgroundColor: "{colors.card-dark}"
+    textColor: "{colors.destructive-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.lg}"
+    padding: 16px 20px
+  sidebar-link-hover:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 6px 12px
+  sidebar-link-hover-dark:
+    backgroundColor: "{colors.muted-dark}"
+    textColor: "{colors.foreground-dark}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: 6px 12px
+  card-hover:
+    backgroundColor: "{colors.muted}"
+    textColor: "{colors.foreground}"
+  card-hover-dark:
+    backgroundColor: "{colors.muted-dark}"
+    textColor: "{colors.foreground-dark}"
+  blockquote:
+    backgroundColor: "{colors.background}"
+    textColor: "{colors.muted-foreground}"
+    typography: "{typography.body-lg}"
+  blockquote-dark:
+    backgroundColor: "{colors.background-dark}"
+    textColor: "{colors.muted-foreground-dark}"
+    typography: "{typography.body-lg}"
+  divider:
+    backgroundColor: "{colors.border}"
+    height: 1px
+  divider-dark:
+    backgroundColor: "{colors.border-dark}"
+    height: 1px
+  focus-ring:
+    backgroundColor: "{colors.ring}"
+    width: 2px
+  focus-ring-dark:
+    backgroundColor: "{colors.ring-dark}"
+    width: 2px
+---
+
+## Overview
+
+| Surface | Design read | Register | Variance / Motion / Density | Foundation |
+|---|---|---|---|---|
+| Handbook reader (`apps/web`) | Reading this as: a documentation reader for one engineer reviewing their own knowledge, with a calm and studious language, leaning toward shadcn/ui with a book-like serif for titles, a plain sans for text, and paper-toned surfaces. | product | 2 / 2 / 4 | shadcn/ui (Next.js), restyled by these tokens |
+
+The dials start from the editorial preset (6 / 4 / 3), because reading long text is the main job (principle 1). Variance drops to 2: every page is the same template (principle 4), so placement never changes. Motion drops to 2: only feedback and state changes move (principle 5). Density rises to 4: a sidebar and an "On this page" list sit next to the text, so you always know where you are (principle 2).
+
+The look is a quiet book page. Warm off-white paper, ink-coloured text, one muted blue for links and the current position, and serif titles that make a page feel like a chapter. Status colours appear only where a page's state is shown, because "show the true state" (principle 3) needs them to stand out from everything else.
+
+## Colors
+
+- **Paper and ink.** `background` is a warm off-white and `foreground` a blue-tinted near-black, so long reading is easy on the eyes. Pure white and pure black are never used for large surfaces.
+- **One accent.** `primary` (muted blue) marks links, the active "On this page" entry, the TL;DR box's left rule and the focus ring. It matches the blue that diagrams use for steps ([F04](docs/features/F04-diagrams.md)), so the site and its figures look like one system. `secondary` is a pale tint of it, used only for the draft badge. `accent` is a neutral warm tint that marks the current page in the sidebar, so "where you are" never looks like a status.
+- **Meaning colours** carry review state only: `success` = approved, `warning` = the owner asked for changes (the needs-rewrite badge and review notes), `muted` = not started, `secondary` = draft. `destructive` is kept for real errors (a page that failed to load). Status is never shown by colour alone: every badge has an icon and a text label (see Components).
+- **Figures.** Diagrams are drawn with dark text on a transparent canvas. They always sit on the `figure` surface, which stays light in dark mode (`figure-dark`, a softened off-white), so diagrams are never inverted or re-coloured.
+- **Dark mode.** Every role has a `-dark` twin (`figure-foreground-dark` equals `figure-foreground`, because the figure surface stays light). With no saved choice, the dark values apply through a `prefers-color-scheme: dark` media query, so dark mode works without JavaScript. The header switch saves `theme=light|dark` in a cookie; the server reads it and puts `class="light"` or `class="dark"` on `<html>`, which overrides the media query (a theme preference only, not personal data). Light mode is designed first. Dark mode keeps the same hierarchy: anything that stands out in light stands out in dark. `primary` keeps its hue and only gets lighter.
+- **shadcn mapping.** shadcn's `--input` uses `border`, and `--card`/`--popover` use the roles of the same name. Colours map to CSS variables as in the product-design skill's token mapping.
+
+## Typography
+
+- **Source Serif 4** for the page title (`display-lg`) and section headings (`headline-md`). A serif makes a concept page read like a chapter of a book, which fits "studious" without being academic. It is used only for these two levels.
+- **IBM Plex Sans** for everything else: article text (`body-lg`), sidebar and interface text (`body-md`), sub-headings (`title-md`), badges, captions and the table of contents (`label-md`). It is clear at small sizes and has a technical feel without being cold.
+- **IBM Plex Mono** (`code-md`) for inline code and code blocks. It belongs to the same family as the text face, so code inside a sentence doesn't jump out.
+- **Line length:** article text is at most 72 characters wide. Tables and code blocks may be wider than the text column (up to the content area) and scroll sideways inside themselves, never the page.
+- **Hierarchy:** use weight and colour before size. Heading levels in a page: `#` = `display-lg`, `##` = `headline-md`, `###` = `title-md`. A `####` or deeper heading is demoted: shown as bold `body-lg` text, without an anchor and not listed in "On this page".
+- **Numbers:** counts of pages ("10 draft", "94 pages") use `numeric` (tabular figures), so they line up across track rows.
+- Fonts are loaded with `next/font` (self-hosted, `display: swap`), Latin subset, with only the weights in the tokens.
+
+## Layout
+
+- **Three columns at 1280 px and wider:** sidebar (280 px), article (up to 72 characters, centred in the remaining space), and the "On this page" list (220 px) on the right. **1024 to 1279 px:** the "On this page" list hides; sidebar and article remain. **Under 1024 px:** the sidebar becomes a sheet opened from a menu button in the header, and the article takes the full width with `lg` side padding. Nothing breaks at 360 px wide.
+- **Header** (56 px, sticky): site name (home link), track switcher (AI, Frontend, Backend, DevOps), theme switch. Separated from the page by a `divider`, not a shadow.
+- **Sidebar:** the current track's sections in roadmap order, each section expandable to its pages; the current section is open, the current page highlighted. Not-started pages appear in muted text without a link, so the sidebar shows the whole roadmap honestly (principle 3). It scrolls on its own and keeps the current page in view.
+- **Article top:** breadcrumbs (track › section), the title, then one meta line: status badge, roadmap group, and for approved pages the `last_reviewed` date.
+- **Article bottom:** previous and next page links (two `pager-link`s side by side, stacked under 640 px), then "Edit on GitHub" as a plain link.
+- **Spacing rhythm:** an 8 px base with a 4 px half step (`spacing` tokens). Paragraphs are `lg` apart, sections `3xl` apart, a figure has `xl` above and below.
+- **Touch targets:** on touch screens (`pointer: coarse`) every link and button in the header, sidebar, breadcrumbs, pager and "On this page" list is at least 48 px tall (sidebar links get `min-height: 48px`, ghost buttons grow to 48 px). With a mouse, the token sizes apply (sidebar links about 34 px, ghost buttons 36 px). Links inside running text are exempt, as WCAG allows.
+
+## Elevation & Depth
+
+Flat by default. Surfaces are separated by tone and 1 px `border` lines, not shadows: `background` < `card` (track rows, pager links, self-check) < `popover` (menus, the mobile sidebar sheet). Only the sheet and menus get a shadow, small and tinted toward `foreground` at low opacity, so they read as floating above the page. In dark mode, the steps between surfaces come from lighter tones, not shadows.
+
+## Shapes
+
+- Radius family: `sm` (inline code), `md` (buttons, sidebar links), `lg` (boxes: TL;DR, code blocks, figures, self-check, callouts, cards), `full` (badges and progress bars). A box nested inside another box takes the outer radius minus the padding.
+- Icons: **Lucide** (shadcn's default set), 16 px in text and badges, 20 px in the header, 1.75 stroke. No other icon set and no emoji as icons.
+- Status icons: approved = `circle-check`, draft = `pencil-line`, needs rewrite = `rotate-ccw`, not started = `circle-dashed`, covered elsewhere = `corner-down-right`.
+
+## Motion
+
+- What moves: the fold-out answers open and close (`standard`), the sidebar section expands (`standard`), the mobile sheet slides in (`standard`), and hover and focus colour changes (`fast`). Nothing else moves.
+- Only `opacity`, `transform` and `grid-template-rows` (for the fold-outs) are animated. Never `transition: all`.
+- With `prefers-reduced-motion: reduce`, every movement becomes an instant change; colour fades of `fast` or less are kept.
+- No scroll-triggered animations, no loading animations on content that has a known shape (skeletons are static blocks).
+
+## Voice & Content Strategy
+
+- The site adds very little text of its own; the Markdown speaks. Site text is plain, short and in the same voice as the handbook: second person, present tense, no hype.
+- Labels: "On this page", "Previous", "Next", "Edit on GitHub", "Answers" (the fold-out summary comes from the Markdown).
+- Status labels: "Approved", "Draft", "Needs rewrite", "Not started", "Covered in <section>". The Markdown's status emoji are not shown as icons.
+- Empty states say what's true and what's next. A track with no pages: "No pages yet. This track starts after the others." A not-started concept (direct link): the title, the not-started badge, "Not written yet." and a link back to its section. The API returns these concepts with no body (PRODUCT.md capability).
+- Error states say what happened and what to do: "This page couldn't be loaded. Reload it, or go back to the section." Never a raw error code.
+- The "My experience" placeholder (a blockquote under `## My experience` whose text starts with "For the owner to fill in") is shown as written, in the `blockquote` style, so its emptiness is visible but quiet.
+- Dates: `YYYY-MM-DD`, as in the frontmatter. Counts are a plain list: "10 draft, 84 not started, 94 pages" (no middle dots).
+- Banned in site copy: elevate, seamless, unleash, supercharge, journey, unlock; em dashes and en dashes (use a colon, comma or parentheses).
+
+## Components
+
+Only what the confirmed capabilities in PRODUCT.md need. Every data view has loading, empty and error states. Pages are server-rendered, so "loading" means a route transition.
+
+**Hover:** sidebar links use `sidebar-link-hover`; track rows and pager links use `card-hover` plus a `primary` title; ghost buttons use `muted`. Hover never changes size or position. **Disabled:** the reader has no disabled controls (a missing previous or next page leaves an empty slot rather than a greyed button). If one is ever needed it uses `muted-foreground` text, no hover, and `aria-disabled`.
+
+- **site-header:** site name, track switcher (links, the current track marked with `aria-current` and a 2 px `primary` underline), theme switch (`button-ghost` with a sun or moon icon and an accessible label). Under 1024 px it also has the menu button for the sidebar sheet.
+- **sidebar** (`sidebar-link`, `sidebar-link-active`): sections as expandable groups, pages as links with a small status icon on the right for draft and needs rewrite (approved is the normal state and gets no icon). Not-started pages are muted text with the not-started icon, linking to their "Not written yet" page. Every icon has a visually hidden text label ("Draft") and a `title` tooltip, so the status is never colour or shape alone. Loading: static skeleton rows. Empty track: the empty-state sentence above. Error: one line in `destructive` with a "Reload" link to the same URL.
+- **breadcrumbs:** track › section, `label-md`, `muted-foreground`, links in `primary` on hover.
+- **status badge** (`badge-approved`, `badge-draft`, `badge-needs-rewrite`, `badge-not-started`): icon + label, never colour only. Used in the page meta line and the track overview table.
+- **tldr:** the Markdown's leading `> **TL;DR:**` quote, rendered as a `card` box with a 1 px `border`, a 3 px `primary` left rule and `rounded.lg`. Only the first blockquote that starts with "TL;DR" gets this style.
+- **blockquote:** any other quote: a 3 px `border` left rule, `muted-foreground` text, italic only when the Markdown says so.
+- **prose:** headings with anchor links (a `#` that appears on hover and on focus), tables with a `border` rule under the header row and between rows (no zebra stripes), lists, links in `primary` with an underline offset of 3 px.
+- **code-block:** `muted` background, `code-md`, a language label at the top right in `label-md`, a copy button (`button-ghost`, shows "Copied" for 2 seconds). Syntax colours start from Shiki's `github-light` and `github-dark-dimmed` themes, applied to text colour only. Their defaults fail 4.5:1 on `muted` for some tokens (variables, keywords, tags and comments in light; comments in dark), so W2 overrides each failing colour with a darker (light) or lighter (dark) version of the same hue and checks every token colour with a contrast script before shipping. Long lines scroll inside the block.
+- **figure:** the diagram on the `figure` surface with `rounded.lg` and `lg` padding; the sentence after the image becomes the caption (`figure-caption`), placed below the box on the page `background`, never inside the light figure surface. The image keeps its alt text. Clicking opens the SVG at full size in a new tab. Error (asset missing): the alt text in a dashed `border` box.
+- **self-check:** the `<details>` fold-out as a `card` box with a chevron that rotates; summary text "Answers" in `title-md`. Native `<details>`, so it works without JavaScript and with screen readers.
+- **callout-note:** owner review notes (`> [!NOTE]`) in `warning-soft` with a `message-square` icon and the label "Review note". Other GitHub alerts (`[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) are not used in the handbook today; if one appears it renders as a `blockquote` with its label in bold, until it gets its own style.
+- **on-this-page** (`toc-link`, `toc-link-active`): `##` and `###` headings; the heading in view is marked in `primary` with a 2 px left rule. Hidden for pages with fewer than three headings.
+- **pager-link:** "Previous" or "Next" in `label-md` `muted-foreground`, the page title below in `body-md`. A missing side leaves an empty slot, so "Next" stays on the right.
+- **track-row** (home page): track name, a one-line description from the track README, and the `progress-count` text ("10 draft, 84 not started, 94 pages"). No progress bar: counts carry the meaning, and a bar would add a status that is told apart by colour alone. One row per track, stacked, not a grid of cards. Empty track (DevOps): "No pages yet" in place of the counts.
+- **track overview table:** one table per section, columns Concept, Group, Covers, Status; not-started rows unlinked and in `muted-foreground`; `↪` rows link to where the topic is covered.
+- **error-state:** a `card` with the error sentence in `destructive`, an icon, and "Reload" as a link styled as `button-primary`, pointing at the same URL (works without JavaScript). Used for a failed page and for the 404 page (with "Back to home" instead).
+
+## Do's and Don'ts
+
+- [Floor] Text and icons meet WCAG AA (4.5:1 for text, 3:1 for icons and large text) in light and dark mode, including badges, captions and the TL;DR box. Reason: PRODUCT.md accessibility constraint.
+- [Floor] Every link and button has a visible focus ring (2 px `ring`, 2 px offset). Reason: the site must be fully usable from the keyboard.
+- [Floor] Status is shown with an icon and a text label, never colour alone. Reason: principle 3 and accessibility.
+- [Floor] No horizontal scroll on the page body at 360 px; tables and code scroll inside their own box. Reason: phone reading is a core context.
+- [Floor] Reading a page needs no client-side JavaScript: content, fold-outs and links work with it off. Reason: principle 5.
+- [Floor] Nothing that PRODUCT.md marks Planned or Absent appears: no search box, no login, no approve button, no quiz, no comments. Reason: the capability table is the contract.
+- [Floor] Motion respects `prefers-reduced-motion`. Reason: accessibility.
+- [Floor] Navigation targets are at least 48 px tall on touch screens. Reason: phone reading is a core context (PRODUCT.md users).
+- [Floor] Dark mode and the saved theme work without client-side JavaScript (media query plus server-read cookie). Reason: principle 5.
+- [Reflex] Never invert or re-colour diagrams in dark mode; show them on the light `figure` surface. Reason: diagram colours carry meaning ([F04](docs/features/F04-diagrams.md)).
+- [Reflex] No hero section, no feature cards, no illustrations on the home page; it is a list of tracks. Reason: the home page is the table of contents (PRODUCT.md section 5).
+- [Reflex] No gamification: no streaks, confetti, percentages in big type or "keep going" nags. Reason: PRODUCT.md anti-reference.
+- [Reflex] No gradients, glows or glass effects. Reason: conflicts with "calm".
+- [Reflex] No default shadcn look: radii, fonts, colours and borders come from these tokens. Reason: the foundation is restyled, not shipped as is.
+- [Reflex] Serif only for `#` and `##` headings. Reason: serif text at small sizes and in the interface reads as decoration.
+- [Reflex] No em dashes or en dashes and no hype words in site copy. Reason: Voice & Content Strategy.
+- [Finish] Heading anchors appear on hover and focus, and copying a heading link gives a stable URL fragment. Reason: sharing one section of a page (journey 4).
+- [Finish] Status icons sit on the text baseline in the sidebar and badges. Reason: misaligned icons make the calm layout look careless.
+- [Finish] Page counts use tabular figures so track rows line up. Reason: counts are compared across rows.
+- [Finish] The sidebar scrolls the current page into view on load. Reason: principle 2, always know where you are.
+
+## Platform Notes
+
+- Next.js App Router in `apps/web`, Tailwind v4 with the colour roles as CSS variables in `globals.css` (`:root` for light; the `-dark` tokens under `@media (prefers-color-scheme: dark) { :root:not(.light) }` and under `.dark`), shadcn/ui components restyled by those variables. Follow `nextjs-skills`.
+- Markdown is rendered on the server (remark-gfm, rehype for heading ids, Shiki for code). The GitHub alert syntax `> [!NOTE]` maps to `callout-note`.
