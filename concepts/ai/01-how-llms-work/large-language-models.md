@@ -14,7 +14,7 @@ last_reviewed: 2026-12-04
 
 ## Why it matters
 
-LLMs are the engine under almost every feature in this track. Their strengths decide what you can build, and their weaknesses (made-up facts, no memory, varying output) decide how much engineering you need around them.
+LLMs are the engine under almost every AI feature you will build. Their strengths decide what you can build, and their weaknesses (made-up facts, no memory, varying output) decide how much engineering you need around them.
 
 ## How it works
 

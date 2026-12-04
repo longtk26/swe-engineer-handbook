@@ -4,8 +4,8 @@ track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # How the internet works
@@ -14,7 +14,7 @@ last_reviewed:
 
 ## Why it matters
 
-Every page load and every API call from a frontend rides on this network. Its properties explain things you'll fight with daily: why requests take time even when the server is fast, why they sometimes fail, why users far away see a slower site, and why fewer round trips make apps feel quicker.
+Every page load and every API call rides on this network. Its properties explain things you'll fight with daily: why requests take time even when the server is fast, why they sometimes fail, why users far away see a slower site, and why fewer round trips make apps feel quicker.
 
 ## How it works
 
@@ -24,16 +24,40 @@ Every page load and every API call from a frontend rides on this network. Its pr
 4. **Networks connecting networks.** ISPs, cloud providers and large companies connect to each other at *internet exchange points* and through private links. Between continents, data crosses undersea fibre-optic cables.
 5. **Reassembly.** At the destination, the packets are put back in order and handed to the right program, identified by a *port* number (for example 443 for HTTPS).
 
-### The layers
+### The layers: the OSI and TCP/IP models
 
-| Layer | Job | Examples |
+Networking is split into layers. Each layer does one job and relies on the layer below it, so HTTP doesn't care whether your packets travel over Wi-Fi or fibre. Two models describe the layers.
+
+![The seven OSI layers next to the four TCP/IP layers they map to, with example protocols](diagrams/osi-vs-tcp-ip.drawio.svg)
+
+Notice how each TCP/IP layer lines up with the OSI layers it covers. When you send data, it goes down the stack: each layer wraps the data from the layer above, and the receiver unwraps it in reverse order.
+
+The **OSI model** (Open Systems Interconnection, standardised by ISO and ITU-T) has seven layers. It is a reference model: real protocols don't fit it exactly, but its layer numbers are the shared vocabulary of networking.
+
+| # | OSI layer | Job | Examples |
+|---|---|---|---|
+| 7 | Application | What programs say to each other | HTTP, DNS, SMTP (email) |
+| 6 | Presentation | How data is represented: encoding, compression, encryption | Character encodings, compression; TLS is often placed here |
+| 5 | Session | Opening, keeping and closing a conversation | Usually handled by the application and TLS today |
+| 4 | Transport | Delivering data between two programs, identified by port | TCP, UDP, QUIC |
+| 3 | Network | Addressing and routing packets across networks | IP (IPv4, IPv6), routers |
+| 2 | Data link | Moving frames between devices on the same network, by MAC address | Ethernet, Wi-Fi, switches |
+| 1 | Physical | Sending bits as signals | Copper cable, fibre, radio |
+
+The **TCP/IP model** is the one the internet is actually built on. It has four layers: its application layer covers OSI layers 5 to 7, and its link layer covers layers 1 and 2.
+
+| TCP/IP layer | OSI layers | Examples |
 |---|---|---|
-| Application | What the programs are saying | HTTP, DNS, SMTP (email), WebSocket |
-| Transport | Delivering data between two programs | TCP, UDP, QUIC (built on UDP) |
-| Internet | Addressing and routing packets across networks | IP (IPv4, IPv6) |
-| Link | Moving bits over one physical connection | Ethernet, Wi-Fi, fibre, mobile networks |
+| Application | 7, 6, 5 | HTTP, DNS, TLS, WebSocket |
+| Transport | 4 | TCP, UDP, QUIC (built on UDP) |
+| Internet | 3 | IP |
+| Link | 2, 1 | Ethernet, Wi-Fi, fibre, mobile networks |
 
-Each layer only talks to the layers next to it, so HTTP doesn't care whether your packets travel over Wi-Fi or fibre.
+You meet the OSI numbers in everyday engineering talk:
+
+- A **layer 4** load balancer routes by IP address and port without reading the request. A **layer 7** load balancer reads the HTTP request and can route by path, header or cookie.
+- A **layer 3** device (a router) forwards by IP address; a **layer 2** device (a switch) forwards by MAC address inside one network.
+- A **layer 7** attack floods a site with valid-looking HTTP requests, while a **layer 3 or 4** attack floods it with raw packets or connections.
 
 ### TCP and UDP
 
@@ -43,7 +67,7 @@ Each layer only talks to the layers next to it, so HTTP doesn't care whether you
 | Delivery | Guaranteed and in order; lost packets are resent | Best effort; packets may be lost or reordered |
 | Used for | HTTP/1.1 and HTTP/2, most traditional protocols | DNS lookups, video calls, games, and QUIC (which HTTP/3 uses) |
 
-QUIC adds reliability and encryption on top of UDP itself, which lets HTTP/3 set up connections faster than TCP plus TLS.
+QUIC adds reliability and encryption on top of UDP itself, which lets HTTP/3 set up connections faster than TCP plus TLS ([HTTP versions](http-versions.md)).
 
 ### The internet and the web
 
@@ -70,18 +94,12 @@ Other tools worth knowing:
 - `traceroute example.com` (`tracert` on Windows): lists the routers your packets pass through.
 - Browser DevTools, **Network** tab: the *Timing* view of any request shows the same phases, and *throttling* simulates a slow mobile connection.
 
-## Pitfalls
-
-- **Assuming the network is reliable.** Requests fail, time out and arrive late. Handle errors, show loading states, and decide what happens offline.
-- **Ignoring latency.** Ten requests that each wait for the previous one cost ten round trips. Run independent requests in parallel and combine small ones.
-- **Testing only on a fast connection.** Your office network hides problems that users on mobile data will see. Use DevTools throttling.
-- **Mixing up "the internet" and "the web".** The web is one application on the internet; WebSockets, DNS and email are others.
-
 ## Self-check
 
 1. Why is data split into packets instead of being sent as one stream?
 2. When would you choose UDP over TCP?
 3. A page makes 8 requests in a row to a server with a 150 ms round-trip time. Roughly how long is spent just waiting on the network, and how could you reduce it?
+4. What can a layer 7 load balancer do that a layer 4 one can't?
 
 <details>
 <summary>Answers</summary>
@@ -89,12 +107,14 @@ Other tools worth knowing:
 1. Small packets can share network links with everyone else's traffic, take different routes around congestion or failures, and be resent individually if lost, instead of resending everything.
 2. When speed matters more than getting every packet, such as live video, voice calls and games, or when the protocol handles reliability itself, like QUIC for HTTP/3. DNS lookups also use UDP because they're tiny.
 3. At least 8 × 150 ms = 1.2 seconds, before connection setup. Run independent requests in parallel, combine requests, cache responses, or serve content from a CDN closer to the user.
+4. It reads the HTTP request, so it can route by URL path, header or cookie (for example `/api` to one service and everything else to another). A layer 4 balancer only sees IP addresses and ports.
 
 </details>
 
 ## Related
 
 - [HTTP](http.md): the application protocol the web runs on.
+- [HTTP versions](http-versions.md): how HTTP/1.1, HTTP/2 and HTTP/3 use TCP, UDP and QUIC.
 - [Domain names and DNS](domain-names-and-dns.md): how a name becomes an IP address.
 - [Hosting](hosting.md): where the servers you're talking to live.
 - [How browsers work](how-browsers-work.md): what the browser does with the data once it arrives.
@@ -105,5 +125,8 @@ Other tools worth knowing:
 - [How the web works (MDN)](https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works): what happens when you load a web page.
 - [TCP (MDN glossary)](https://developer.mozilla.org/en-US/docs/Glossary/TCP) and [Packet (MDN glossary)](https://developer.mozilla.org/en-US/docs/Glossary/Packet): short definitions.
 - [IP address (MDN glossary)](https://developer.mozilla.org/en-US/docs/Glossary/IP_Address) and [IPv6 (MDN glossary)](https://developer.mozilla.org/en-US/docs/Glossary/IPv6): IPv4 and IPv6 addresses.
+- [What is the OSI model? (IBM)](https://www.ibm.com/think/topics/osi-model): the seven layers, each explained.
+- [ITU-T X.200: OSI Basic Reference Model](https://www.itu.int/rec/T-REC-X.200-199407-I/en): the standard that defines the OSI model.
+- [RFC 1122: Requirements for Internet Hosts](https://www.rfc-editor.org/rfc/rfc1122): defines the link, internet, transport and application layers of TCP/IP.
 - [Round Trip Time (MDN glossary)](https://developer.mozilla.org/en-US/docs/Glossary/Round_Trip_Time): what RTT is and how to measure it.
 - [Submarine Cable Map](https://www.submarinecablemap.com/): an interactive map of the undersea cables that carry traffic between continents.

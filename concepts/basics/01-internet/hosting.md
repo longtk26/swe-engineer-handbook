@@ -4,8 +4,8 @@ track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Hosting
@@ -64,14 +64,6 @@ Putting a typical frontend live on a frontend platform:
 4. **Add the domain.** Create the DNS records the platform asks for, and it issues the HTTPS certificate.
 
 For a purely static site, GitHub Pages can serve files straight from a repository. Frontend 13 Deployment (not written yet) compares the platforms in detail.
-
-## Pitfalls
-
-- **Paying for a server you don't need.** If every page can be built ahead of time, static hosting is faster, cheaper and safer.
-- **Putting secrets in frontend code.** Everything sent to the browser, including environment variables baked into the bundle, is public. Keep secret keys on a server.
-- **404s when refreshing an SPA page.** `/orders/42` exists only in the JavaScript router, not as a file. Configure the host to serve `index.html` for unknown paths.
-- **Hosting far from users.** A server on another continent adds hundreds of milliseconds to every uncached request. Use a CDN, or a region near your users.
-- **Forgetting HTTPS or renewals.** Use a host that issues and renews certificates automatically.
 
 ## Self-check
 

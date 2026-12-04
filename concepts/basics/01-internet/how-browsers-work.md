@@ -4,8 +4,8 @@ track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # How browsers work
@@ -88,14 +88,6 @@ for (const box of boxes) {
 
 To see the pipeline yourself, open DevTools, go to the **Performance** panel, record a page load, and look for *Parse HTML*, *Recalculate Style*, *Layout*, *Paint* and long tasks marked in red.
 
-## Pitfalls
-
-- **Blocking scripts in the `<head>`.** A plain `<script>` there delays everything after it. Use `defer` or `type="module"`.
-- **Huge CSS files.** All of it must load before the first paint. Split it, remove what's unused, and inline only the critical part when it really matters.
-- **Layout thrashing.** Alternating style changes and size reads in a loop forces layout on every pass. Batch reads first, then writes.
-- **Long tasks.** Heavy work in one go freezes the page. Split it up, move it to a Web Worker, or do it on the server.
-- **Animating layout properties.** Animating `width`, `top` or `margin` redoes layout every frame; animate `transform` and `opacity` instead.
-
 ## Self-check
 
 1. What's the difference between the DOM and the render tree?
@@ -119,7 +111,7 @@ To see the pipeline yourself, open DevTools, go to the **Performance** panel, re
 - [HTTP](http.md): the requests the browser makes for each resource.
 - [Domain names and DNS](domain-names-and-dns.md): the first step of navigation.
 - [Hosting](hosting.md): where the files come from.
-- Measuring web performance and the DOM and events (later Frontend sections, not written yet).
+- Measuring web performance, and the DOM and events (not written yet).
 
 ## References
 

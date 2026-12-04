@@ -4,8 +4,8 @@ track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Domain names and DNS
@@ -83,14 +83,6 @@ Connecting a domain to a hosting platform usually means:
 1. The platform tells you which record to create, for example an `A` record for `example.com` and a `CNAME` for `www`.
 2. You add them at your DNS provider (often your registrar).
 3. You check with `dig` that the new values are returned, then wait for old caches to expire.
-
-## Pitfalls
-
-- **A long TTL right before a move.** If records have a TTL of a day, a change can take a day to reach everyone. Lower the TTL a day or two before a migration, then raise it again afterwards.
-- **A `CNAME` on the bare domain.** It isn't allowed; use your provider's `ALIAS` or flattening option, or an `A` record.
-- **Testing through your own cache.** You may still see old results after a change. Query the authoritative server directly (`dig @ns1.yourprovider.com example.com`) or a public resolver.
-- **Leftover records.** A `CNAME` still pointing to a service you no longer use can let someone else claim that name on the service (*subdomain takeover*). Remove records you don't need.
-- **Letting the domain expire.** Turn on auto-renew; an expired domain takes your site and email down and may be bought by someone else.
 
 ## Self-check
 

@@ -4,8 +4,8 @@ track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # HTTP
@@ -88,13 +88,7 @@ HTTPS is HTTP inside a TLS connection, normally on port 443 (plain HTTP uses por
 
 ### Versions
 
-| Version | Year | How it works | What it improved |
-|---|---|---|---|
-| HTTP/1.1 | 1997 | Text messages over TCP, one request at a time per connection | Persistent connections; browsers open about six connections per host to work in parallel |
-| HTTP/2 | 2015 | Binary frames over one TCP connection, many requests interleaved | Multiplexing and header compression; no need for many connections |
-| HTTP/3 | 2022 | The same ideas over QUIC, which runs on UDP | Faster connection setup, and one lost packet no longer stalls every request on the connection |
-
-The messages mean the same thing in every version: methods, status codes and headers don't change. Servers advertise HTTP/3 with an `Alt-Svc` header, and the browser switches to it on later requests.
+Methods, status codes and headers mean the same thing in every version; only the way messages travel changes. HTTP/1.1 (1997) sends text over TCP, one request at a time per connection. HTTP/2 (2015) interleaves many requests as binary frames over one TCP connection. HTTP/3 (2022) does the same over QUIC, which runs on UDP, connects faster and doesn't let one lost packet stall every request. [HTTP versions](http-versions.md) compares them in detail, along with gRPC, which runs on HTTP/2.
 
 ## In practice
 
@@ -129,14 +123,6 @@ const order = await res.json();
 
 In DevTools, the **Network** tab shows every request with its method, status, size and timing; right-click the column headers to add **Protocol** and see which HTTP version was used.
 
-## Pitfalls
-
-- **Expecting `fetch` to throw on errors.** It only rejects when the network fails. Always check `res.ok` or `res.status`.
-- **Changing data with `GET`.** Prefetching, crawlers and retries can trigger it by accident. Use `POST`, `PUT`, `PATCH` or `DELETE`.
-- **Returning `200` with an error in the body.** Clients, caches and monitoring rely on the status code. Use the right 4xx or 5xx code.
-- **Mixing up `401` and `403`.** One means log in; the other means you're logged in but not allowed.
-- **Forgetting `Content-Type`.** A JSON body sent without `Content-Type: application/json` may not be parsed by the server.
-
 ## Self-check
 
 1. What's the difference between a safe method and an idempotent one? Give an example of each.
@@ -156,11 +142,12 @@ In DevTools, the **Network** tab shows every request with its method, status, si
 
 ## Related
 
+- [HTTP versions](http-versions.md): HTTP/1.1, HTTP/2 and HTTP/3 compared, and where gRPC fits.
 - [How the internet works](how-the-internet-works.md): the TCP, UDP and QUIC layers HTTP runs on.
 - [Domain names and DNS](domain-names-and-dns.md): how the `Host` in a URL becomes an IP address.
 - [Hosting](hosting.md): the servers that answer HTTP requests.
 - [How browsers work](how-browsers-work.md): what the browser does with the responses.
-- HTTP caching, HTTPS and TLS (Backend track, not written yet): caching headers and the encryption layer in depth.
+- HTTP caching, HTTPS and TLS (not written yet): caching headers and the encryption layer in depth.
 
 ## References
 

@@ -87,7 +87,7 @@ Which models you can fine-tune, and how, depends on the provider: some offer fin
 
 - [Training and inference](training-and-inference.md): fine-tuning is a small extra round of training.
 - [Large language models](large-language-models.md): base models, instruct models and how they're made.
-- [Common terminology](common-terminology.md): fine-tuning next to the other terms of the track.
+- [Common terminology](common-terminology.md): fine-tuning next to the other key terms.
 - RAG vs fine-tuning (section 09, not written yet): a deeper comparison.
 
 ## References
