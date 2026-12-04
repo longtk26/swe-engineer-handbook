@@ -35,11 +35,12 @@ Claude Code doesn't load the skills in `.agents/skills/` on its own. Before star
 ## Writing rules
 
 - **English, plain and human.** Short sentences, everyday words, technical terms kept as they are. Explain a term the first time it appears or link to its page.
-- **Follow the roadmap's structure, not its text.** The section order and concept list come from the track's roadmap.sh roadmap. The explanations are written new. Never copy roadmap.sh topic text or any other source; link to it under References instead. The owner's changes win over the roadmap: the AI track skips the roadmap's Introduction and adds a Transformers page to How LLMs Work.
+- **Follow the roadmap's structure, not its text.** The section order and concept list come from the track's roadmap.sh roadmap. The explanations are written new. Never copy roadmap.sh topic text or any other source; link to it under References instead. The owner's changes win over the roadmap: the AI track skips the roadmap's Introduction and adds a Transformers page to How LLMs Work; version control (Git, repository hosting) is left out of the handbook; the Backend track leaves out the roadmap's Frontend Basics and Backend Languages blocks, the general Relational Databases/SQL page and Migrations, and its Relational Databases section goes deep into how the main databases differ inside.
 - **Fast to understand.** Every section of a page helps the reader understand the concept quickly. There is no "My experience" section.
 - **Never invent the owner's experience.** Don't write anecdotes, projects or opinions in their name anywhere.
 - **Products share a page.** When a roadmap group lists tools or vendors (vector databases, observability tools, model providers), write one comparison page for the group, not one page per product.
-- **Use the templates.** A concept page follows `templates/concept.md` section by section. Drop a section only when it truly has nothing to say, and never drop TL;DR, Self-check or Related.
+- **Use the templates, with judgement.** A concept page follows `templates/concept.md`, but a section stays only when it helps the reader. Pitfalls in particular appear only where readers really make mistakes with the topic; basic knowledge pages (such as the Internet section) have none. Never drop TL;DR, Self-check or Related.
+- **Write about the subject, not the handbook.** Page text explains the topic to the reader. It never talks about the handbook's own structure ("this track", "the Backend track points here", "these pages serve both tracks"). Plain navigation (Related links, Before and After this section) is fine.
 - **Link related concepts** with relative links, both ways: when page A links to B, add A to B's Related too.
 - **Cite official sources** (vendor docs, specs, papers) under References. No made-up links: only add a URL you have opened.
 

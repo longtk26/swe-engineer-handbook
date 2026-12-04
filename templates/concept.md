@@ -30,6 +30,8 @@ last_reviewed: <YYYY-MM-DD, set by the owner on approval>
 
 ## Pitfalls
 
+<Only when readers really make mistakes with this topic. Leave this section out for basic knowledge.>
+
 - <A common mistake, and how to avoid it.>
 - <…>
 

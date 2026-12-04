@@ -34,7 +34,8 @@ Each section folder also has an overview page from [templates/section.md](../../
 
 ## Rules
 
-- Never drop TL;DR, Self-check or Related. Other sections can go when they have nothing to say.
+- Never drop TL;DR, Self-check or Related. Other sections stay only when they help the reader: Pitfalls appear only where readers really make mistakes, so basic knowledge pages have none (owner's decision, 2026-12-04).
+- Page text is about the subject, never about the handbook's structure (tracks, sections).
 - No "My experience" section: every part of a page should help the reader understand the concept quickly (owner's decision, 2026-12-04).
 - Related links go both ways: if page A links to B, B links back to A.
 - References are official sources only, and only links that were actually opened.
