@@ -75,3 +75,4 @@ Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is in
   - Scopes: `ai`, `backend`, `frontend`, `devops` (content tracks), `features`, `templates`, `repo`, `api` and `web` (the website apps in `apps/`).
   - Example: `docs(ai): draft section 02 how llms work`.
 - One section or one feature per commit. Commit only when the owner asks.
+- **No watermark.** Commit messages and PR descriptions have no `Co-Authored-By: Claude …` trailer, no "Generated with Claude Code" line, and no emoji signature or other AI attribution.
