@@ -1,11 +1,11 @@
 ---
 title: The N+1 problem
 track: backend
-section: 03-relational-databases
+section: 01-relational-databases
 group: Relational Databases
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # The N+1 problem
@@ -116,10 +116,9 @@ SELECT * FROM customers WHERE id IN (7, 12, 31, ...);
 
 ## Related
 
-- [Relational databases and SQL](relational-databases-and-sql.md): joins and the `IN` operator.
-- [Migrations](migrations.md): adding the foreign key indexes that make these lookups fast.
-- ORMs (section 11, not written yet): where lazy loading and preloading come from.
-- Profiling database performance (section 11, not written yet): finding slow queries in general.
+- [Relational databases compared](relational-databases-compared.md): how each database's planner picks a join strategy.
+- ORMs (section 09, not written yet): where lazy loading and preloading come from.
+- Profiling database performance (section 09, not written yet): finding slow queries in general.
 
 ## References
 

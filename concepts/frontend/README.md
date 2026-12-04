@@ -8,7 +8,7 @@ roadmap: https://roadmap.sh/frontend
 
 How to build what users see and use in the browser: how the web works, HTML, CSS and JavaScript, frameworks, the tooling around them, and how to make sites fast, secure, accessible and deployable. It ends with apps beyond the browser (PWAs, desktop and mobile).
 
-The order follows the [Frontend roadmap](https://roadmap.sh/frontend). Read the sections in order the first time; later, jump to any page. Start with the [Basics track](../basics/): the internet and Git, which every role shares, are there and not repeated here.
+The order follows the [Frontend roadmap](https://roadmap.sh/frontend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
 **Progress:** 0 approved · 0 draft · 0 needs-rewrite · 41 not-started (41 pages)
 
@@ -128,7 +128,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Frontend security risks: XSS, CSRF and more | Web Security | OWASP Risks | ⬜ not-started |
 | CORS | Web Security | | ⬜ not-started |
 | Content Security Policy (CSP) | Web Security | CSP | ⬜ not-started |
-| HTTPS | Web Security | | ↪ Backend 08 HTTPS and TLS |
+| HTTPS | Web Security | | ↪ Backend 06 HTTPS and TLS |
 
 ### 12 Rendering and Meta-frameworks
 
@@ -159,7 +159,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Measuring web performance | Performance | Performance, Lighthouse, DevTools Usage | ⬜ not-started |
 | Service workers | Performance | Service Workers | ⬜ not-started |
 | Streamed responses | Performance | | ⬜ not-started |
-| Cache-Control | Performance | | ↪ Backend 06 HTTP caching |
+| Cache-Control | Performance | | ↪ Backend 04 HTTP caching |
 
 ### 16 Web Components
 
@@ -173,7 +173,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 |---|---|---|---|
 | GraphQL clients: Apollo and Relay | GraphQL | Apollo, Relay Modern | ⬜ not-started |
 
-GraphQL itself (schemas, queries, servers) is in Backend 06 GraphQL.
+GraphQL itself (schemas, queries, servers) is in Backend 02 APIs.
 
 ### 18 Accessibility
 
@@ -191,7 +191,7 @@ GraphQL itself (schemas, queries, servers) is in Backend 06 GraphQL.
 
 ## Notes
 
-- **Shared topics.** The Internet and Version Control sections, which every role needs, live in the [Basics track](../basics/). HTML, CSS and JavaScript live here and the Backend track points to them; HTTPS and HTTP caching live in the Backend track; AI in Development lives in the AI track.
+- **Shared topics.** The Internet section, which every role needs, lives in the [Basics](../basics/). Version control is left out of the handbook. HTML, CSS and JavaScript live here; HTTPS and HTTP caching live in the Backend track; AI in Development lives in the AI track.
 - **HTML, CSS and JavaScript** are single topics on the roadmap with no subtopics. They're split into a few pages here because each one is too big for one page.
 - **Type checkers** sit in 08 Tooling, next to bundlers and linters, instead of in their own section.
 - Section folders are created when a section is written. How pages are split may still change when each section is written.

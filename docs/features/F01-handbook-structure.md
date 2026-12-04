@@ -54,13 +54,13 @@ concepts/
 
 - Folder and file names are lowercase and hyphenated. Section folders start with a two-digit number in roadmap order.
 - Product groups share one comparison page, and closely related topics can share a page (the page's **Covers** column in the track README lists which roadmap topics it includes). This keeps a track readable: 92 pages for AI instead of about 190.
-- **Topics every role needs live in Basics.** A topic that every role track needs in the same form, such as the internet and Git, goes in the Basics track. Role tracks leave those sections out and point to Basics at their start, so each role track keeps to its own subject (owner's decision, 2026-12-04).
+- **Topics every role needs live in Basics.** A topic that every role track needs in the same form, such as how the internet works, goes in the Basics track. Role tracks leave those sections out and point to Basics at their start, so each role track keeps to its own subject (owner's decision, 2026-12-04).
 - **Other shared topics live in one track.** When two roadmaps list the same topic and it belongs to one role, it gets one page in that role's track, and the other tracks list it with `↪` and point there:
 
   | Topic | Lives in | Pointed to from |
   |---|---|---|
-  | Internet, Git and repository hosting | Basics | Frontend, Backend (left out of both) |
-  | HTML, CSS, JavaScript | Frontend | Backend |
+  | Internet | Basics | Frontend, Backend (left out of both) |
+  | HTML, CSS, JavaScript | Frontend | Backend (left out) |
   | HTTPS, HTTP caching | Backend | Frontend |
   | CORS, CSP | Frontend | Backend |
   | AI in Development (LLMs, prompting, agents, MCP, AI coding tools) | AI | Frontend, Backend |
@@ -69,7 +69,7 @@ concepts/
 
 ## Next steps
 
-- Basics: Internet and Version Control are drafted.
+- Basics: Internet is approved. Version control is left out of the handbook (owner's decision, 2026-12-04).
 - AI track: the index lists all 17 sections; section 01 How LLMs Work is approved. Sections 02 to 17 follow, one per review round.
-- Frontend (41 pages, 19 sections) and Backend (54 pages, 20 sections) are indexed; Backend sections 02 and 03 are drafted.
+- Frontend (41 pages, 19 sections) and Backend (51 pages, 18 sections) are indexed. Backend: section 01 Relational Databases is approved. The roadmap's Frontend Basics and Backend Languages blocks, the general Relational Databases/SQL page and Migrations are left out (owner's decision, 2026-12-04).
 - DevOps comes later.
