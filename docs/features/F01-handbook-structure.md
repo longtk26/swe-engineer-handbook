@@ -1,0 +1,61 @@
+# F01 Handbook structure
+
+| Status | Related features |
+|---|---|
+| In progress | [F02 Concept page template](F02-concept-template.md), [F05 Progress tracking](F05-progress-tracking.md) |
+
+## In short
+
+The handbook is split into **tracks** (AI, Backend, Frontend, DevOps). Each track is split into numbered **sections**, and each section holds one page per **concept**. The order comes from the matching roadmap on roadmap.sh.
+
+## Why
+
+A list of notes grows messy fast. Following a well-known roadmap gives a clear reading order, shows what's still missing, and makes it easy to find a page again: if you know where a topic sits on the roadmap, you know where it sits in the handbook.
+
+## How it works
+
+![The handbook is split into tracks, sections and concepts](diagrams/handbook-structure.drawio.svg)
+
+The roadmap only decides the order. The handbook decides the content.
+
+**Folders.** Each level is a folder with a `README.md`:
+
+```
+concepts/
+└── ai/                              a track
+    ├── README.md                    sections in order + progress table
+    ├── 01-introduction/             a section, numbered in roadmap order
+    │   ├── README.md                section overview + diagram
+    │   ├── diagrams/
+    │   └── ai-engineer-vs-ml-engineer.md   a concept page
+    └── 02-how-llms-work/
+```
+
+**Tracks and their roadmaps:**
+
+| Track | Folder | Roadmap | When |
+|---|---|---|---|
+| AI Engineer | `concepts/ai/` | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | First |
+| Backend | `concepts/backend/` | [roadmap.sh/backend](https://roadmap.sh/backend) | Later |
+| Frontend | `concepts/frontend/` | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Later |
+| DevOps | `concepts/devops/` | [roadmap.sh/devops](https://roadmap.sh/devops) | Later |
+
+**How a roadmap becomes folders.** A roadmap.sh roadmap has three levels: the main topics down its middle, groups of subtopics beside each one, and the subtopics themselves. They map like this:
+
+| On the roadmap | In the handbook |
+|---|---|
+| A main topic, e.g. "How LLMs Work" | A section folder, e.g. `02-how-llms-work/` |
+| A group, e.g. "Core LLM Elements" | A heading in the section README, and the `group` field of each page |
+| A subtopic, e.g. "Tokens" | A concept page, e.g. `tokens.md` |
+| A group of products, e.g. "Popular Vector DBs" | One comparison page for the whole group |
+
+## Rules
+
+- Folder and file names are lowercase and hyphenated. Section folders start with a two-digit number in roadmap order.
+- Product groups share one comparison page, so a track stays readable (about 70 pages for AI instead of about 190).
+- The structure follows the roadmap; the text never copies it. See the writing rules in [CLAUDE.md](../../CLAUDE.md).
+
+## Next steps
+
+- M1: create `concepts/ai/` with all 18 sections listed, then write sections 01 and 02 as the pilot.
+- Backend, Frontend and DevOps follow once the AI track is done. The order is still open.

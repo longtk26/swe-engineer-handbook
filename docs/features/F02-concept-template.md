@@ -1,0 +1,45 @@
+# F02 Concept page template
+
+| Status | Related features |
+|---|---|
+| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F03 Review workflow](F03-review-workflow.md), [F04 Diagrams](F04-diagrams.md) |
+
+## In short
+
+Every concept page has the same sections in the same order, so you always know where to look. The template is [templates/concept.md](../../templates/concept.md).
+
+## Why
+
+When every page has the same shape, you can skim the TL;DR for a quick refresh, jump to the self-check to test yourself, or read the whole page to relearn it. It also keeps Claude's drafts consistent, which makes reviewing faster.
+
+## How it works
+
+A page starts with a small block of details (frontmatter), then has these sections:
+
+| Section | What it holds | Who writes it |
+|---|---|---|
+| Frontmatter | Title, track, section, roadmap group, roadmap link, `status`, `last_reviewed` | Claude; you set `approved` and `last_reviewed` |
+| **TL;DR** | Two or three sentences you could say in an interview | Claude |
+| **Why it matters** | The problem it solves, and where you'd run into it | Claude |
+| **How it works** | Step-by-step explanation, a diagram when there's a flow or structure | Claude |
+| **In practice** | How it shows up in real code or systems, with a small example | Claude |
+| **My experience** | Where you've used it, what surprised you | **You only** |
+| **Pitfalls** | Common mistakes and how to avoid them | Claude |
+| **Self-check** | Questions to test yourself, with answers hidden in a fold-out | Claude |
+| **Related** | Links to related concepts, with how they relate | Claude |
+| **References** | Official docs, specs or papers | Claude |
+
+**Reading for review:** read the TL;DR, then answer the self-check questions before opening the answers.
+
+Each section folder also has an overview page from [templates/section.md](../../templates/section.md): a short introduction, a diagram, and the section's concepts grouped as on the roadmap.
+
+## Rules
+
+- Never drop TL;DR, Self-check or Related. Other sections can go when they have nothing to say.
+- Claude never writes in "My experience".
+- Related links go both ways: if page A links to B, B links back to A.
+- References are official sources only, and only links that were actually opened.
+
+## Next steps
+
+- Adjust the template after the M1 pilot (sections 01 and 02 of the AI track), based on your review, before writing the remaining sections.

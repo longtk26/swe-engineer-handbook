@@ -1,0 +1,70 @@
+# CLAUDE.md
+
+A personal software engineering handbook, written in Markdown. The owner reads it to review their knowledge. Claude drafts the pages; the owner reviews every page before it counts as theirs.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `README.md` | Home: tracks, how to read, status legend |
+| `concepts/<track>/` | One folder per track: `ai`, `backend`, `frontend`, `devops` |
+| `concepts/<track>/README.md` | The track's sections in order, with a progress table |
+| `concepts/<track>/NN-<section>/` | One folder per section, numbered in roadmap order |
+| `concepts/<track>/NN-<section>/README.md` | Section overview + diagram |
+| `concepts/<track>/NN-<section>/<concept>.md` | One page per concept |
+| `templates/` | `concept.md`, `section.md`, `feature.md`: copy these, never start from a blank page |
+| `docs/features/` | How the handbook works, one page per feature, indexed in `README.md` |
+| `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json` |
+
+## Skills
+
+Claude Code doesn't load the skills in `.agents/skills/` on its own. Before starting work, read the `SKILL.md` of every skill the task touches:
+
+| Task | Skill |
+|---|---|
+| Any diagram | `drawio` (and the Mermaid or XML reference it links to) |
+| A docs website or other Next.js code | `nextjs-skills` |
+| Go backend code or examples | `gin-skills` |
+| Design standard for a website (PRODUCT.md, DESIGN.md) | `product-design` |
+
+## Writing rules
+
+- **English, plain and human.** Short sentences, everyday words, technical terms kept as they are. Explain a term the first time it appears or link to its page.
+- **Follow the roadmap's structure, not its text.** The section order and concept list come from the track's roadmap.sh roadmap. The explanations are written new. Never copy roadmap.sh topic text or any other source; link to it under References instead.
+- **Never invent the owner's experience.** The "My experience" section of a concept page is the owner's. Leave its placeholder for them to fill. Don't write anecdotes, projects or opinions in their name anywhere.
+- **Products share a page.** When a roadmap group lists tools or vendors (vector databases, observability tools, model providers), write one comparison page for the group, not one page per product.
+- **Use the templates.** A concept page follows `templates/concept.md` section by section. Drop a section only when it truly has nothing to say, and never drop TL;DR, Self-check or Related.
+- **Link related concepts** with relative links, both ways: when page A links to B, add A to B's Related too.
+- **Cite official sources** (vendor docs, specs, papers) under References. No made-up links: only add a URL you have opened.
+
+## Review workflow
+
+- A new or rewritten page gets `status: draft`. Only the owner sets `approved`.
+- When the owner asks for changes, set `needs-rewrite`, rewrite, then set `draft` again.
+- After changing a page's status, update the progress table in the track's README.
+- Deliver one section per round, so each review stays small.
+- Details: [docs/features/F03-review-workflow.md](docs/features/F03-review-workflow.md).
+
+## Diagrams
+
+Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is installed at `/Applications/draw.io.app/Contents/MacOS/draw.io`.
+
+- **When:** a flow, a pipeline, a lifecycle, a structure of parts, or a comparison with structure. A plain definition doesn't get a diagram. Every section README gets one.
+- **Format:** `.drawio.svg` (an SVG with the editable diagram embedded). It shows as an image in Markdown preview and on GitHub, and opens for editing in draw.io.
+- **Where:** a `diagrams/` folder next to the page, e.g. `concepts/ai/10-rags/diagrams/rag-pipeline.drawio.svg`. Lowercase hyphenated names.
+- **How:** write Mermaid to a temporary `.mmd`, convert to `.drawio`, export to `.drawio.svg` with `-e`, then delete the `.mmd` and `.drawio`. Use XML only when Mermaid can't express it.
+- **Embed:** `![Short description](diagrams/name.drawio.svg)`, followed by one sentence saying what to notice.
+- **Edit later:** open the `.drawio.svg` in draw.io and save. Don't hand-edit the SVG.
+- Details: [docs/features/F04-diagrams.md](docs/features/F04-diagrams.md).
+
+## Feature docs
+
+`docs/features/` describes how the handbook itself works, in plain language. When you add or change how the handbook works (structure, template, workflow, tooling), update the feature page and the table of contents in `docs/features/README.md`, including the Related column on both sides. New features use `templates/feature.md` and the next free ID (`F06`, `F07`, …).
+
+## Git
+
+- Conventional Commits: `<type>(<scope>): <summary>`, imperative, lowercase, no period, at most 72 characters.
+  - Types: `docs` (handbook content), `feat` (a new handbook feature), `chore`, `fix`, `refactor`.
+  - Scopes: `ai`, `backend`, `frontend`, `devops`, `features`, `templates`, `repo`.
+  - Example: `docs(ai): draft section 02 how llms work`.
+- One section or one feature per commit. Commit only when the owner asks.

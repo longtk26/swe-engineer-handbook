@@ -1,0 +1,50 @@
+# SWE Engineer Handbook
+
+My personal handbook of software engineering knowledge: the concepts I've learned, how they work, and what I've seen in practice. I come back to it to review what I know and to keep notes on what I'm learning.
+
+## Tracks
+
+Each track follows the structure of a [roadmap.sh](https://roadmap.sh) roadmap: an ordered list of **sections**, and inside each section, one page per **concept**.
+
+| Track | Based on | Status |
+|---|---|---|
+| [AI Engineer](concepts/ai/) | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | Starting |
+| Backend | [roadmap.sh/backend](https://roadmap.sh/backend) | Planned |
+| Frontend | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Planned |
+| DevOps | [roadmap.sh/devops](https://roadmap.sh/devops) | Planned |
+
+## How to read it
+
+1. Open a track's README. It lists the sections in order, with a progress table.
+2. Open a section's README for a short overview and a diagram of how its concepts fit together.
+3. Open a concept page. Each one has the same shape: TL;DR, why it matters, how it works, my experience, pitfalls, self-check questions, related concepts and references.
+
+To review, read the TL;DR and try the self-check questions without looking at the rest of the page.
+
+## Page status
+
+Every concept page shows how far along it is:
+
+| Status | Meaning |
+|---|---|
+| ⬜ not-started | The page is planned but not written yet |
+| 📝 draft | Written, waiting for my review |
+| 🔁 needs-rewrite | Reviewed, needs changes before I accept it |
+| ✅ approved | Reviewed and accepted as my own notes |
+
+How a page moves between these is explained in [F03 Review workflow](docs/features/F03-review-workflow.md).
+
+## Repository layout
+
+```
+swe-engineer-handbook/
+├── README.md            this page
+├── CLAUDE.md            writing rules for Claude (and any agent)
+├── concepts/<track>/    the handbook itself, one folder per track
+├── templates/           page templates: concept, section, feature
+└── docs/features/       how the handbook works, one page per feature
+```
+
+## Features
+
+What the handbook does and how it works is described in [docs/features](docs/features/README.md).

@@ -1,0 +1,11 @@
+# macOS
+.DS_Store
+
+# draw.io backups and temporary diagram sources
+*.drawio.bkp
+.$*.bkp
+*.mmd
+
+# Editors
+.vscode/
+.idea/

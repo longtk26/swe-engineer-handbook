@@ -1,0 +1,32 @@
+# Features
+
+How the handbook works. Each feature has its own page, written in plain language. Start with F01 if you're new here.
+
+## Table of contents
+
+| ID | Feature | Status | Related | In one line |
+|---|---|---|---|---|
+| [F01](F01-handbook-structure.md) | Handbook structure | In progress | F02, F05 | Tracks → sections → concepts, ordered like the roadmap.sh roadmaps |
+| [F02](F02-concept-template.md) | Concept page template | In progress | F01, F03, F04 | Every concept page has the same sections, so pages are easy to scan and review |
+| [F03](F03-review-workflow.md) | Review workflow | Done | F02, F05 | Claude drafts, you review, and only you mark a page approved |
+| [F04](F04-diagrams.md) | Diagrams | Done | F02 | draw.io diagrams saved as `.drawio.svg`: an image in the page, editable in draw.io |
+| [F05](F05-progress-tracking.md) | Progress tracking | Planned | F01, F03 | A table in each track's README shows the status of every concept |
+
+**Status:** *Planned* = agreed, not built yet. *In progress* = partly built, or may still change. *Done* = working as described.
+
+## How the features fit together
+
+- **Writing a page** uses F01 (where it goes), F02 (what's in it) and F04 (its diagrams).
+- **Reviewing a page** uses F03 (statuses and who changes them), and F05 shows the result for the whole track.
+
+## Ideas for later
+
+Not planned yet. Each gets an ID when we decide to build it.
+
+- **Docs website:** VitePress or Docusaurus reading the same Markdown files, with a sidebar and search.
+- **Search:** find a concept across all tracks.
+- **Quiz mode:** turn the self-check questions into a review session.
+
+## Adding a feature
+
+Copy [templates/feature.md](../../templates/feature.md), give it the next free ID, add a row above, and add its ID to the Related column of every feature it relates to.

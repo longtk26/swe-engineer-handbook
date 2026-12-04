@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "drawio": {
+      "commit": "fe1245e9bfd3c6ee05e0b480e5eebe3deaa226ac",
+      "computedHash": "713c8418c76c5a8990c686f49f693bb15ff277c7c89a431dcf92661885714763",
+      "skillPath": "plugins/claude-code/skills/drawio/SKILL.md",
+      "source": "jgraph/drawio-mcp",
+      "sourceType": "github"
+    },
+    "gin-skills": {
+      "commit": "e550166592838f7d2ee368ad53e506fd08de968f",
+      "computedHash": "1efe992cf0773e4d2bd78c874232769bc4a5d0a4ec1ff05354f48dc705e6567c",
+      "skillPath": ".agents/skills/gin-skills/SKILL.md",
+      "source": "longtk26/ai-agents",
+      "sourceType": "github"
+    },
+    "nextjs-skills": {
+      "commit": "e550166592838f7d2ee368ad53e506fd08de968f",
+      "computedHash": "21b3bbda438d88c625496c36e207b9108af97d69ae8ae0d563bac158ecfb0e02",
+      "skillPath": ".agents/skills/nextjs-skills/SKILL.md",
+      "source": "longtk26/ai-agents",
+      "sourceType": "github"
+    },
+    "product-design": {
+      "commit": "e550166592838f7d2ee368ad53e506fd08de968f",
+      "computedHash": "86c6f6cfb02b7250e33b2f8e55202bab40f42644eee7706a402ea513b63b70a8",
+      "skillPath": ".agents/skills/product-design/SKILL.md",
+      "source": "longtk26/ai-agents",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

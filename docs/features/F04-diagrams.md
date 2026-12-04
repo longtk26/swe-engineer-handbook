@@ -1,0 +1,46 @@
+# F04 Diagrams
+
+| Status | Related features |
+|---|---|
+| Done | [F02 Concept page template](F02-concept-template.md) |
+
+## In short
+
+Diagrams are drawn with draw.io and saved as `.drawio.svg` files. Each file is an ordinary image in the page, and it also contains the full diagram, so draw.io can open and edit it.
+
+## Why
+
+Some concepts are much easier to understand as a picture: a pipeline, a loop, a request going through several parts. One file that is both the image and the editable source means no separate source file can get out of date.
+
+## How it works
+
+![From Mermaid text to an editable .drawio.svg](diagrams/diagram-pipeline.drawio.svg)
+
+Claude writes the diagram as short text, draw.io turns it into a diagram, and the saved SVG is both the image and the source.
+
+1. Claude writes the diagram as Mermaid text, or as draw.io XML when it needs exact positions. A loop such as the [review workflow](diagrams/review-workflow.drawio.svg) needs XML, because the automatic layout puts its labels on top of each other.
+2. The draw.io desktop app turns it into an editable diagram, then exports it as `name.drawio.svg` with the diagram embedded.
+3. The temporary files are deleted. Only the `.drawio.svg` is kept.
+4. The page shows it like any image: `![Short description](diagrams/name.drawio.svg)`.
+
+**Editing a diagram yourself:** open the `.drawio.svg` in the draw.io desktop app, change it, and save. To edit it inside VS Code instead, install the *Draw.io Integration* extension (`hediet.vscode-drawio`).
+
+**Tools used:**
+
+| Tool | Used for |
+|---|---|
+| `drawio` skill (from `jgraph/drawio-mcp`, in `.agents/skills/drawio/`) | Tells Claude how to write and export diagrams |
+| draw.io desktop 32.6.1 | Converts Mermaid, exports SVG with the diagram embedded |
+
+## Rules
+
+- **When to draw:** a flow, a pipeline, a lifecycle, a structure of parts, or a comparison with structure. A plain definition doesn't need one. Every section overview gets one.
+- **Where:** a `diagrams/` folder next to the page that uses it.
+- **Names:** lowercase and hyphenated, describing the content, e.g. `rag-pipeline.drawio.svg`.
+- **In the page:** a short description in the image's alt text, then one sentence saying what to notice.
+- **Check before keeping it:** Claude renders each diagram and looks at it. Overlapping labels or crossing lines get fixed before the diagram goes into a page.
+- Never edit the SVG by hand; edit it in draw.io.
+
+## Next steps
+
+None for now.
