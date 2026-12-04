@@ -19,7 +19,7 @@ Some concepts are much easier to understand as a picture: a pipeline, a loop, a 
 Claude writes the diagram as short text, draw.io turns it into a diagram, and the saved SVG is both the image and the source.
 
 1. Claude writes the diagram as Mermaid text, or as draw.io XML when it needs exact positions. A loop such as the [review workflow](diagrams/review-workflow.drawio.svg) needs XML, because the automatic layout puts its labels on top of each other.
-2. The draw.io desktop app turns it into an editable diagram, then exports it as `name.drawio.svg` with the diagram embedded.
+2. The draw.io desktop app turns it into an editable diagram, then exports it as `name.drawio.svg` with the diagram embedded and the light theme (`-e --theme light`). Without the light theme, draw.io writes colours that turn dark when the reader's screen is in dark mode.
 3. The temporary files are deleted. Only the `.drawio.svg` is kept.
 4. The page shows it like any image: `![Short description](diagrams/name.drawio.svg)`.
 
@@ -38,10 +38,12 @@ Claude writes the diagram as short text, draw.io turns it into a diagram, and th
 - **Where:** a `diagrams/` folder next to the page that uses it.
 - **Names:** lowercase and hyphenated, describing the content, e.g. `rag-pipeline.drawio.svg`.
 - **In the page:** a short description in the image's alt text, then one sentence saying what to notice.
+- **Where it's needed:** a concept page that talks about a diagram shows it, even when the section overview has the same one. No "see the diagram in the overview" pointers.
 - **Colours by role,** from draw.io's calm palette, the same in every diagram: blue (`#EEF4FF`/`#9DB8F2`) for steps, purple (`#F3EEFF`/`#B9A6F0`) for data and models, green (`#E7F6EC`/`#8BCB9F`) for results, yellow (`#FFF6E0`/`#E8C36A`) for decisions, orange (`#FFF0E5`/`#F0B48A`) for rework and retries, gray (`#F2F4F7`/`#B8C0CC`) for outside systems.
 - **Loops and branches:** for a Mermaid flowchart with a loop back, try the ELK layout (`config: layout: elk`) and keep whichever layout renders cleaner; when labels still overlap, write XML with fixed positions.
 - **Check before keeping it:** Claude renders each diagram and looks at it. Overlapping labels or crossing lines get fixed before the diagram goes into a page.
 - Never edit the SVG by hand; edit it in draw.io.
+- **On the website** a diagram opens in a viewer when clicked, where readers can zoom and move it, so a detailed diagram stays readable on a phone ([F06](F06-handbook-website.md)).
 
 ## Next steps
 
