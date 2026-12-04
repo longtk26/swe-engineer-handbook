@@ -1,0 +1,47 @@
+# Run the handbook website on this machine.
+#   make be   Postgres (Docker) + migrations + the Go API on http://127.0.0.1:8090
+#   make fe   the Next.js reader on http://localhost:3000, using the API from make be
+# Run them in two terminals: be first, then fe.
+
+API_DIR := apps/api
+WEB_DIR := apps/web
+API_PORT ?= 8090
+FE_PORT ?= 3000
+API_URL := http://127.0.0.1:$(API_PORT)
+
+.DEFAULT_GOAL := help
+
+help: ## List the targets
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-10s %s\n", $$1, $$2}'
+
+be: db migrate ## Postgres + migrations + the API on :8090 (Ctrl+C stops the API only)
+	@test -f $(API_DIR)/.env || cp $(API_DIR)/.env.example $(API_DIR)/.env
+	cd $(API_DIR) && PORT=$(API_PORT) go run cmd/main.go
+
+fe: ## The reader on :3000, reading from the API of make be
+	@test -d $(WEB_DIR)/node_modules || (cd $(WEB_DIR) && pnpm install)
+	@curl -fsS -o /dev/null $(API_URL)/health || echo "warning: no API on $(API_URL); start it with make be in another terminal"
+	cd $(WEB_DIR) && HANDBOOK_API_URL=$(API_URL) pnpm dev --port $(FE_PORT)
+
+db: ## Start the handbook Postgres (Docker, port 5433) and wait until it is ready
+	@docker info > /dev/null 2>&1 || (echo "Docker is not running" && exit 1)
+	cd $(API_DIR) && docker compose up -d --wait postgres
+
+migrate: ## Apply pending migrations (needs the migrate CLI: brew install golang-migrate)
+	@command -v migrate > /dev/null || (echo "migrate not found: brew install golang-migrate" && exit 1)
+	cd $(API_DIR) && bash scripts/migrate-up.sh
+
+db-stop: ## Stop Postgres (data is kept in a Docker volume)
+	cd $(API_DIR) && docker compose stop postgres
+
+check: ## Lint and typecheck the API and the reader
+	cd $(API_DIR) && $(MAKE) lint
+	cd $(WEB_DIR) && pnpm exec tsc --noEmit && pnpm lint
+
+test: ## Unit tests of the API
+	cd $(API_DIR) && $(MAKE) test
+
+build: ## Production build of the reader (needs the API running)
+	cd $(WEB_DIR) && HANDBOOK_API_URL=$(API_URL) pnpm build
+
+.PHONY: help be fe db migrate db-stop check test build

@@ -56,7 +56,18 @@ swe-engineer-handbook/
 
 **How the API reads the handbook.** On every start it reads the root README (tracks, in order), each track README (sections and every concept, written or not) and each written page, then replaces the page index in Postgres in one transaction. A page's frontmatter wins over the README for status, title and group. `↪` labels such as `↪ Backend 04 Git` are turned into links to the page, or to the section when no page matches. A broken link or bad frontmatter is logged as a warning and doesn't stop the start.
 
-The web app renders the Markdown itself (GitHub-flavoured Markdown, code highlighting, `<details>` answers, relative image links rewritten to the assets endpoint).
+The web app renders the Markdown itself (GitHub-flavoured Markdown, code highlighting, `<details>` answers, relative image links rewritten to the assets endpoint). Every page is prerendered at build time and refreshed from the API every 10 minutes. Reading works without JavaScript, the theme switch included; scripts only add the copy buttons, the mobile menu and the highlighted "On this page" entry.
+
+### Run it locally
+
+Needs Docker, Go, [golang-migrate](https://github.com/golang-migrate/migrate) (`brew install golang-migrate`) and pnpm. In two terminals, from the repository root:
+
+```bash
+make be   # Postgres in Docker (port 5433), migrations, then the API on http://127.0.0.1:8090
+make fe   # the website on http://localhost:3000, reading from that API
+```
+
+The API reads the Markdown once when it starts, so restart `make be` after editing a page. `make help` lists the other targets (`db-stop`, `check`, `test`, `build`).
 
 ## Rules
 
@@ -70,8 +81,8 @@ The web app renders the Markdown itself (GitHub-flavoured Markdown, code highlig
 |---|---|
 | W0 Design standard ✓ | `PRODUCT.md` and `DESIGN.md` with the product-design skill, linted, reviewed by a fresh agent |
 | W1 API ✓ | Bootstrap `apps/api` from the template, drop auth, content module (Markdown loader, page index in Postgres, endpoints), tests |
-| W2 Web | Bootstrap `apps/web`, apply `DESIGN.md` tokens, layout shell (header, sidebar, content, on-page contents), home, track, section and concept pages, light and dark mode |
-| W3 Local stack | Docker Compose for Postgres and the API, `make dev` to run everything |
-| W4 Deploy | GitHub repository, Neon database, API on Render, Fly.io or Railway, web on Vercel, CI for lint and tests |
+| W2 Web ✓ | Bootstrap `apps/web`, apply `DESIGN.md` tokens, layout shell (header, sidebar, content, on-page contents), home, track, section and concept pages, light and dark mode |
+| W3 Local stack ✓ | Postgres in Docker Compose, `make be` and `make fe` at the repository root |
+| W4 Deploy | API Dockerfile, GitHub repository, Neon database, API on Render, Fly.io or Railway, web on Vercel, CI for lint and tests |
 
 Later: progress dashboard ([F05](F05-progress-tracking.md) on the web), review from the UI ([F03](F03-review-workflow.md)), search, quiz mode.
