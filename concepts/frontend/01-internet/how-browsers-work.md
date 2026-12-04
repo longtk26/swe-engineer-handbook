@@ -88,10 +88,6 @@ for (const box of boxes) {
 
 To see the pipeline yourself, open DevTools, go to the **Performance** panel, record a page load, and look for *Parse HTML*, *Recalculate Style*, *Layout*, *Paint* and long tasks marked in red.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Blocking scripts in the `<head>`.** A plain `<script>` there delays everything after it. Use `defer` or `type="module"`.

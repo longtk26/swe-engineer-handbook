@@ -24,11 +24,11 @@ The roadmap only decides the order. The handbook decides the content.
 concepts/
 └── ai/                              a track
     ├── README.md                    sections in order + progress table
-    ├── 01-introduction/             a section, numbered in roadmap order
+    ├── 01-how-llms-work/            a section, numbered in roadmap order
     │   ├── README.md                section overview + diagram
     │   ├── diagrams/
-    │   └── ai-engineer-vs-ml-engineer.md   a concept page
-    └── 02-how-llms-work/
+    │   └── tokens.md                a concept page
+    └── 02-prompt-engineering/
 ```
 
 **Tracks and their roadmaps:**
@@ -44,7 +44,7 @@ concepts/
 
 | On the roadmap | In the handbook |
 |---|---|
-| A main topic, e.g. "How LLMs Work" | A section folder, e.g. `02-how-llms-work/` |
+| A main topic, e.g. "How LLMs Work" | A section folder, e.g. `01-how-llms-work/` |
 | A group, e.g. "Core LLM Elements" | A heading in the section README, and the `group` field of each page |
 | A subtopic, e.g. "Tokens" | A concept page, e.g. `tokens.md` |
 | A group of products, e.g. "Popular Vector DBs" | One comparison page for the whole group |

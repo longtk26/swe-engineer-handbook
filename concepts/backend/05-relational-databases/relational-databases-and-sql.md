@@ -34,7 +34,9 @@ Relationships come from foreign keys:
 - **One-to-many:** one customer has many orders (`orders.customer_id`).
 - **Many-to-many:** orders and products, through a joining table (`order_items` with `order_id` and `product_id`).
 
-The diagram in the [section overview](README.md) shows these relationships.
+![A small shop schema: customers place orders, and each order has items that point to products](diagrams/shop-schema.drawio.svg)
+
+Each line is a relationship through a foreign key: one customer has many orders, and order items link orders to products.
 
 ### Constraints
 
@@ -96,10 +98,6 @@ LIMIT 10;
 ```
 
 Money is stored as whole cents in an integer column, which avoids the rounding errors of floating-point numbers.
-
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
 
 ## Pitfalls
 

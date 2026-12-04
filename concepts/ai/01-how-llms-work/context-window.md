@@ -1,11 +1,11 @@
 ---
 title: Context and the context window
 track: ai
-section: 02-how-llms-work
+section: 01-how-llms-work
 group: Core LLM Elements
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Context and the context window
@@ -64,10 +64,6 @@ if count.input_tokens > INPUT_BUDGET:
     history = summarise_old_turns(history)  # your own trimming or summarising step
 ```
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Stuffing everything in.** A bigger window doesn't mean the model uses all of it well. Curate.
@@ -99,6 +95,7 @@ if count.input_tokens > INPUT_BUDGET:
 - [Large language models](large-language-models.md): why the model is stateless.
 - [Training and inference](training-and-inference.md): why long inputs delay the first token.
 - [Common terminology](common-terminology.md): context engineering, RAG and agents, which all manage the context window.
+- [Transformers](transformers.md): the network design that reads the tokens and predicts the next one.
 
 ## References
 

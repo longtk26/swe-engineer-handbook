@@ -1,11 +1,11 @@
 ---
 title: Training and inference
 track: ai
-section: 02-how-llms-work
+section: 01-how-llms-work
 group: Common Terminology
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Training and inference
@@ -71,10 +71,6 @@ cost = usage.input_tokens / 1e6 * INPUT_PRICE + usage.output_tokens / 1e6 * OUTP
 
 Logging these numbers for every request is the start of cost monitoring.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Thinking feedback in a chat trains the model.** Nothing you say during inference changes the weights. To change behaviour, change the prompt or context, or fine-tune.
@@ -107,8 +103,7 @@ Logging these numbers for every request is the start of cost monitoring.
 - [Common terminology](common-terminology.md): includes inference engineering, the work of making inference fast and cheap.
 - [Context and the context window](context-window.md): why long inputs slow down prefill and cost more.
 - [Sampling parameters](sampling-parameters.md): how each output token is picked during decode.
-- [AI engineer vs ML engineer](../01-introduction/ai-engineer-vs-ml-engineer.md): who usually does training and who does inference.
-- [Impact on product development](../01-introduction/impact-on-product-development.md): what per-request cost means for a product.
+- [Transformers](transformers.md): the network design that reads the tokens and predicts the next one.
 
 ## References
 

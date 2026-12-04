@@ -1,11 +1,11 @@
 ---
 title: Tokens
 track: ai
-section: 02-how-llms-work
+section: 01-how-llms-work
 group: Core LLM Elements
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Tokens
@@ -74,10 +74,6 @@ print(len(enc.encode("Tokenization is surprisingly unintuitive.")))  # 7
 
 Gemini has its own `countTokens` method. Don't use one provider's tokenizer to estimate another's: `tiktoken` undercounts Claude tokens, for example.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Using the wrong tokenizer.** Counts differ between model families; estimate with the one you'll call.
@@ -107,6 +103,7 @@ Gemini has its own `countTokens` method. Don't use one provider's tokenizer to e
 - [Sampling parameters](sampling-parameters.md): how the next token is chosen.
 - [Training and inference](training-and-inference.md): why output tokens are slower and pricier than input tokens.
 - [Common terminology](common-terminology.md): short definitions of related terms.
+- [Transformers](transformers.md): the network design that reads the tokens and predicts the next one.
 
 ## References
 

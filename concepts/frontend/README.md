@@ -102,15 +102,15 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| How LLMs work | Learn the Basics | How LLMs work | ↪ AI 02 Large language models |
-| AI vs traditional coding | Learn the Basics | AI vs Traditional Coding | ↪ AI 18 AI vs traditional coding |
-| Using AI for code review, refactoring and docs | Learn the Basics | Applications, Code Reviews, Refactoring, Docs Generation | ↪ AI 18 Using AI for code review, refactoring and docs |
-| AI coding tools | AI Assisted Coding | Claude Code, Cursor, Copilot, Antigravity | ↪ AI 18 AI coding tools compared |
-| Prompting techniques | AI in Development | Prompting Techniques | ↪ AI 03 Prompt Engineering |
-| Agents | AI in Development | Agents | ↪ AI 11 What is an AI agent |
-| MCP | AI in Development | MCP | ↪ AI 12 What is MCP |
-| Skills | AI in Development | Skills | ↪ AI 12 MCP skills and apps |
-| Implementing AI | Implementing AI | Gemini, OpenAI, Anthropic | ↪ AI 06 Model APIs and SDKs compared |
+| How LLMs work | Learn the Basics | How LLMs work | ↪ AI 01 Large language models |
+| AI vs traditional coding | Learn the Basics | AI vs Traditional Coding | ↪ AI 17 AI vs traditional coding |
+| Using AI for code review, refactoring and docs | Learn the Basics | Applications, Code Reviews, Refactoring, Docs Generation | ↪ AI 17 Using AI for code review, refactoring and docs |
+| AI coding tools | AI Assisted Coding | Claude Code, Cursor, Copilot, Antigravity | ↪ AI 17 AI coding tools compared |
+| Prompting techniques | AI in Development | Prompting Techniques | ↪ AI 02 Prompt Engineering |
+| Agents | AI in Development | Agents | ↪ AI 10 What is an AI agent |
+| MCP | AI in Development | MCP | ↪ AI 11 What is MCP |
+| Skills | AI in Development | Skills | ↪ AI 11 MCP skills and apps |
+| Implementing AI | Implementing AI | Gemini, OpenAI, Anthropic | ↪ AI 05 Model APIs and SDKs compared |
 
 ### 09 Auth Strategies
 

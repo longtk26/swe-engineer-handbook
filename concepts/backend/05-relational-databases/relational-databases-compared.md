@@ -60,10 +60,6 @@ CREATE TABLE products (id INTEGER PRIMARY KEY, name TEXT NOT NULL);
 
 Small differences like these are why an ORM or a migration tool is usually written against one specific database.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Testing on SQLite, running on PostgreSQL.** Differences in types and SQL can hide bugs; run integration tests against the same database as production.

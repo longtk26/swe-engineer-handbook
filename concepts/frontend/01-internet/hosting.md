@@ -65,10 +65,6 @@ Putting a typical frontend live on a frontend platform:
 
 For a purely static site, GitHub Pages can serve files straight from a repository. Frontend 15 Deployment (not written yet) compares the platforms in detail.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Paying for a server you don't need.** If every page can be built ahead of time, static hosting is faster, cheaper and safer.

@@ -1,11 +1,11 @@
 ---
 title: Large language models
 track: ai
-section: 02-how-llms-work
+section: 01-how-llms-work
 group: Common Terminology
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Large language models
@@ -20,20 +20,22 @@ LLMs are the engine under almost every feature in this track. Their strengths de
 
 1. **Split the text into tokens.** The input is broken into small pieces: words, parts of words, punctuation ([Tokens](tokens.md)).
 2. **Turn tokens into numbers.** Each token becomes a vector, a long list of numbers the network can work with.
-3. **Let tokens look at each other.** The network is a *transformer*. Its *attention* layers let each token take information from the tokens before it, so "bank" means something different in "river bank" and "bank account".
+3. **Let tokens look at each other.** The network is a [transformer](transformers.md). Its *attention* layers let each token take information from the tokens before it, so "bank" means something different in "river bank" and "bank account".
 4. **Score every possible next token.** The last layer gives a score to every token in the vocabulary. The scores become probabilities.
 5. **Pick one.** One token is chosen from those probabilities ([Sampling parameters](sampling-parameters.md)).
 6. **Repeat.** The chosen token is added to the input and the model runs again. Generating text one token at a time like this is called *autoregressive* generation.
 7. **Stop** when the model produces a special end token or reaches the output limit.
 
-The diagram in the [section overview](README.md) shows this loop.
+![How an LLM turns your text into an answer, one token at a time](diagrams/generation-loop.drawio.svg)
+
+Notice the loop: each chosen token goes back into the context, so the model runs once per token it writes.
 
 ### Key terms
 
 | Term | Meaning |
 |---|---|
 | Parameters (weights) | The numbers learned during training. Large models have billions of them. |
-| Transformer | The network design almost all LLMs use, introduced in the 2017 paper *Attention Is All You Need*. |
+| Transformer | The network design almost all LLMs use, introduced in the 2017 paper *Attention Is All You Need* ([Transformers](transformers.md)). |
 | Base model | A model straight after pre-training. It continues text well but doesn't follow instructions reliably. |
 | Instruct or chat model | A base model trained further to follow instructions and hold a conversation. This is what APIs serve. |
 | Reasoning model | A model trained to write out intermediate reasoning ("thinking") before its answer, which helps on hard problems at the cost of more tokens and time. |
@@ -78,10 +80,6 @@ for block in response.content:
 
 If you send only the last message, the model has no way to know the name. Chat apps that seem to "remember" are resending, summarising or retrieving the history for you.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Treating output as fact.** An LLM produces likely text, not checked truth. Give it sources and ask for citations when facts matter.
@@ -109,13 +107,12 @@ If you send only the last message, the model has no way to know the name. Chat a
 ## Related
 
 - [Tokens](tokens.md): what the model actually reads and writes.
+- [Transformers](transformers.md): the network design inside every LLM.
 - [Context and the context window](context-window.md): the limit on what the model can see.
 - [Sampling parameters](sampling-parameters.md): how the next token is picked.
 - [Training and inference](training-and-inference.md): how the model is made and how it's used.
 - [Fine-tuning](fine-tuning.md): training an existing LLM further on your own examples.
 - [Common terminology](common-terminology.md): short definitions of related terms.
-- [What is an AI engineer](../01-introduction/what-is-an-ai-engineer.md): the role that builds on LLMs.
-- [Impact on product development](../01-introduction/impact-on-product-development.md): what LLM behaviour means for products.
 
 ## References
 

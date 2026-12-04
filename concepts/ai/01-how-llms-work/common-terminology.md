@@ -1,11 +1,11 @@
 ---
 title: Common terminology
 track: ai
-section: 02-how-llms-work
+section: 01-how-llms-work
 group: Common Terminology
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Common terminology
@@ -24,6 +24,8 @@ AI engineering has a lot of vocabulary, and many terms depend on each other: RAG
 
 **Large language model (LLM).** A neural network trained on huge amounts of text to predict the next token, which lets it write, summarise, translate and code. → [Large language models](large-language-models.md)
 
+**Transformer.** The neural network design inside almost every LLM: a stack of blocks in which *attention* lets each token take information from the tokens before it. → [Transformers](transformers.md)
+
 **Training.** Adjusting a model's weights by showing it data; done once per model version, at high cost. → [Training and inference](training-and-inference.md)
 
 **Inference.** Running a trained model to get output. Every API call is inference. → [Training and inference](training-and-inference.md)
@@ -36,21 +38,21 @@ AI engineering has a lot of vocabulary, and many terms depend on each other: RAG
 
 **Context window.** The maximum number of tokens a model can take in one request, input and output together. → [Context and the context window](context-window.md)
 
-**Prompt engineering.** Writing the instructions and examples you give a model so it reliably does what you want. → Section 03 (not written yet)
+**Prompt engineering.** Writing the instructions and examples you give a model so it reliably does what you want. → Section 02 (not written yet)
 
-**Context engineering.** Deciding everything the model sees in a request, not only the prompt: retrieved documents, conversation history, tool results, memory, and what to leave out. → Section 04 (not written yet)
+**Context engineering.** Deciding everything the model sees in a request, not only the prompt: retrieved documents, conversation history, tool results, memory, and what to leave out. → Section 03 (not written yet)
 
 ### Search over your own data
 
-**Embeddings.** Lists of numbers that represent the meaning of a piece of text (or an image), so that similar meanings have similar numbers. → Section 07 (not written yet)
+**Embeddings.** Lists of numbers that represent the meaning of a piece of text (or an image), so that similar meanings have similar numbers. → Section 06 (not written yet)
 
-**Vector databases.** Databases that store embeddings and quickly find the ones closest to a query. → Section 09 (not written yet)
+**Vector databases.** Databases that store embeddings and quickly find the ones closest to a query. → Section 08 (not written yet)
 
-**RAG (retrieval-augmented generation).** Finding relevant documents first, then giving them to the model with the question, so it answers from your data instead of only its training. → Section 10 (not written yet)
+**RAG (retrieval-augmented generation).** Finding relevant documents first, then giving them to the model with the question, so it answers from your data instead of only its training. → Section 09 (not written yet)
 
 ### Systems that act
 
-**AI agents.** Systems where a model decides which tools to call, sees the results, and repeats until a task is done. → Section 11 (not written yet)
+**AI agents.** Systems where a model decides which tools to call, sees the results, and repeats until a task is done. → Section 10 (not written yet)
 
 **Harness engineering.** Building the software around a model that turns it into a working agent: the loop that calls the model, the tools it can use, how its context is assembled and trimmed, permissions, retries, and how progress is saved across long tasks. Claude Code, for example, is a harness around Claude models. The same model can perform very differently in a good or a poor harness.
 
@@ -63,10 +65,6 @@ How the terms fit together in a typical "chat with your documents" feature:
 3. Those pieces, the instructions (**prompt engineering**) and the chat history are assembled into the request (**context engineering**), which must fit in the **context window**.
 4. The **LLM** runs (**inference**) and writes the answer.
 5. If it can also call tools, such as looking up an order, it's an **agent**, and the code running that loop is its **harness**.
-
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
 
 ## Pitfalls
 
@@ -96,6 +94,7 @@ How the terms fit together in a typical "chat with your documents" feature:
 - [Fine-tuning](fine-tuning.md)
 - [Context and the context window](context-window.md)
 - [Tokens](tokens.md)
+- [Transformers](transformers.md)
 
 ## References
 

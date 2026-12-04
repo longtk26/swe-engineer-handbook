@@ -70,10 +70,6 @@ Other tools worth knowing:
 - `traceroute example.com` (`tracert` on Windows): lists the routers your packets pass through.
 - Browser DevTools, **Network** tab: the *Timing* view of any request shows the same phases, and *throttling* simulates a slow mobile connection.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Assuming the network is reliable.** Requests fail, time out and arrive late. Handle errors, show loading states, and decide what happens offline.

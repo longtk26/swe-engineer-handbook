@@ -1,11 +1,11 @@
 ---
 title: Sampling parameters
 track: ai
-section: 02-how-llms-work
+section: 01-how-llms-work
 group: Core LLM Elements
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Sampling parameters
@@ -91,10 +91,6 @@ curl http://localhost:11434/api/generate -d '{
 
 Lower the temperature to around 0.2 and run it a few times: the names will vary much less.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **High temperature on factual tasks.** More randomness means more wrong answers. Keep it low for extraction and facts.
@@ -124,6 +120,7 @@ Lower the temperature to around 0.2 and run it a few times: the names will vary 
 - [Large language models](large-language-models.md): where the probabilities come from.
 - [Tokens](tokens.md): what is being chosen at each step.
 - [Training and inference](training-and-inference.md): sampling happens during inference, at every output token.
+- [Transformers](transformers.md): the network design that reads the tokens and predicts the next one.
 
 ## References
 

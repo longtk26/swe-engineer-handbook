@@ -84,10 +84,6 @@ Connecting a domain to a hosting platform usually means:
 2. You add them at your DNS provider (often your registrar).
 3. You check with `dig` that the new values are returned, then wait for old caches to expire.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **A long TTL right before a move.** If records have a TTL of a day, a change can take a day to reach everyone. Lower the TTL a day or two before a migration, then raise it again afterwards.

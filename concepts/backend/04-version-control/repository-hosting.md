@@ -77,10 +77,6 @@ Then protect `main` so this check must pass, and at least one review is required
 
 Good pull requests are small (a few hundred lines at most), do one thing, and explain *why* in the description, with steps to test.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Huge pull requests.** Reviewers skim them and miss bugs. Split the work.

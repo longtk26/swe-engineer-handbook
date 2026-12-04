@@ -28,10 +28,6 @@ last_reviewed: <YYYY-MM-DD, set by the owner on approval>
 
 <How it shows up in real code or real systems: a short example, a typical setting, a common default. Keep code snippets small.>
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - <A common mistake, and how to avoid it.>

@@ -1,11 +1,11 @@
 ---
 title: Fine-tuning
 track: ai
-section: 02-how-llms-work
+section: 01-how-llms-work
 group: Common Terminology
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-04
 ---
 
 # Fine-tuning
@@ -58,10 +58,6 @@ Training data is usually a JSONL file: one example per line, in a chat format li
 
 Which models you can fine-tune, and how, depends on the provider: some offer fine-tuning through their API, many closed models can't be fine-tuned publicly, and open models can be fine-tuned on your own hardware with libraries such as Hugging Face TRL and PEFT.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Fine-tuning to add knowledge.** The model may pick up some facts, but unreliably, and they go stale. RAG is cheaper and you can update it any time.
@@ -91,9 +87,8 @@ Which models you can fine-tune, and how, depends on the provider: some offer fin
 
 - [Training and inference](training-and-inference.md): fine-tuning is a small extra round of training.
 - [Large language models](large-language-models.md): base models, instruct models and how they're made.
-- [AI engineer vs ML engineer](../01-introduction/ai-engineer-vs-ml-engineer.md): fine-tuning is where the two roles overlap.
 - [Common terminology](common-terminology.md): fine-tuning next to the other terms of the track.
-- RAG vs fine-tuning (section 10, not written yet): a deeper comparison.
+- RAG vs fine-tuning (section 09, not written yet): a deeper comparison.
 
 ## References
 

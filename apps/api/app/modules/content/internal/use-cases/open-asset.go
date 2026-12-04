@@ -14,7 +14,7 @@ var assetTypes = map[string]bool{".svg": true, ".png": true, ".jpg": true, ".jpe
 
 const maxAssetPath = 300
 
-// OpenAsset opens an image next to a page, e.g. "ai/02-how-llms-work/diagrams/generation-loop.drawio.svg".
+// OpenAsset opens an image next to a page, e.g. "ai/01-how-llms-work/diagrams/generation-loop.drawio.svg".
 // The caller closes the returned asset.
 func (uc *ContentUseCases) OpenAsset(_ context.Context, rawPath string) (*contentout.Asset, error) {
 	p := strings.TrimPrefix(rawPath, "/")

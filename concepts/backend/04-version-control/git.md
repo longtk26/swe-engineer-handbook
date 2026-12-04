@@ -26,7 +26,9 @@ Every professional codebase uses version control, and almost all use Git. It's h
 | Staging area (index) | The changes that will go into the next commit | `git commit` saves them as a commit |
 | Repository (`.git`) | The history of commits | `git push` sends them to a remote |
 
-The diagram in the [section overview](README.md) shows this flow.
+![Git moves changes from your files to the staging area, your local history, and a shared remote](diagrams/git-areas.drawio.svg)
+
+Changes travel left to right as you `add`, `commit` and `push`; `fetch` and `pull` bring other people's work back.
 
 ### Commits and branches
 
@@ -75,10 +77,6 @@ Undoing things:
 | Undo local commits that nobody has seen | `git reset <commit>` (moves the branch back) |
 
 List files Git should never track, such as build output and `.env` files, in `.gitignore`.
-
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
 
 ## Pitfalls
 

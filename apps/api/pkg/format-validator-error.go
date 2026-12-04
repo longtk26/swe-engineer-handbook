@@ -31,7 +31,7 @@ func RegisterJSONTagNames() {
 var slugPattern = regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*$`)
 
 // RegisterValidators adds the project's custom `binding` tags:
-//   - slug: lowercase letters and digits joined by single hyphens ("02-how-llms-work").
+//   - slug: lowercase letters and digits joined by single hyphens ("01-how-llms-work").
 func RegisterValidators() {
 	if v, ok := binding.Validator.Engine().(*validator.Validate); ok {
 		_ = v.RegisterValidation("slug", func(fl validator.FieldLevel) bool {

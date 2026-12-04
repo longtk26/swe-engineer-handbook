@@ -62,10 +62,6 @@ migrate -path migrations -database "$DB_URL" down 1        # roll back the last 
 
 Test that each pair really reverses itself by running up, down, then up again on a disposable database.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Editing a migration that has already run.** Environments that applied the old version won't rerun it, so schemas drift apart. Add a new migration instead.

@@ -23,7 +23,6 @@ A page starts with a small block of details (frontmatter), then has these sectio
 | **Why it matters** | The problem it solves, and where you'd run into it | Claude |
 | **How it works** | Step-by-step explanation, a diagram when there's a flow or structure | Claude |
 | **In practice** | How it shows up in real code or systems, with a small example | Claude |
-| **My experience** | Where you've used it, what surprised you | **You only** |
 | **Pitfalls** | Common mistakes and how to avoid them | Claude |
 | **Self-check** | Questions to test yourself, with answers hidden in a fold-out | Claude |
 | **Related** | Links to related concepts, with how they relate | Claude |
@@ -36,7 +35,7 @@ Each section folder also has an overview page from [templates/section.md](../../
 ## Rules
 
 - Never drop TL;DR, Self-check or Related. Other sections can go when they have nothing to say.
-- Claude never writes in "My experience".
+- No "My experience" section: every part of a page should help the reader understand the concept quickly (owner's decision, 2026-12-04).
 - Related links go both ways: if page A links to B, B links back to A.
 - References are official sources only, and only links that were actually opened.
 

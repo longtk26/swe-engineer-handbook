@@ -90,10 +90,6 @@ SELECT * FROM customers WHERE id IN (7, 12, 31, ...);
 
 **Spotting it:** turn on query logging in development and count the queries per request; look for the same statement repeated with different IDs. Tracing tools show it as a long ladder of identical database calls under one request.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Testing with tiny data.** Five rows hide the problem. Seed realistic amounts of data for performance checks.

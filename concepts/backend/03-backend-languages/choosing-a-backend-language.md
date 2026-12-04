@@ -74,10 +74,6 @@ def health():
 
 The shape is the same in every language: register a route, handle the request, return a response. What differs is the tooling around it.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Language hopping.** Switching languages every few weeks feels like progress but delays learning the concepts that matter.

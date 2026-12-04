@@ -10,7 +10,7 @@ How to build products on top of AI models: how LLMs work, how to prompt them and
 
 The order follows the [AI Engineer roadmap](https://roadmap.sh/ai-engineer). Read the sections in order the first time; later, jump to any page.
 
-**Progress:** 0 approved · 10 draft · 0 needs-rewrite · 84 not-started (94 pages)
+**Progress:** 8 approved · 0 draft · 0 needs-rewrite · 84 not-started (92 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on another page. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -18,48 +18,40 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | # | Section | Pages | What it's about |
 |---|---|---|---|
-| 01 | [Introduction](01-introduction/) | 3 | What an AI engineer does, and how the role differs from an ML engineer |
-| 02 | [How LLMs Work](02-how-llms-work/) | 7 | Tokens, context, sampling, training, inference: the basics everything else builds on |
-| 03 | Prompt Engineering | 8 | Writing instructions a model follows well, and how apps talk to models |
-| 04 | Context Engineering | 12 | Choosing and managing everything the model sees, not only the prompt |
-| 05 | Types of Models | 6 | Pre-trained, closed, open and self-hosted models, and where to get them |
-| 06 | Choosing the Right Model | 5 | Comparing models and the APIs used to call them |
-| 07 | Embeddings | 2 | Turning text into numbers that capture meaning |
-| 08 | Embedding Models | 2 | The models that make embeddings, and how to pick one |
-| 09 | Vector Databases | 4 | Storing embeddings and finding the closest ones fast |
-| 10 | RAG | 7 | Answering from your own documents: chunk, retrieve, generate |
-| 11 | AI Agents | 6 | Models that use tools in a loop to finish a task |
-| 12 | Model Context Protocol (MCP) | 6 | The standard way to connect models to tools and data |
-| 13 | AI Safety and Ethics | 6 | Prompt injection, privacy, bias, moderation and safe defaults |
-| 14 | LLM Observability | 4 | Seeing what your AI app does in production |
-| 15 | LLM Evaluations | 5 | Measuring whether outputs are good |
-| 16 | Regression Testing | 1 | Making sure a change doesn't make things worse |
-| 17 | Multimodal AI | 7 | Images, video and audio, in and out |
-| 18 | Development Tools | 3 | Coding with AI: how it changes the work, and the tools |
+| 01 | [How LLMs Work](01-how-llms-work/) | 8 | Key terms, tokens, transformers, context, sampling, training, inference: the basics everything else builds on |
+| 02 | Prompt Engineering | 8 | Writing instructions a model follows well, and how apps talk to models |
+| 03 | Context Engineering | 12 | Choosing and managing everything the model sees, not only the prompt |
+| 04 | Types of Models | 6 | Pre-trained, closed, open and self-hosted models, and where to get them |
+| 05 | Choosing the Right Model | 5 | Comparing models and the APIs used to call them |
+| 06 | Embeddings | 2 | Turning text into numbers that capture meaning |
+| 07 | Embedding Models | 2 | The models that make embeddings, and how to pick one |
+| 08 | Vector Databases | 4 | Storing embeddings and finding the closest ones fast |
+| 09 | RAG | 7 | Answering from your own documents: chunk, retrieve, generate |
+| 10 | AI Agents | 6 | Models that use tools in a loop to finish a task |
+| 11 | Model Context Protocol (MCP) | 6 | The standard way to connect models to tools and data |
+| 12 | AI Safety and Ethics | 6 | Prompt injection, privacy, bias, moderation and safe defaults |
+| 13 | LLM Observability | 4 | Seeing what your AI app does in production |
+| 14 | LLM Evaluations | 5 | Measuring whether outputs are good |
+| 15 | Regression Testing | 1 | Making sure a change doesn't make things worse |
+| 16 | Multimodal AI | 7 | Images, video and audio, in and out |
+| 17 | Development Tools | 3 | Coding with AI: how it changes the work, and the tools |
 
 ## Concepts by section
 
-### 01 Introduction
+### 01 How LLMs Work
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [What is an AI engineer](01-introduction/what-is-an-ai-engineer.md) | Introduction | What is an AI Engineer?, Roles and Responsibilities | 📝 draft |
-| [Impact on product development](01-introduction/impact-on-product-development.md) | Introduction | | 📝 draft |
-| [AI engineer vs ML engineer](01-introduction/ai-engineer-vs-ml-engineer.md) | Introduction | | 📝 draft |
+| [Common terminology](01-how-llms-work/common-terminology.md) | Common Terminology | AI vs AGI, Embeddings, Vector DBs, AI Agents, RAGs, Prompt Engineering, Context Engineering, Harness Engineering, Inference Engineering | ✅ approved |
+| [Large language models](01-how-llms-work/large-language-models.md) | Common Terminology | Large Language Model (LLM) | ✅ approved |
+| [Tokens](01-how-llms-work/tokens.md) | Core LLM Elements |  | ✅ approved |
+| [Transformers](01-how-llms-work/transformers.md) | Core LLM Elements |  | ✅ approved |
+| [Context and the context window](01-how-llms-work/context-window.md) | Core LLM Elements | Context, Context Window | ✅ approved |
+| [Sampling parameters](01-how-llms-work/sampling-parameters.md) | Core LLM Elements | Sampling Parameters, Temperature, Top-K, Top-P, Repetition Penalties | ✅ approved |
+| [Training and inference](01-how-llms-work/training-and-inference.md) | Common Terminology | Training, Inference | ✅ approved |
+| [Fine-tuning](01-how-llms-work/fine-tuning.md) | Common Terminology |  | ✅ approved |
 
-### 02 How LLMs Work
-
-| Concept | Group | Covers | Status |
-|---|---|---|---|
-| [Large language models](02-how-llms-work/large-language-models.md) | Common Terminology | Large Language Model (LLM) | 📝 draft |
-| [Training and inference](02-how-llms-work/training-and-inference.md) | Common Terminology | Training, Inference | 📝 draft |
-| [Fine-tuning](02-how-llms-work/fine-tuning.md) | Common Terminology | | 📝 draft |
-| [Common terminology](02-how-llms-work/common-terminology.md) | Common Terminology | AI vs AGI, Embeddings, Vector DBs, AI Agents, RAGs, Prompt Engineering, Context Engineering, Harness Engineering, Inference Engineering | 📝 draft |
-| [Tokens](02-how-llms-work/tokens.md) | Core LLM Elements | | 📝 draft |
-| [Context and the context window](02-how-llms-work/context-window.md) | Core LLM Elements | Context, Context Window | 📝 draft |
-| [Sampling parameters](02-how-llms-work/sampling-parameters.md) | Core LLM Elements | Sampling Parameters, Temperature, Top-K, Top-P, Repetition Penalties | 📝 draft |
-
-### 03 Prompt Engineering
+### 02 Prompt Engineering
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -68,12 +60,12 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Structured output | Prompt Anatomy | | ⬜ not-started |
 | Zero-shot and few-shot prompting | Prompting Techniques | Zero-Shot, Few-Shot | ⬜ not-started |
 | Chain of thought | Prompting Techniques | CoT | ⬜ not-started |
-| ReAct | Prompting Techniques | | ↪ 11 ReAct |
+| ReAct | Prompting Techniques | | ↪ 10 ReAct |
 | Function calling | Model Interaction | Function Calling, Tools & Function Calling (11) | ⬜ not-started |
 | Prompt caching | Model Interaction | | ⬜ not-started |
 | Streaming responses | Model Interaction | | ⬜ not-started |
 
-### 04 Context Engineering
+### 03 Context Engineering
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -90,7 +82,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Context failure modes | Context Eng. Techniques | | ⬜ not-started |
 | Context warehouses compared | Tools & Context Warehouses | modus, DataHub, Atlan, PostHog | ⬜ not-started |
 
-### 05 Types of Models
+### 04 Types of Models
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -101,7 +93,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Running models locally: Ollama and LM Studio | Platforms & Ecosystem | Ollama, LM Studio | ⬜ not-started |
 | OpenRouter | Platforms & Ecosystem | | ⬜ not-started |
 
-### 06 Choosing the Right Model
+### 05 Choosing the Right Model
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -111,21 +103,21 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Model APIs and SDKs compared | APIs & SDKs | OpenAI Response API, Claude Messages API, Google Gemini API, Hugging Face Inference SDK | ⬜ not-started |
 | OpenAI-compatible APIs | APIs & SDKs | | ⬜ not-started |
 
-### 07 Embeddings
+### 06 Embeddings
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | What are embeddings | What are Embeddings | | ⬜ not-started |
 | Use cases for embeddings | Use Cases for Embeddings | Semantic Search, Data Classification, Recommendation Systems, Anomaly Detection | ⬜ not-started |
 
-### 08 Embedding Models
+### 07 Embedding Models
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | Embedding models | Embedding Models | | ⬜ not-started |
 | Embedding models compared | Proprietary Models, Open Source Models | OpenAI Embeddings API, Gemini Embedding, Cohere, Sentence Transformers, Models on Hugging Face, Jina | ⬜ not-started |
 
-### 09 Vector Databases
+### 08 Vector Databases
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -134,7 +126,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Indexing embeddings | Implementing Vector Search | | ⬜ not-started |
 | Similarity search | Implementing Vector Search | Performing Similarity Search | ⬜ not-started |
 
-### 10 RAG
+### 09 RAG
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -146,19 +138,19 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Generation | Implementing RAG | | ⬜ not-started |
 | RAG frameworks compared | Ways of Implementing RAG | Using SDKs Directly, LangChain, LlamaIndex, Haystack, RAGFlow | ⬜ not-started |
 
-### 11 AI Agents
+### 10 AI Agents
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | What is an AI agent | AI Agents | | ⬜ not-started |
 | Agent use cases | AI Agents | Agents Usecases | ⬜ not-started |
 | ReAct | AI Agents | ReAct Prompting, ReAct (03) | ⬜ not-started |
-| Tools and function calling | AI Agents | | ↪ 03 Function calling |
+| Tools and function calling | AI Agents | | ↪ 02 Function calling |
 | Multi-agent systems | AI Agents | Multi-agents | ⬜ not-started |
 | Building an agent by hand | Building AI Agents | Manual Implementation | ⬜ not-started |
 | Agent SDKs compared | Building AI Agents | OpenAI AgentKit & Agent SDK, Claude Agent SDK, Vertex AI Agent Builder, Google ADK | ⬜ not-started |
 
-### 12 Model Context Protocol (MCP)
+### 11 Model Context Protocol (MCP)
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -169,7 +161,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Building an MCP client | Core Components | | ⬜ not-started |
 | Connecting to local and remote servers | Core Components | Connect to Local Server, Connect to Remote Server | ⬜ not-started |
 
-### 13 AI Safety and Ethics
+### 12 AI Safety and Ethics
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -180,7 +172,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Adversarial testing | Safety Best Practices | Conducting adversarial testing | ⬜ not-started |
 | Safety best practices | Safety Best Practices | Adding end-user IDs in prompts, Robust prompt engineering, Know your Customers / Usecases, Constraining outputs and inputs | ⬜ not-started |
 
-### 14 LLM Observability
+### 13 LLM Observability
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -189,7 +181,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Production monitoring | LLM Observability | | ⬜ not-started |
 | Observability tools compared | Observability Tools | LangSmith, Langfuse, Helicone, Arize AI | ⬜ not-started |
 
-### 15 LLM Evaluations
+### 14 LLM Evaluations
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -199,13 +191,13 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Evaluation metrics | Evaluation Types | | ⬜ not-started |
 | Evaluation tools compared | Evaluation Tools | DeepEval, RAGAS | ⬜ not-started |
 
-### 16 Regression Testing
+### 15 Regression Testing
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | Regression testing for LLM apps | Regression Testing | | ⬜ not-started |
 
-### 17 Multimodal AI
+### 16 Multimodal AI
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
@@ -217,7 +209,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Multimodal APIs compared | Implementing Multimodal AI | OpenAI Vision API, DALL-E API, NanoBanana API, Whisper API, Hugging Face Models | ⬜ not-started |
 | Multimodal frameworks | Implementing Multimodal AI | LangChain for Multimodal Apps, LlamaIndex for Multimodal Apps | ⬜ not-started |
 
-### 18 Development Tools
+### 17 Development Tools
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|

@@ -17,12 +17,12 @@ A track has dozens of pages. Without one overview it's hard to know where you ar
 The track README (for example [concepts/ai/README.md](../../concepts/ai/README.md)) has one table per section:
 
 ```markdown
-### 02 How LLMs Work
+### 01 How LLMs Work
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [Tokens](02-how-llms-work/tokens.md) | Core LLM Elements | | ✅ approved |
-| [Sampling parameters](02-how-llms-work/sampling-parameters.md) | Core LLM Elements | Sampling Parameters, Temperature, Top-K, Top-P, Repetition Penalties | 📝 draft |
+| [Tokens](01-how-llms-work/tokens.md) | Core LLM Elements | | ✅ approved |
+| [Sampling parameters](01-how-llms-work/sampling-parameters.md) | Core LLM Elements | Sampling Parameters, Temperature, Top-K, Top-P, Repetition Penalties | 📝 draft |
 | Chain of thought | Prompting Techniques | CoT | ⬜ not-started |
 ```
 

@@ -35,8 +35,9 @@ Claude Code doesn't load the skills in `.agents/skills/` on its own. Before star
 ## Writing rules
 
 - **English, plain and human.** Short sentences, everyday words, technical terms kept as they are. Explain a term the first time it appears or link to its page.
-- **Follow the roadmap's structure, not its text.** The section order and concept list come from the track's roadmap.sh roadmap. The explanations are written new. Never copy roadmap.sh topic text or any other source; link to it under References instead.
-- **Never invent the owner's experience.** The "My experience" section of a concept page is the owner's. Leave its placeholder for them to fill. Don't write anecdotes, projects or opinions in their name anywhere.
+- **Follow the roadmap's structure, not its text.** The section order and concept list come from the track's roadmap.sh roadmap. The explanations are written new. Never copy roadmap.sh topic text or any other source; link to it under References instead. The owner's changes win over the roadmap: the AI track skips the roadmap's Introduction and adds a Transformers page to How LLMs Work.
+- **Fast to understand.** Every section of a page helps the reader understand the concept quickly. There is no "My experience" section.
+- **Never invent the owner's experience.** Don't write anecdotes, projects or opinions in their name anywhere.
 - **Products share a page.** When a roadmap group lists tools or vendors (vector databases, observability tools, model providers), write one comparison page for the group, not one page per product.
 - **Use the templates.** A concept page follows `templates/concept.md` section by section. Drop a section only when it truly has nothing to say, and never drop TL;DR, Self-check or Related.
 - **Link related concepts** with relative links, both ways: when page A links to B, add A to B's Related too.
@@ -57,8 +58,9 @@ Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is in
 - **When:** a flow, a pipeline, a lifecycle, a structure of parts, or a comparison with structure. A plain definition doesn't get a diagram. Every section README gets one.
 - **Format:** `.drawio.svg` (an SVG with the editable diagram embedded). It shows as an image in Markdown preview and on GitHub, and opens for editing in draw.io.
 - **Where:** a `diagrams/` folder next to the page, e.g. `concepts/ai/10-rags/diagrams/rag-pipeline.drawio.svg`. Lowercase hyphenated names.
-- **How:** write Mermaid to a temporary `.mmd`, convert to `.drawio`, export to `.drawio.svg` with `-e`, then delete the `.mmd` and `.drawio`. Use XML only when Mermaid can't express it.
+- **How:** write Mermaid to a temporary `.mmd`, convert to `.drawio`, export to `.drawio.svg` with `-e --theme light` (without it, draw.io makes the SVG turn dark on dark-mode screens), then delete the `.mmd` and `.drawio`. Use XML only when Mermaid can't express it.
 - **Embed:** `![Short description](diagrams/name.drawio.svg)`, followed by one sentence saying what to notice.
+- **Show it where it's needed:** put the diagram in the page whose text needs it, even if the section overview has it too. Never write "the diagram in the section overview shows…".
 - **Colours:** by role with `classDef`, from the palette in F04 (blue steps, purple data, green results, yellow decisions, gray outside systems). For loops, try the ELK layout and keep the cleaner render.
 - **Check:** render a PNG and look at it before keeping a diagram; fix overlapping labels or crossing lines.
 - **Edit later:** open the `.drawio.svg` in draw.io and save. Don't hand-edit the SVG.

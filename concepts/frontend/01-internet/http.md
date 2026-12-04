@@ -129,10 +129,6 @@ const order = await res.json();
 
 In DevTools, the **Network** tab shows every request with its method, status, size and timing; right-click the column headers to add **Protocol** and see which HTTP version was used.
 
-## My experience
-
-> _For the owner to fill in: where I've used this, what surprised me, what I'd do differently._
-
 ## Pitfalls
 
 - **Expecting `fetch` to throw on errors.** It only rejects when the network fails. Always check `res.ok` or `res.status`.
