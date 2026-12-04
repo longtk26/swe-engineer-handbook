@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F03 Review workflow](F03-review-workflow.md) |
+| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F03 Review workflow](F03-review-workflow.md), [F06 Handbook website](F06-handbook-website.md) |
 
 ## In short
 

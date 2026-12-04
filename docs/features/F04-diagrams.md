@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| Done | [F02 Concept page template](F02-concept-template.md) |
+| Done | [F02 Concept page template](F02-concept-template.md), [F06 Handbook website](F06-handbook-website.md) |
 
 ## In short
 

@@ -6,11 +6,12 @@ How the handbook works. Each feature has its own page, written in plain language
 
 | ID | Feature | Status | Related | In one line |
 |---|---|---|---|---|
-| [F01](F01-handbook-structure.md) | Handbook structure | In progress | F02, F05 | Tracks → sections → concepts, ordered like the roadmap.sh roadmaps |
-| [F02](F02-concept-template.md) | Concept page template | In progress | F01, F03, F04 | Every concept page has the same sections, so pages are easy to scan and review |
+| [F01](F01-handbook-structure.md) | Handbook structure | In progress | F02, F05, F06 | Tracks → sections → concepts, ordered like the roadmap.sh roadmaps |
+| [F02](F02-concept-template.md) | Concept page template | In progress | F01, F03, F04, F06 | Every concept page has the same sections, so pages are easy to scan and review |
 | [F03](F03-review-workflow.md) | Review workflow | Done | F02, F05 | Claude drafts, you review, and only you mark a page approved |
-| [F04](F04-diagrams.md) | Diagrams | Done | F02 | draw.io diagrams saved as `.drawio.svg`: an image in the page, editable in draw.io |
-| [F05](F05-progress-tracking.md) | Progress tracking | In progress | F01, F03 | A table in each track's README shows the status of every concept |
+| [F04](F04-diagrams.md) | Diagrams | Done | F02, F06 | draw.io diagrams saved as `.drawio.svg`: an image in the page, editable in draw.io |
+| [F05](F05-progress-tracking.md) | Progress tracking | In progress | F01, F03, F06 | A table in each track's README shows the status of every concept |
+| [F06](F06-handbook-website.md) | Handbook website | In progress | F01, F02, F04, F05 | A public website for reading the handbook: Next.js on Vercel, a Go API, Markdown as the source of truth |
 
 **Status:** *Planned* = agreed, not built yet. *In progress* = partly built, or may still change. *Done* = working as described.
 
@@ -18,14 +19,15 @@ How the handbook works. Each feature has its own page, written in plain language
 
 - **Writing a page** uses F01 (where it goes), F02 (what's in it) and F04 (its diagrams).
 - **Reviewing a page** uses F03 (statuses and who changes them), and F05 shows the result for the whole track.
+- **Reading the handbook** on the web uses F06, which renders the structure (F01), pages (F02) and diagrams (F04).
 
 ## Ideas for later
 
 Not planned yet. Each gets an ID when we decide to build it.
 
-- **Docs website:** VitePress or Docusaurus reading the same Markdown files, with a sidebar and search.
-- **Search:** find a concept across all tracks.
-- **Quiz mode:** turn the self-check questions into a review session.
+- **Search:** find a concept across all tracks, on the website.
+- **Quiz mode:** turn the self-check questions into a review session, on the website.
+- **Review from the website:** approve pages or ask for changes from the browser.
 
 ## Adding a feature
 
