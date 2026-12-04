@@ -10,7 +10,7 @@ How to build products on top of AI models: how LLMs work, how to prompt them and
 
 The order follows the [AI Engineer roadmap](https://roadmap.sh/ai-engineer). Read the sections in order the first time; later, jump to any page.
 
-**Progress:** 0 approved · 10 draft · 0 needs-rewrite · 82 not-started (92 pages)
+**Progress:** 0 approved · 10 draft · 0 needs-rewrite · 84 not-started (94 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on another page. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -35,7 +35,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 15 | LLM Evaluations | 5 | Measuring whether outputs are good |
 | 16 | Regression Testing | 1 | Making sure a change doesn't make things worse |
 | 17 | Multimodal AI | 7 | Images, video and audio, in and out |
-| 18 | Development Tools | 1 | AI coding assistants |
+| 18 | Development Tools | 3 | Coding with AI: how it changes the work, and the tools |
 
 ## Concepts by section
 
@@ -221,9 +221,12 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| AI coding tools compared | AI Assisted Coding Tools | Claude Code, Gemini, Codex, Cursor, OpenCode, Replit | ⬜ not-started |
+| AI vs traditional coding | AI Assisted Coding Tools | AI vs Traditional Coding (Frontend 08, Backend 11) | ⬜ not-started |
+| Using AI for code review, refactoring and docs | AI Assisted Coding Tools | Applications, Code Reviews, Refactoring, Docs Generation (Frontend 08, Backend 11) | ⬜ not-started |
+| AI coding tools compared | AI Assisted Coding Tools | Claude Code, Gemini, Codex, Cursor, OpenCode, Replit, Copilot and Antigravity (Frontend 08, Backend 11) | ⬜ not-started |
 
 ## Notes
 
 - Section folders are created when a section is written, so links appear as sections get drafted.
+- The Frontend and Backend roadmaps both have an "AI in Development" block. Those topics live here, and both tracks point to these pages; section 18 has two extra pages for them.
 - How pages for sections 03 to 18 are split may still change when each section is written. This index will be updated.
