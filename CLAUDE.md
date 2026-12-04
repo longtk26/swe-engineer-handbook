@@ -54,6 +54,8 @@ Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is in
 - **Where:** a `diagrams/` folder next to the page, e.g. `concepts/ai/10-rags/diagrams/rag-pipeline.drawio.svg`. Lowercase hyphenated names.
 - **How:** write Mermaid to a temporary `.mmd`, convert to `.drawio`, export to `.drawio.svg` with `-e`, then delete the `.mmd` and `.drawio`. Use XML only when Mermaid can't express it.
 - **Embed:** `![Short description](diagrams/name.drawio.svg)`, followed by one sentence saying what to notice.
+- **Colours:** by role with `classDef`, from the palette in F04 (blue steps, purple data, green results, yellow decisions, gray outside systems). For loops, try the ELK layout and keep the cleaner render.
+- **Check:** render a PNG and look at it before keeping a diagram; fix overlapping labels or crossing lines.
 - **Edit later:** open the `.drawio.svg` in draw.io and save. Don't hand-edit the SVG.
 - Details: [docs/features/F04-diagrams.md](docs/features/F04-diagrams.md).
 
