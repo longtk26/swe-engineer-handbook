@@ -69,6 +69,28 @@ make fe   # the website on http://localhost:3000, reading from that API
 
 The API reads the Markdown once when it starts, so restart `make be` after editing a page. `make help` lists the other targets (`db-stop`, `check`, `test`, `build`).
 
+### Deploy
+
+| Part | Where | How it updates |
+|---|---|---|
+| API (`apps/api`) | Render, free web service in Singapore, from `render.yaml` | Docker image with the content baked in; rebuilt on a push to `main` that touches `apps/api/`, `concepts/` or `README.md`, after CI passes |
+| Database | Neon (created from Vercel's Storage tab), Singapore | The API replaces the page index on every start |
+| Web (`apps/web`) | Vercel, functions in `sin1` (`apps/web/vercel.json`) | Rebuilt on every push; pages refresh from the API every 10 minutes |
+| CI | GitHub Actions (`.github/workflows/ci.yml`) | Lint, unit and integration tests, Docker build, web typecheck and lint |
+
+First deploy, in this order (the web build reads the API, and the API needs the database):
+
+1. **Push** `main` to `github.com/longtk26/swe-engineer-handbook`.
+2. **Neon.** In Vercel: Storage > Create Database > Neon, region Singapore (`aws-ap-southeast-1`). Copy the direct connection string (`DATABASE_URL_UNPOOLED`, host without `-pooler`, `sslmode=require`).
+3. **Render.** New > Blueprint > the repository. Paste the Neon string as `DATABASE_URL`. Wait for the deploy, then open `https://<service>.onrender.com/health` (`ok`).
+4. **Vercel.** Add New > Project > the repository, Root Directory `apps/web`. Environment variables: `HANDBOOK_API_URL=https://<service>.onrender.com` and `HANDBOOK_REPO_URL=https://github.com/longtk26/swe-engineer-handbook`. Deploy.
+
+Things to know:
+
+- The free Render service sleeps after 15 minutes without requests and takes about a minute to wake. Readers get cached pages from Vercel meanwhile; only builds and the 10-minute refreshes wait for it.
+- After a content push, Vercel can build before Render has finished deploying the new content. Those pages catch up at the next 10-minute refresh.
+- Every page request reaches the API from Vercel's servers, so the API's per-IP limit (100 requests per second) is in practice one budget for the whole site. Caching keeps traffic far below it: a full build makes about 280 requests in 11 seconds.
+
 ## Rules
 
 - Follow the skills: `product-design` for `PRODUCT.md` and `DESIGN.md`, `nextjs-skills` for `apps/web`, `gin-skills` for `apps/api`.
@@ -83,6 +105,6 @@ The API reads the Markdown once when it starts, so restart `make be` after editi
 | W1 API ✓ | Bootstrap `apps/api` from the template, drop auth, content module (Markdown loader, page index in Postgres, endpoints), tests |
 | W2 Web ✓ | Bootstrap `apps/web`, apply `DESIGN.md` tokens, layout shell (header, sidebar, content, on-page contents), home, track, section and concept pages, light and dark mode |
 | W3 Local stack ✓ | Postgres in Docker Compose, `make be` and `make fe` at the repository root |
-| W4 Deploy | API Dockerfile, GitHub repository, Neon database, API on Render, Fly.io or Railway, web on Vercel, CI for lint and tests |
+| W4 Deploy (in progress) | API Dockerfile, GitHub repository, Neon database, API on Render, Fly.io or Railway, web on Vercel, CI for lint and tests |
 
 Later: progress dashboard ([F05](F05-progress-tracking.md) on the web), review from the UI ([F03](F03-review-workflow.md)), search, quiz mode.

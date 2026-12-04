@@ -43,6 +43,17 @@ Errors: `{"code": "NOT_FOUND", "message": "..."}`. Path parameters must be slugs
 | `CONTENT_DIR` | `../..` | The handbook root (holds `README.md` and `concepts/`) |
 | `LOG_LEVEL`, `LOG_FORMAT` | `info`, `console` | |
 
+## Docker image (production)
+
+`Dockerfile` builds from the repository root and bakes the handbook content (`README.md`, `concepts/`) into the image. On start, `docker-entrypoint.sh` applies the migrations, then runs the API, which syncs the content into Postgres. A content change therefore needs a new image; Render rebuilds on every push to `main` that touches `concepts/` (see `render.yaml`).
+
+```bash
+docker build -f apps/api/Dockerfile -t swe-handbook-api .      # from the repository root
+docker run -p 8090:8090 -e DATABASE_URL=postgres://... swe-handbook-api
+```
+
+`DATABASE_URL` must be a direct connection (Neon's host without `-pooler`): golang-migrate holds a session-level advisory lock.
+
 ## Tests
 
 ```bash

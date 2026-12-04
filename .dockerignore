@@ -1,0 +1,8 @@
+# The only image built from the repository root is the API (apps/api/Dockerfile).
+# Send it the API source and the handbook content, nothing else.
+*
+!apps/api/
+!concepts/
+!README.md
+apps/api/.env
+**/.DS_Store

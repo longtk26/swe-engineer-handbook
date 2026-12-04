@@ -18,6 +18,7 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | `apps/api/` | Go Gin API that reads the Markdown and serves it under `/api/v1` ([F06](docs/features/F06-handbook-website.md)) |
 | `apps/web/` | Next.js website that renders the handbook (F06) |
 | `Makefile` | `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3000) run the website locally; `make check`, `make test` |
+| `render.yaml`, `apps/web/vercel.json`, `.github/workflows/ci.yml` | Deploy (API on Render, web on Vercel) and CI; steps in F06 "Deploy" |
 | `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json` |
 
 ## Skills

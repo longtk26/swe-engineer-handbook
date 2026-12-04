@@ -1,0 +1,26 @@
+# Render Blueprint for the handbook API (F06, W4). Create it from the Render dashboard:
+# New > Blueprint > this repository. Render asks for DATABASE_URL once, at creation.
+services:
+  - type: web
+    name: swe-handbook-api
+    runtime: docker
+    plan: free # sleeps after 15 minutes idle; Vercel serves cached pages meanwhile
+    region: singapore # cannot be changed later; keep it next to the Neon database
+    dockerfilePath: ./apps/api/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass # deploy main only after CI passes
+    buildFilter:
+      paths:
+        - apps/api/**
+        - concepts/**
+        - README.md
+        - render.yaml
+    envVars:
+      # Neon's direct (unpooled) connection string, with sslmode=require.
+      - key: DATABASE_URL
+        sync: false
+      - key: ENV
+        value: production
+      - key: LOG_FORMAT
+        value: json
