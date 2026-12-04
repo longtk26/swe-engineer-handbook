@@ -107,7 +107,7 @@ There is no marketing site. The home page is the table of contents, not a pitch.
 
 The UI may show only what comes from the Markdown files and the counts derived from them (pages per status, per track). No other numbers, quotes or claims.
 
-- TODO(user): the site's display name, if it should differ from "SWE Engineer Handbook".
+- The site's display name is "SWE Handbook" (owner, 2026-12-04): the header logo and the page titles use it.
 - TODO(user): whether to show the owner's name or a link to their profile in the footer.
 
 ## 11. Open questions & mismatches

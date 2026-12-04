@@ -12,7 +12,7 @@ type SiteHeaderProps = {
   menu?: ReactNode;
 };
 
-export const SITE_NAME = "SWE Engineer Handbook";
+export const SITE_NAME = "SWE Handbook";
 
 /** DESIGN.md site-header: site name, track switcher, theme switch. */
 export function SiteHeader({ tracks, currentTrack, menu }: SiteHeaderProps) {
