@@ -2,7 +2,7 @@ import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { conceptHref, coveredInHref, sectionHref, trackHref } from "../lib/routes";
-import { statusStyles } from "../lib/status";
+import { hasVisibleStatus, statusStyles } from "../lib/status";
 import type { TConceptSummary, TTrack } from "../types";
 
 type SidebarProps = {
@@ -98,7 +98,7 @@ type ConceptLinkProps = {
 
 function ConceptLink({ concept, href, current }: ConceptLinkProps) {
   // Approved is the normal state and gets no icon (DESIGN.md Components: sidebar).
-  const showIcon = concept.status !== "approved";
+  const showIcon = hasVisibleStatus(concept.status);
   const style = statusStyles[concept.status];
   const Icon = style.icon;
   const content = (

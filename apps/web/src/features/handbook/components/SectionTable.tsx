@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { conceptHref, coveredInHref } from "../lib/routes";
+import { hasVisibleStatus } from "../lib/status";
 import type { TConceptSummary } from "../types";
 import { StatusBadge } from "./StatusBadge";
 
@@ -11,6 +12,8 @@ type SectionTableProps = {
 
 /** DESIGN.md track overview table: Concept, Group, Covers, Status. */
 export function SectionTable({ track, section, concepts }: SectionTableProps) {
+  // Approved pages show no status, so a fully approved section needs no Status column.
+  const showStatus = concepts.some((c) => hasVisibleStatus(c.status));
   return (
     <div className="overflow-x-auto" tabIndex={0}>
       <table className="w-full border-collapse text-body-md">
@@ -19,7 +22,7 @@ export function SectionTable({ track, section, concepts }: SectionTableProps) {
             <th className="py-2 pr-4 font-semibold">Concept</th>
             <th className="py-2 pr-4 font-semibold">Group</th>
             <th className="hidden py-2 pr-4 font-semibold md:table-cell">Covers</th>
-            <th className="py-2 font-semibold">Status</th>
+            {showStatus && <th className="py-2 font-semibold">Status</th>}
           </tr>
         </thead>
         <tbody>
@@ -30,9 +33,11 @@ export function SectionTable({ track, section, concepts }: SectionTableProps) {
               </td>
               <td className="py-2 pr-4 text-muted-foreground">{concept.group}</td>
               <td className="hidden py-2 pr-4 text-muted-foreground md:table-cell">{concept.covers.join(", ")}</td>
-              <td className="py-2">
-                <StatusBadge status={concept.status} />
-              </td>
+              {showStatus && (
+                <td className="py-2">
+                  <StatusBadge status={concept.status} />
+                </td>
+              )}
             </tr>
           ))}
         </tbody>

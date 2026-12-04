@@ -37,8 +37,6 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
-  --color-success: var(--success);
-  --color-success-soft: var(--success-soft);
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-destructive: var(--destructive);
@@ -92,8 +90,6 @@
   --muted-foreground: #575e6c;
   --accent: #ecebe4;
   --accent-foreground: #1c2230;
-  --success: #1e6e3f;
-  --success-soft: #e6f4ea;
   --warning: #7d4c00;
   --warning-soft: #fbf1dc;
   --destructive: #b42318;
@@ -119,8 +115,6 @@
     --muted-foreground: #9aa2af;
     --accent: #252a33;
     --accent-foreground: #e4e7ec;
-    --success: #7ccb98;
-    --success-soft: #15291d;
     --warning: #e6c06a;
     --warning-soft: #2c2412;
     --destructive: #f2a39b;
@@ -271,6 +265,8 @@
     }
     & .figure-surface {
       @apply block rounded-lg border border-border bg-figure p-4;
+      /* draw.io SVGs carry light-dark() colours; the figure surface is always light (DESIGN.md Reflex). */
+      color-scheme: light;
     }
     & .figure-surface img {
       @apply mx-auto h-auto max-w-full;

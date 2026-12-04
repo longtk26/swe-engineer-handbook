@@ -9,21 +9,21 @@ type TStatusStyle = {
 
 // DESIGN.md Shapes (status icons) and Components (status badge).
 export const statusStyles: Record<TStatus, TStatusStyle> = {
-  approved: { label: "Approved", icon: CircleCheck, badgeClass: "bg-success-soft text-success" },
+  // Never shown: approved is the normal state (see hasVisibleStatus).
+  approved: { label: "Approved", icon: CircleCheck, badgeClass: "" },
   draft: { label: "Draft", icon: PencilLine, badgeClass: "bg-secondary text-secondary-foreground" },
   "needs-rewrite": { label: "Needs rewrite", icon: RotateCcw, badgeClass: "bg-warning-soft text-warning" },
   "not-started": { label: "Not started", icon: CircleDashed, badgeClass: "bg-muted text-muted-foreground" },
   "covered-elsewhere": { label: "Covered elsewhere", icon: CornerDownRight, badgeClass: "bg-muted text-muted-foreground" },
 };
 
-/** "10 draft, 84 not started, 94 pages" (DESIGN.md Voice: a plain list, zero counts left out). */
+/** Whether a status is shown to readers: every state except approved, the normal one. */
+export function hasVisibleStatus(status: TStatus): boolean {
+  return status !== "approved";
+}
+
+/** "18 of 92 pages written" (DESIGN.md Voice). Review states stay out: they are the owner's. */
 export function formatProgress(progress: TProgress): string {
-  const parts = [
-    progress.approved && `${progress.approved} approved`,
-    progress.draft && `${progress.draft} draft`,
-    progress.needsRewrite && `${progress.needsRewrite} needs rewrite`,
-    progress.notStarted && `${progress.notStarted} not started`,
-  ].filter(Boolean);
-  parts.push(`${progress.total} ${progress.total === 1 ? "page" : "pages"}`);
-  return parts.join(", ");
+  const written = progress.approved + progress.draft + progress.needsRewrite;
+  return `${written} of ${progress.total} ${progress.total === 1 ? "page" : "pages"} written`;
 }

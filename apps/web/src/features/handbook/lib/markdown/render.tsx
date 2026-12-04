@@ -14,6 +14,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { Callout } from "../../components/Callout";
 import { CodeBlock } from "../../components/CodeBlock";
+import { MarkdownLink } from "../../components/MarkdownLink";
 import { MarkdownSpan } from "../../components/MarkdownSpan";
 import { rehypeHandbook } from "./rehype-handbook";
 import { shikiContrastTransformer } from "./shiki-contrast";
@@ -61,7 +62,7 @@ export async function renderMarkdown(markdown: string, sourcePath: string): Prom
     Fragment,
     jsx,
     jsxs,
-    components: { pre: CodeBlock, aside: Callout, span: MarkdownSpan },
+    components: { a: MarkdownLink, pre: CodeBlock, aside: Callout, span: MarkdownSpan },
   });
   return { content, headings };
 }

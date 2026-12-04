@@ -35,9 +35,10 @@ New project: the user's agreed scope is the evidence until the API exists. Swap 
 | Track overview: sections, pages, roadmap group, Covers, status per page | Confirmed | User scope, 2026-12-04; `GET /api/v1/tracks/:track`; [F05](docs/features/F05-progress-tracking.md) | Not-started concepts are listed without a link; `↪` rows point to the page in another section or track |
 | Section overview page with its diagram and grouped concepts | Confirmed | `GET /api/v1/pages/:track/:section`; [templates/section.md](templates/section.md) | |
 | Concept page: frontmatter, TL;DR, prose, tables, code, diagrams, self-check answers in a fold-out, Related, References | Confirmed | `GET /api/v1/pages/:track/:section/:slug`; [templates/concept.md](templates/concept.md) | Code in Python, Bash, SQL, JS, Go, HTTP, YAML, JSON, HTML today |
-| Page status shown on the page and in navigation (draft, needs rewrite, approved, not started, covered elsewhere) | Confirmed | Frontmatter `status` for written pages ([F03](docs/features/F03-review-workflow.md)); the Status column of `concepts/*/README.md` for not-started and `↪` rows | Approved pages also show `last_reviewed` |
+| Page status shown on the page and in navigation (draft, needs rewrite, not started, covered elsewhere; approved pages show no status, owner decision 2026-12-04) | Confirmed | Frontmatter `status` for written pages ([F03](docs/features/F03-review-workflow.md)); the Status column of `concepts/*/README.md` for not-started and `↪` rows | Approved and `last_reviewed` are the owner's review data and are not shown |
 | Review notes shown as callouts | Confirmed | `> [!NOTE]` format in [F03](docs/features/F03-review-workflow.md) | Rare; GitHub alert syntax |
 | Diagrams as images | Confirmed | `.drawio.svg` files, `GET /api/v1/assets/*path`; [F04](docs/features/F04-diagrams.md) | Drawn on a light, transparent canvas with dark text |
+| Open a diagram in a zoomable viewer | Confirmed | Owner request, 2026-12-04; `DiagramViewer` in `apps/web` | Click a diagram: a dialog with zoom (buttons, wheel, pinch, keys) and drag to move. Without JavaScript the click opens the SVG in a new tab |
 | Sidebar navigation in roadmap order | Confirmed | User choice "calm docs reader", 2026-12-04 | |
 | Previous and next page links | Inferred | Page response includes previous and next in F06 | Supports journey 3 |
 | On-page table of contents from headings | Inferred | Page response includes headings in F06 | Long pages have seven to nine sections |
@@ -45,12 +46,12 @@ New project: the user's agreed scope is the evidence until the API exists. Swap 
 | Manual light/dark switch, remembered between visits | Inferred | None beyond the dark-mode plan | Stored as a theme preference only |
 | A not-started concept has its own address and says it isn't written yet | Inferred | Not-started rows in `concepts/*/README.md`; the page endpoint returns them with status and no body | Lets a sidebar entry or shared link land somewhere honest |
 | Link from a page to its source file on GitHub ("Edit on GitHub") | Inferred | The repository goes to GitHub in W4 of F06 | Helps journey 2: the owner reviews on the site and edits in git |
-| "My experience" section | Confirmed | [templates/concept.md](templates/concept.md) | Usually still the placeholder; the owner fills it in later |
 | Search | Planned | F06 "Later" | Do not design now |
 | Progress dashboard | Planned | F06 "Later" | Do not design now; the track overview already shows counts |
 | Approve or request changes from the site | Planned | F06 "Later" | Do not design now |
 | Quiz mode | Planned | Feature ideas in [docs/features/README.md](docs/features/README.md) | Do not design now |
 | Accounts, login, personal settings beyond theme | Absent | User decision: public, no login, 2026-12-04 | Do not design |
+| "My experience" section on concept pages | Absent | Owner decision, 2026-12-04: pages hold only what helps the reader understand fast | Removed from the template and every page |
 | Comments, likes, ratings, newsletter, analytics banners | Absent | Not in scope | Do not design |
 | Editing content on the site | Absent | F06 rule: the site never changes the Markdown | Do not design |
 

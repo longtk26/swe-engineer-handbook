@@ -31,10 +31,6 @@ colors:
   accent-dark: "#252A33"
   accent-foreground: "#1C2230"
   accent-foreground-dark: "#E4E7EC"
-  success: "#1E6E3F"
-  success-dark: "#7CCB98"
-  success-soft: "#E6F4EA"
-  success-soft-dark: "#15291D"
   warning: "#7D4C00"
   warning-dark: "#E6C06A"
   warning-soft: "#FBF1DC"
@@ -256,18 +252,6 @@ components:
     typography: "{typography.body-md}"
     rounded: "{rounded.lg}"
     padding: 12px 16px
-  badge-approved:
-    backgroundColor: "{colors.success-soft}"
-    textColor: "{colors.success}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
-    padding: 2px 8px
-  badge-approved-dark:
-    backgroundColor: "{colors.success-soft-dark}"
-    textColor: "{colors.success-dark}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
-    padding: 2px 8px
   badge-draft:
     backgroundColor: "{colors.secondary}"
     textColor: "{colors.secondary-foreground}"
@@ -438,7 +422,7 @@ The look is a quiet book page. Warm off-white paper, ink-coloured text, one mute
 
 - **Paper and ink.** `background` is a warm off-white and `foreground` a blue-tinted near-black, so long reading is easy on the eyes. Pure white and pure black are never used for large surfaces.
 - **One accent.** `primary` (muted blue) marks links, the active "On this page" entry, the TL;DR box's left rule and the focus ring. It matches the blue that diagrams use for steps ([F04](docs/features/F04-diagrams.md)), so the site and its figures look like one system. `secondary` is a pale tint of it, used only for the draft badge. `accent` is a neutral warm tint that marks the current page in the sidebar, so "where you are" never looks like a status.
-- **Meaning colours** carry review state only: `success` = approved, `warning` = the owner asked for changes (the needs-rewrite badge and review notes), `muted` = not started, `secondary` = draft. `destructive` is kept for real errors (a page that failed to load). Status is never shown by colour alone: every badge has an icon and a text label (see Components).
+- **Meaning colours** carry review state only, and only for unfinished pages: approved is a page's normal state and is never labelled, because it means nothing to a visitor (owner decision, 2026-12-04). `warning` = the owner asked for changes (the needs-rewrite badge and review notes), `muted` = not started, `secondary` = draft. `destructive` is kept for real errors (a page that failed to load). Status is never shown by colour alone: every badge has an icon and a text label (see Components).
 - **Figures.** Diagrams are drawn with dark text on a transparent canvas. They always sit on the `figure` surface, which stays light in dark mode (`figure-dark`, a softened off-white), so diagrams are never inverted or re-coloured.
 - **Dark mode.** Every role has a `-dark` twin (`figure-foreground-dark` equals `figure-foreground`, because the figure surface stays light). With no saved choice, the dark values apply through a `prefers-color-scheme: dark` media query, so dark mode works without JavaScript. The header switch saves `theme=light|dark` in a cookie; the server reads it and puts `class="light"` or `class="dark"` on `<html>`, which overrides the media query (a theme preference only, not personal data). Light mode is designed first. Dark mode keeps the same hierarchy: anything that stands out in light stands out in dark. `primary` keeps its hue and only gets lighter.
 - **shadcn mapping.** shadcn's `--input` uses `border`, and `--card`/`--popover` use the roles of the same name. Colours map to CSS variables as in the product-design skill's token mapping.
@@ -450,7 +434,7 @@ The look is a quiet book page. Warm off-white paper, ink-coloured text, one mute
 - **IBM Plex Mono** (`code-md`) for inline code and code blocks. It belongs to the same family as the text face, so code inside a sentence doesn't jump out.
 - **Line length:** article text is at most 72 characters wide. Tables and code blocks may be wider than the text column (up to the content area) and scroll sideways inside themselves, never the page.
 - **Hierarchy:** use weight and colour before size. Heading levels in a page: `#` = `display-lg`, `##` = `headline-md`, `###` = `title-md`. A `####` or deeper heading is demoted: shown as bold `body-lg` text, without an anchor and not listed in "On this page".
-- **Numbers:** counts of pages ("10 draft", "94 pages") use `numeric` (tabular figures), so they line up across track rows.
+- **Numbers:** counts of pages ("8 of 92 pages written") use `numeric` (tabular figures), so they line up across track rows.
 - Fonts are loaded with `next/font` (self-hosted, `display: swap`), Latin subset, with only the weights in the tokens.
 
 ## Layout
@@ -458,7 +442,7 @@ The look is a quiet book page. Warm off-white paper, ink-coloured text, one mute
 - **Three columns at 1280 px and wider:** sidebar (280 px), article (up to 72 characters, centred in the remaining space), and the "On this page" list (220 px) on the right. **1024 to 1279 px:** the "On this page" list hides; sidebar and article remain. **Under 1024 px:** the sidebar becomes a sheet opened from a menu button in the header, and the article takes the full width with `lg` side padding. Nothing breaks at 360 px wide.
 - **Header** (56 px, sticky): site name (home link), track switcher (AI, Frontend, Backend, DevOps), theme switch. Separated from the page by a `divider`, not a shadow.
 - **Sidebar:** the current track's sections in roadmap order, each section expandable to its pages; the current section is open, the current page highlighted. Not-started pages appear in muted text without a link, so the sidebar shows the whole roadmap honestly (principle 3). It scrolls on its own and keeps the current page in view.
-- **Article top:** breadcrumbs (track › section), the title, then one meta line: status badge, roadmap group, and for approved pages the `last_reviewed` date.
+- **Article top:** breadcrumbs (track › section), the title, then one meta line: the status badge (unfinished pages only) and the roadmap group. The `last_reviewed` date is not shown.
 - **Article bottom:** previous and next page links (two `pager-link`s side by side, stacked under 640 px), then "Edit on GitHub" as a plain link.
 - **Spacing rhythm:** an 8 px base with a 4 px half step (`spacing` tokens). Paragraphs are `lg` apart, sections `3xl` apart, a figure has `xl` above and below.
 - **Touch targets:** on touch screens (`pointer: coarse`) every link and button in the header, sidebar, breadcrumbs, pager and "On this page" list is at least 48 px tall (sidebar links get `min-height: 48px`, ghost buttons grow to 48 px). With a mouse, the token sizes apply (sidebar links about 34 px, ghost buttons 36 px). Links inside running text are exempt, as WCAG allows.
@@ -471,7 +455,7 @@ Flat by default. Surfaces are separated by tone and 1 px `border` lines, not sha
 
 - Radius family: `sm` (inline code), `md` (buttons, sidebar links), `lg` (boxes: TL;DR, code blocks, figures, self-check, callouts, cards), `full` (badges and progress bars). A box nested inside another box takes the outer radius minus the padding.
 - Icons: **Lucide** (shadcn's default set), 16 px in text and badges, 20 px in the header, 1.75 stroke. No other icon set and no emoji as icons.
-- Status icons: approved = `circle-check`, draft = `pencil-line`, needs rewrite = `rotate-ccw`, not started = `circle-dashed`, covered elsewhere = `corner-down-right`.
+- Status icons: draft = `pencil-line`, needs rewrite = `rotate-ccw`, not started = `circle-dashed`, covered elsewhere = `corner-down-right`.
 
 ## Motion
 
@@ -484,11 +468,10 @@ Flat by default. Surfaces are separated by tone and 1 px `border` lines, not sha
 
 - The site adds very little text of its own; the Markdown speaks. Site text is plain, short and in the same voice as the handbook: second person, present tense, no hype.
 - Labels: "On this page", "Previous", "Next", "Edit on GitHub", "Answers" (the fold-out summary comes from the Markdown).
-- Status labels: "Approved", "Draft", "Needs rewrite", "Not started", "Covered in <section>". The Markdown's status emoji are not shown as icons.
+- Status labels: "Draft", "Needs rewrite", "Not started", "Covered in <section>". The Markdown's status emoji are not shown as icons.
 - Empty states say what's true and what's next. A track with no pages: "No pages yet. This track starts after the others." A not-started concept (direct link): the title, the not-started badge, "Not written yet." and a link back to its section. The API returns these concepts with no body (PRODUCT.md capability).
 - Error states say what happened and what to do: "This page couldn't be loaded. Reload it, or go back to the section." Never a raw error code.
-- The "My experience" placeholder (a blockquote under `## My experience` whose text starts with "For the owner to fill in") is shown as written, in the `blockquote` style, so its emptiness is visible but quiet.
-- Dates: `YYYY-MM-DD`, as in the frontmatter. Counts are a plain list: "10 draft, 84 not started, 94 pages" (no middle dots).
+- Dates: `YYYY-MM-DD`, as in the frontmatter. Counts say how much is written: "8 of 92 pages written". Review states (approved, draft) stay out of counts.
 - Banned in site copy: elevate, seamless, unleash, supercharge, journey, unlock; em dashes and en dashes (use a colon, comma or parentheses).
 
 ## Components
@@ -500,17 +483,18 @@ Only what the confirmed capabilities in PRODUCT.md need. Every data view has loa
 - **site-header:** site name, track switcher (links, the current track marked with `aria-current` and a 2 px `primary` underline), theme switch (`button-ghost` with a sun or moon icon and an accessible label). Under 1024 px it also has the menu button for the sidebar sheet.
 - **sidebar** (`sidebar-link`, `sidebar-link-active`): sections as expandable groups, pages as links with a small status icon on the right for draft and needs rewrite (approved is the normal state and gets no icon). Not-started pages are muted text with the not-started icon, linking to their "Not written yet" page. Every icon has a visually hidden text label ("Draft") and a `title` tooltip, so the status is never colour or shape alone. Loading: static skeleton rows. Empty track: the empty-state sentence above. Error: one line in `destructive` with a "Reload" link to the same URL.
 - **breadcrumbs:** track › section, `label-md`, `muted-foreground`, links in `primary` on hover.
-- **status badge** (`badge-approved`, `badge-draft`, `badge-needs-rewrite`, `badge-not-started`): icon + label, never colour only. Used in the page meta line and the track overview table.
+- **status badge** (`badge-draft`, `badge-needs-rewrite`, `badge-not-started`): icon + label, never colour only. Used in the page meta line and the track overview table. Approved pages get no badge; a table column with only approved pages is left out.
 - **tldr:** the Markdown's leading `> **TL;DR:**` quote, rendered as a `card` box with a 1 px `border`, a 3 px `primary` left rule and `rounded.lg`. Only the first blockquote that starts with "TL;DR" gets this style.
 - **blockquote:** any other quote: a 3 px `border` left rule, `muted-foreground` text, italic only when the Markdown says so.
 - **prose:** headings with anchor links (a `#` that appears on hover and on focus), tables with a `border` rule under the header row and between rows (no zebra stripes), lists, links in `primary` with an underline offset of 3 px.
 - **code-block:** `muted` background, `code-md`, a language label at the top right in `label-md`, a copy button (`button-ghost`, shows "Copied" for 2 seconds). Syntax colours start from Shiki's `github-light` and `github-dark-dimmed` themes, applied to text colour only. Their defaults fail 4.5:1 on `muted` for some tokens (variables, keywords, tags and comments in light; comments in dark), so W2 overrides each failing colour with a darker (light) or lighter (dark) version of the same hue and checks every token colour with a contrast script before shipping. Long lines scroll inside the block.
-- **figure:** the diagram on the `figure` surface with `rounded.lg` and `lg` padding; the sentence after the image becomes the caption (`figure-caption`), placed below the box on the page `background`, never inside the light figure surface. The image keeps its alt text. Clicking opens the SVG at full size in a new tab. Error (asset missing): the alt text in a dashed `border` box.
+- **figure:** the diagram on the `figure` surface with `rounded.lg` and `lg` padding; the sentence after the image becomes the caption (`figure-caption`), placed below the box on the page `background`, never inside the light figure surface. The image keeps its alt text, and the surface forces `color-scheme: light` so a diagram never turns dark. Clicking opens the **diagram viewer**; without JavaScript, or with a modifier key, it opens the SVG in a new tab. Error (asset missing): the alt text in a dashed `border` box.
+- **diagram-viewer:** a dialog almost the size of the screen (`popover` surface, `rounded.xl`). Header: the alt text as title (`body-md`, semibold, one line), then ghost icon buttons: zoom out, the zoom level (`label-md`, tabular), zoom in, fit, open in a new tab, close; each 48 px on touch screens. Body: the diagram on the light `figure` surface, moved with drag and zoomed with the wheel, a pinch, double-click or the `+` `-` `0` keys and arrows (50% to 800%). Footer: one `label-md` line with those controls. Escape closes it and focus returns to the diagram.
 - **self-check:** the `<details>` fold-out as a `card` box with a chevron that rotates; summary text "Answers" in `title-md`. Native `<details>`, so it works without JavaScript and with screen readers.
 - **callout-note:** owner review notes (`> [!NOTE]`) in `warning-soft` with a `message-square` icon and the label "Review note". Other GitHub alerts (`[!TIP]`, `[!IMPORTANT]`, `[!WARNING]`, `[!CAUTION]`) are not used in the handbook today; if one appears it renders as a `blockquote` with its label in bold, until it gets its own style.
 - **on-this-page** (`toc-link`, `toc-link-active`): `##` and `###` headings; the heading in view is marked in `primary` with a 2 px left rule. Hidden for pages with fewer than three headings.
 - **pager-link:** "Previous" or "Next" in `label-md` `muted-foreground`, the page title below in `body-md`. A missing side leaves an empty slot, so "Next" stays on the right.
-- **track-row** (home page): track name, a one-line description from the track README, and the `progress-count` text ("10 draft, 84 not started, 94 pages"). No progress bar: counts carry the meaning, and a bar would add a status that is told apart by colour alone. One row per track, stacked, not a grid of cards. Empty track (DevOps): "No pages yet" in place of the counts.
+- **track-row** (home page): track name, a one-line description from the track README, and the `progress-count` text ("8 of 92 pages written"). No progress bar: counts carry the meaning, and a bar would add a status that is told apart by colour alone. One row per track, stacked, not a grid of cards. Empty track (DevOps): "No pages yet" in place of the counts.
 - **track overview table:** one table per section, columns Concept, Group, Covers, Status; not-started rows unlinked and in `muted-foreground`; `↪` rows link to where the topic is covered.
 - **error-state:** a `card` with the error sentence in `destructive`, an icon, and "Reload" as a link styled as `button-primary`, pointing at the same URL (works without JavaScript). Used for a failed page and for the 404 page (with "Back to home" instead).
 

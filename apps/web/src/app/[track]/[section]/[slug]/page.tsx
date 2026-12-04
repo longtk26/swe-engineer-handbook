@@ -67,7 +67,6 @@ export default async function ConceptPage({ params }: PageProps<"/[track]/[secti
         title={page.title}
         status={page.status}
         group={page.group}
-        lastReviewed={page.lastReviewed}
       />
       {rendered ? (
         <Article sourcePath={page.sourcePath}>{rendered.content}</Article>

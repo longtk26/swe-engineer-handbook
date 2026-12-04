@@ -21,6 +21,28 @@ function element(tagName: string, properties: Element["properties"], children: E
   return { type: "element", tagName, properties, children };
 }
 
+const rowsOf = (table: Element): Element[] =>
+  table.children
+    .filter((c): c is Element => isElement(c, "thead") || isElement(c, "tbody"))
+    .flatMap((part) => part.children.filter((r): r is Element => isElement(r, "tr")));
+
+const cellsOf = (row: Element): Element[] => row.children.filter((c): c is Element => isElement(c, "th") || isElement(c, "td"));
+
+function dropApprovedOnlyStatusColumn(table: Element) {
+  const rows = rowsOf(table);
+  const column = rows[0] ? cellsOf(rows[0]).findIndex((cell) => toString(cell).trim() === "Status") : -1;
+  if (column < 0) return;
+  const body = rows.slice(1).map((row) => cellsOf(row)[column]);
+  const allApproved =
+    body.length > 0 &&
+    body.every((cell) => cell?.children.length === 1 && isElement(cell.children[0], "span") && cell.children[0].properties.dataStatus === "approved");
+  if (!allApproved) return;
+  for (const row of rows) {
+    const cell = cellsOf(row)[column];
+    row.children = row.children.filter((c) => c !== cell);
+  }
+}
+
 /** Rewrites links and images for the site and gives handbook conventions their DESIGN.md components. */
 export function rehypeHandbook({ sourcePath, headings }: Options) {
   return (tree: Root) => {
@@ -45,6 +67,11 @@ export function rehypeHandbook({ sourcePath, headings }: Options) {
       }
     });
 
+    // Approved shows no badge, so a status column that holds only approved pages is dropped.
+    visit(tree, "element", (node) => {
+      if (node.tagName === "table") dropApprovedOnlyStatusColumn(node);
+    });
+
     let tldrDone = false;
     visit(tree, "element", (node, index, parent) => {
       if (!parent || index === undefined) return;
@@ -59,7 +86,18 @@ export function rehypeHandbook({ sourcePath, headings }: Options) {
           while (next < siblings.length && isBlank(siblings[next])) next++;
           const candidate = siblings[next];
           const children: ElementContent[] = [
-            element("a", { className: ["figure-surface"], href: img.properties.src, target: "_blank", rel: ["noopener"] }, [img]),
+            // Without JavaScript the link opens the SVG in a new tab; MarkdownLink upgrades it to the zoom viewer.
+            element(
+              "a",
+              {
+                className: ["figure-surface"],
+                href: img.properties.src,
+                target: "_blank",
+                rel: ["noopener"],
+                dataDiagram: typeof img.properties.alt === "string" ? img.properties.alt : "Diagram",
+              },
+              [img],
+            ),
           ];
           if (isElement(candidate, "p") && !candidate.children.some((c) => isElement(c, "img")) && toString(candidate).length < 300) {
             children.push(element("figcaption", {}, candidate.children));
