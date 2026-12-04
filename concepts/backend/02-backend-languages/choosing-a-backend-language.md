@@ -1,7 +1,7 @@
 ---
 title: Choosing a backend language
 track: backend
-section: 03-backend-languages
+section: 02-backend-languages
 group: Pick a Backend Language
 roadmap: https://roadmap.sh/backend
 status: draft
@@ -98,8 +98,8 @@ The shape is the same in every language: register a route, handle the request, r
 
 ## Related
 
-- [Git](../04-version-control/git.md): the first tool you'll use alongside any language.
-- [Relational databases and SQL](../05-relational-databases/relational-databases-and-sql.md): what most backend code talks to.
+- [Git](../../basics/02-version-control/git.md): the first tool you'll use alongside any language.
+- [Relational databases and SQL](../03-relational-databases/relational-databases-and-sql.md): what most backend code talks to.
 
 ## References
 

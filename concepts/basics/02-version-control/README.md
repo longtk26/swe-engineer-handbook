@@ -1,10 +1,10 @@
 ---
-title: 04 Version Control
-track: backend
+title: 02 Version Control
+track: basics
 roadmap: https://roadmap.sh/backend
 ---
 
-# 04 Version Control
+# 02 Version Control
 
 How to keep the full history of your code, work on changes in parallel, and collaborate with others. Git does the tracking on your machine; a hosting service such as GitHub or GitLab shares it with your team and adds code review and automation. The Frontend track points here too.
 
@@ -28,8 +28,8 @@ Changes travel left to right as you `add`, `commit` and `push`; `fetch` and `pul
 
 ## Before this section
 
-- [03 Backend Languages](../03-backend-languages/): the code you'll be tracking.
+- [01 Internet](../01-internet/): how a request travels between browser and server.
 
 ## After this section
 
-- [05 Relational Databases](../05-relational-databases/): storing your application's data.
+The basics are done. Go on with your role's track: [Frontend](../../frontend/), [Backend](../../backend/) or [AI Engineer](../../ai/).

@@ -7,7 +7,7 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | Path | What |
 |---|---|
 | `README.md` | Home: tracks, how to read, status legend |
-| `concepts/<track>/` | One folder per track: `ai`, `backend`, `frontend`, `devops` |
+| `concepts/<track>/` | One folder per track: `basics` (topics every role shares), `ai`, `backend`, `frontend`, `devops` |
 | `concepts/<track>/README.md` | The track's sections in order, with a progress table |
 | `concepts/<track>/NN-<section>/` | One folder per section, numbered in roadmap order |
 | `concepts/<track>/NN-<section>/README.md` | Section overview + diagram |
@@ -74,7 +74,7 @@ Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is in
 
 - Conventional Commits: `<type>(<scope>): <summary>`, imperative, lowercase, no period, at most 72 characters.
   - Types: `docs` (handbook content), `feat` (a new handbook feature), `chore`, `fix`, `refactor`.
-  - Scopes: `ai`, `backend`, `frontend`, `devops` (content tracks), `features`, `templates`, `repo`, `api` and `web` (the website apps in `apps/`).
+  - Scopes: `basics`, `ai`, `backend`, `frontend`, `devops` (content tracks), `features`, `templates`, `repo`, `api` and `web` (the website apps in `apps/`).
   - Example: `docs(ai): draft section 02 how llms work`.
 - One section or one feature per commit. Commit only when the owner asks.
 - **No watermark.** Commit messages and PR descriptions have no `Co-Authored-By: Claude …` trailer, no "Generated with Claude Code" line, and no emoji signature or other AI attribution.

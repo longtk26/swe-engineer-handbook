@@ -213,12 +213,12 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| AI vs traditional coding | AI Assisted Coding Tools | AI vs Traditional Coding (Frontend 08, Backend 11) | ⬜ not-started |
-| Using AI for code review, refactoring and docs | AI Assisted Coding Tools | Applications, Code Reviews, Refactoring, Docs Generation (Frontend 08, Backend 11) | ⬜ not-started |
-| AI coding tools compared | AI Assisted Coding Tools | Claude Code, Gemini, Codex, Cursor, OpenCode, Replit, Copilot and Antigravity (Frontend 08, Backend 11) | ⬜ not-started |
+| AI vs traditional coding | AI Assisted Coding Tools | AI vs Traditional Coding (Frontend 06, Backend 09) | ⬜ not-started |
+| Using AI for code review, refactoring and docs | AI Assisted Coding Tools | Applications, Code Reviews, Refactoring, Docs Generation (Frontend 06, Backend 09) | ⬜ not-started |
+| AI coding tools compared | AI Assisted Coding Tools | Claude Code, Gemini, Codex, Cursor, OpenCode, Replit, Copilot and Antigravity (Frontend 06, Backend 09) | ⬜ not-started |
 
 ## Notes
 
 - Section folders are created when a section is written, so links appear as sections get drafted.
-- The Frontend and Backend roadmaps both have an "AI in Development" block. Those topics live here, and both tracks point to these pages; section 18 has two extra pages for them.
-- How pages for sections 03 to 18 are split may still change when each section is written. This index will be updated.
+- The Frontend and Backend roadmaps both have an "AI in Development" block. Those topics live here, and both tracks point to these pages; section 17 has two extra pages for them.
+- How pages for sections 02 to 17 are split may still change when each section is written. This index will be updated.

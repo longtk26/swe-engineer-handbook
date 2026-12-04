@@ -6,7 +6,7 @@
 
 ## In short
 
-The handbook is split into **tracks** (AI, Backend, Frontend, DevOps). Each track is split into numbered **sections**, and each section holds one page per **concept**. The order comes from the matching roadmap on roadmap.sh.
+The handbook is split into **tracks** (Basics, AI, Backend, Frontend, DevOps). Each track is split into numbered **sections**, and each section holds one page per **concept**. The order comes from the matching roadmap on roadmap.sh.
 
 ## Why
 
@@ -35,6 +35,7 @@ concepts/
 
 | Track | Folder | Roadmap | When |
 |---|---|---|---|
+| Basics | `concepts/basics/` | Topics the Frontend, Backend and DevOps roadmaps share | Read first |
 | AI Engineer | `concepts/ai/` | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | First |
 | Frontend | `concepts/frontend/` | [roadmap.sh/frontend](https://roadmap.sh/frontend) | In progress |
 | Backend | `concepts/backend/` | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress |
@@ -53,12 +54,14 @@ concepts/
 
 - Folder and file names are lowercase and hyphenated. Section folders start with a two-digit number in roadmap order.
 - Product groups share one comparison page, and closely related topics can share a page (the page's **Covers** column in the track README lists which roadmap topics it includes). This keeps a track readable: 92 pages for AI instead of about 190.
-- **A shared topic lives in one track.** When several roadmaps list the same topic, it gets one page in the track where it fits best, and the other tracks list it with `↪` and point there:
+- **Topics every role needs live in Basics.** A topic that every role track needs in the same form, such as the internet and Git, goes in the Basics track. Role tracks leave those sections out and point to Basics at their start, so each role track keeps to its own subject (owner's decision, 2026-12-04).
+- **Other shared topics live in one track.** When two roadmaps list the same topic and it belongs to one role, it gets one page in that role's track, and the other tracks list it with `↪` and point there:
 
   | Topic | Lives in | Pointed to from |
   |---|---|---|
-  | Internet, HTML, CSS, JavaScript | Frontend | Backend |
-  | Git and repository hosting, HTTPS, HTTP caching | Backend | Frontend |
+  | Internet, Git and repository hosting | Basics | Frontend, Backend (left out of both) |
+  | HTML, CSS, JavaScript | Frontend | Backend |
+  | HTTPS, HTTP caching | Backend | Frontend |
   | CORS, CSP | Frontend | Backend |
   | AI in Development (LLMs, prompting, agents, MCP, AI coding tools) | AI | Frontend, Backend |
 
@@ -66,6 +69,7 @@ concepts/
 
 ## Next steps
 
-- AI track: the index lists all 18 sections; sections 01 and 02 are drafted as the pilot. Sections 03 to 18 follow, one per review round.
-- Frontend (46 pages, 21 sections) and Backend (56 pages, 22 sections) are indexed; their first sections are drafted.
+- Basics: Internet and Version Control are drafted.
+- AI track: the index lists all 17 sections; section 01 How LLMs Work is approved. Sections 02 to 17 follow, one per review round.
+- Frontend (41 pages, 19 sections) and Backend (54 pages, 20 sections) are indexed; Backend sections 02 and 03 are drafted.
 - DevOps comes later.

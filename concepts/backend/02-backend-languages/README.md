@@ -1,10 +1,10 @@
 ---
-title: 03 Backend Languages
+title: 02 Backend Languages
 track: backend
 roadmap: https://roadmap.sh/backend
 ---
 
-# 03 Backend Languages
+# 02 Backend Languages
 
 The language you write your server code in. The roadmap's advice is to pick one and build a lot with it before learning another, because the ideas in the rest of this track (databases, APIs, caching, security) work the same way in every language.
 
@@ -22,8 +22,9 @@ Your backend code receives requests from clients, applies the business rules, an
 
 ## Before this section
 
-- Frontend 02 HTML, 03 CSS and 04 JavaScript (not written yet): the basics of what runs in the browser, which the backend serves.
+- [Basics](../../basics/): the internet and Git, shared by every role.
+- Frontend 01 HTML, 02 CSS and 03 JavaScript (not written yet): the basics of what runs in the browser, which the backend serves.
 
 ## After this section
 
-- [04 Version Control](../04-version-control/): tracking changes to your code with Git.
+- [03 Relational Databases](../03-relational-databases/): storing your application's data.

@@ -1,7 +1,7 @@
 ---
 title: Relational databases and SQL
 track: backend
-section: 05-relational-databases
+section: 03-relational-databases
 group: Relational Databases
 roadmap: https://roadmap.sh/backend
 status: draft
@@ -105,7 +105,7 @@ Money is stored as whole cents in an integer column, which avoids the rounding e
 - **Building SQL from strings.** Concatenating user input into SQL allows SQL injection. Always use parameters (`WHERE id = $1`).
 - **`SELECT *` everywhere.** It fetches columns you don't need and breaks when columns change. Name the columns.
 - **Floats for money.** Use integer cents or a `NUMERIC` type.
-- **No index on foreign keys you filter by.** Joins and lookups on `orders.customer_id` get slow as the table grows (indexes are covered in section 20).
+- **No index on foreign keys you filter by.** Joins and lookups on `orders.customer_id` get slow as the table grows (indexes are covered in section 18, Scaling Databases).
 
 ## Self-check
 
@@ -129,7 +129,7 @@ Money is stored as whole cents in an integer column, which avoids the rounding e
 - [Relational databases compared](relational-databases-compared.md): which database to pick.
 - [Migrations](migrations.md): how the schema above is created and changed over time.
 - [The N+1 problem](n-plus-one-problem.md): what happens when code runs one query per row instead of a join.
-- [Choosing a backend language](../03-backend-languages/choosing-a-backend-language.md): the code that sends these queries.
+- [Choosing a backend language](../02-backend-languages/choosing-a-backend-language.md): the code that sends these queries.
 
 ## References
 

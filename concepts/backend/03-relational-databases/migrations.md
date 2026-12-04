@@ -1,7 +1,7 @@
 ---
 title: Migrations
 track: backend
-section: 05-relational-databases
+section: 03-relational-databases
 group: Relational Databases
 roadmap: https://roadmap.sh/backend
 status: draft
@@ -91,7 +91,7 @@ Test that each pair really reverses itself by running up, down, then up again on
 
 - [Relational databases and SQL](relational-databases-and-sql.md): the tables and constraints migrations create.
 - [Relational databases compared](relational-databases-compared.md): migrations are written in one database's SQL dialect.
-- [Git](../04-version-control/git.md): migrations are versioned and reviewed with the code.
+- [Git](../../basics/02-version-control/git.md): migrations are versioned and reviewed with the code.
 - [The N+1 problem](n-plus-one-problem.md): the other everyday database issue in application code, about queries rather than schema.
 
 ## References

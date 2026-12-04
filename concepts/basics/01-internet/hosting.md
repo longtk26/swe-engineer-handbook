@@ -1,6 +1,6 @@
 ---
 title: Hosting
-track: frontend
+track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend
@@ -63,7 +63,7 @@ Putting a typical frontend live on a frontend platform:
 3. **Deploy.** Every push to the main branch deploys to production; other branches get preview URLs.
 4. **Add the domain.** Create the DNS records the platform asks for, and it issues the HTTPS certificate.
 
-For a purely static site, GitHub Pages can serve files straight from a repository. Frontend 15 Deployment (not written yet) compares the platforms in detail.
+For a purely static site, GitHub Pages can serve files straight from a repository. Frontend 13 Deployment (not written yet) compares the platforms in detail.
 
 ## Pitfalls
 

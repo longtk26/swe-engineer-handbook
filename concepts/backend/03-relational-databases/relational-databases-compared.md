@@ -1,7 +1,7 @@
 ---
 title: Relational databases compared
 track: backend
-section: 05-relational-databases
+section: 03-relational-databases
 group: Relational Databases
 roadmap: https://roadmap.sh/backend
 status: draft
@@ -88,7 +88,7 @@ Small differences like these are why an ORM or a migration tool is usually writt
 
 - [Relational databases and SQL](relational-databases-and-sql.md): the concepts all six share.
 - [Migrations](migrations.md): migration files are written for one database's dialect.
-- NoSQL databases compared (section 21, not written yet): when a non-relational database fits better.
+- NoSQL databases compared (section 19, not written yet): when a non-relational database fits better.
 
 ## References
 

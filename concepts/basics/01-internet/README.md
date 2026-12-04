@@ -1,6 +1,6 @@
 ---
 title: 01 Internet
-track: frontend
+track: basics
 roadmap: https://roadmap.sh/frontend
 ---
 
@@ -30,8 +30,8 @@ Suggested reading order: how the internet works → domain names and DNS → HTT
 
 ## Before this section
 
-Nothing. This is the start of the track.
+Nothing. This is the start of the handbook.
 
 ## After this section
 
-- 02 HTML (not written yet): structuring the content the browser renders.
+- [02 Version Control](../02-version-control/): tracking and sharing code with Git.

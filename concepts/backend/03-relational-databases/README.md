@@ -1,10 +1,10 @@
 ---
-title: 05 Relational Databases
+title: 03 Relational Databases
 track: backend
 roadmap: https://roadmap.sh/backend
 ---
 
-# 05 Relational Databases
+# 03 Relational Databases
 
 Most backends store their core data in a relational database: tables of rows linked by keys, queried with SQL. This section covers how they work, how the main products compare, how to change a schema safely with migrations, and the most common performance mistake when code talks to a database.
 
@@ -27,8 +27,9 @@ Suggested reading order: relational databases and SQL → compared → migration
 
 ## Before this section
 
-- [04 Version Control](../04-version-control/): migrations live in Git with the code.
+- [02 Backend Languages](../02-backend-languages/): the code that talks to the database.
+- [Version control](../../basics/02-version-control/): migrations live in Git with the code.
 
 ## After this section
 
-- 06 APIs (not written yet): exposing your data to clients.
+- 04 APIs (not written yet): exposing your data to clients.

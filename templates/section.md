@@ -1,6 +1,6 @@
 ---
 title: <NN Section name>
-track: <ai | backend | frontend | devops>
+track: <basics | ai | backend | frontend | devops>
 roadmap: <https://roadmap.sh/ai-engineer>
 ---
 

@@ -1,6 +1,6 @@
 ---
 title: How the internet works
-track: frontend
+track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend

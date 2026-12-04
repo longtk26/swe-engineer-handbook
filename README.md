@@ -4,18 +4,19 @@ My personal handbook of software engineering knowledge: the concepts I've learne
 
 ## Tracks
 
-Each track follows the structure of a [roadmap.sh](https://roadmap.sh) roadmap: an ordered list of **sections**, and inside each section, one page per **concept**.
+Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) roadmap: an ordered list of **sections**, and inside each section, one page per **concept**. The **Basics** track holds the topics every role shares, so start there.
 
 | Track | Based on | Status |
 |---|---|---|
+| [Basics](concepts/basics/) | Shared topics of the Frontend, Backend and DevOps roadmaps | In progress: sections 01–02 drafted |
 | [AI Engineer](concepts/ai/) | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | In progress: section 01 approved |
-| [Frontend](concepts/frontend/) | [roadmap.sh/frontend](https://roadmap.sh/frontend) | In progress: section 01 drafted |
-| [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: sections 03–05 drafted |
+| [Frontend](concepts/frontend/) | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Indexed; no section written yet |
+| [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: sections 02–03 drafted |
 | DevOps | [roadmap.sh/devops](https://roadmap.sh/devops) | Planned |
 
 ## How to read it
 
-1. Open a track's README. It lists the sections in order, with a progress table.
+1. Start with the [Basics](concepts/basics/) track, then open your role's track README. It lists the sections in order, with a progress table.
 2. Open a section's README for a short overview and a diagram of how its concepts fit together.
 3. Open a concept page. Each one has the same shape: TL;DR, why it matters, how it works, in practice, pitfalls, self-check questions, related concepts and references.
 

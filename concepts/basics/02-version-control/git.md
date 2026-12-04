@@ -1,7 +1,7 @@
 ---
 title: Git
-track: backend
-section: 04-version-control
+track: basics
+section: 02-version-control
 group: Version Control Systems
 roadmap: https://roadmap.sh/backend
 status: draft
@@ -106,8 +106,8 @@ List files Git should never track, such as build output and `.env` files, in `.g
 ## Related
 
 - [Repository hosting](repository-hosting.md): sharing a Git repository and reviewing changes.
-- [Migrations](../05-relational-databases/migrations.md): database schema changes are versioned in Git alongside the code.
-- [Choosing a backend language](../03-backend-languages/choosing-a-backend-language.md): the code you'll be versioning.
+- [Migrations](../../backend/03-relational-databases/migrations.md): database schema changes are versioned in Git alongside the code.
+- [Choosing a backend language](../../backend/02-backend-languages/choosing-a-backend-language.md): the code you'll be versioning.
 
 ## References
 

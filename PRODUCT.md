@@ -5,7 +5,7 @@
 
 ## 1. Product in one line
 
-A public website where one engineer reads and reviews their own handbook of software engineering concepts (AI, Frontend, Backend, DevOps), ordered like the roadmap.sh roadmaps, so they can refresh any topic in minutes.
+A public website where one engineer reads and reviews their own handbook of software engineering concepts (shared Basics, then AI, Frontend, Backend, DevOps), ordered like the roadmap.sh roadmaps, so they can refresh any topic in minutes.
 
 ## 2. Users
 
@@ -31,7 +31,7 @@ New project: the user's agreed scope is the evidence until the API exists. Swap 
 
 | Capability | Status | Evidence | Notes |
 |---|---|---|---|
-| List the tracks with their progress counts | Confirmed | User scope, 2026-12-04; `GET /api/v1/tracks` in [F06](docs/features/F06-handbook-website.md); counts from `concepts/*/README.md` | Four tracks; DevOps has no pages yet |
+| List the tracks with their progress counts | Confirmed | User scope, 2026-12-04; `GET /api/v1/tracks` in [F06](docs/features/F06-handbook-website.md); counts from `concepts/*/README.md` | Five tracks: Basics (topics every role shares, listed first), AI, Frontend, Backend, DevOps (no pages yet) |
 | Track overview: sections, pages, roadmap group, Covers, status per page | Confirmed | User scope, 2026-12-04; `GET /api/v1/tracks/:track`; [F05](docs/features/F05-progress-tracking.md) | Not-started concepts are listed without a link; `↪` rows point to the page in another section or track |
 | Section overview page with its diagram and grouped concepts | Confirmed | `GET /api/v1/pages/:track/:section`; [templates/section.md](templates/section.md) | |
 | Concept page: frontmatter, TL;DR, prose, tables, code, diagrams, self-check answers in a fold-out, Related, References | Confirmed | `GET /api/v1/pages/:track/:section/:slug`; [templates/concept.md](templates/concept.md) | Code in Python, Bash, SQL, JS, Go, HTTP, YAML, JSON, HTML today |

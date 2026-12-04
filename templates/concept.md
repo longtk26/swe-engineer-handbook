@@ -1,6 +1,6 @@
 ---
 title: <Concept name>
-track: <ai | backend | frontend | devops>
+track: <basics | ai | backend | frontend | devops>
 section: <NN-section-folder>
 group: <Group name from the roadmap, e.g. Core LLM Elements>
 roadmap: <https://roadmap.sh/ai-engineer>

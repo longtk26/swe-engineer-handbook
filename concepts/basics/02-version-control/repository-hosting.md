@@ -1,7 +1,7 @@
 ---
 title: Repository hosting
-track: backend
-section: 04-version-control
+track: basics
+section: 02-version-control
 group: Repo Hosting Services
 roadmap: https://roadmap.sh/backend
 status: draft
@@ -105,7 +105,7 @@ Good pull requests are small (a few hundred lines at most), do one thing, and ex
 ## Related
 
 - [Git](git.md): what the hosting service is built on.
-- CI/CD basics (section 12, not written yet): the automation that runs on every pull request.
+- CI/CD basics (Backend 10, not written yet): the automation that runs on every pull request.
 
 ## References
 
