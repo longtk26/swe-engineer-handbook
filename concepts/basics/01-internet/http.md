@@ -4,7 +4,7 @@ track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend
-status: approved
+status: draft
 last_reviewed: 2026-12-04
 ---
 
@@ -147,6 +147,7 @@ In DevTools, the **Network** tab shows every request with its method, status, si
 - [Domain names and DNS](domain-names-and-dns.md): how the `Host` in a URL becomes an IP address.
 - [Hosting](hosting.md): the servers that answer HTTP requests.
 - [How browsers work](how-browsers-work.md): what the browser does with the responses.
+- [REST](../../backend/02-apis/rest.md): designing APIs on top of HTTP methods and status codes.
 - HTTP caching, HTTPS and TLS (not written yet): caching headers and the encryption layer in depth.
 
 ## References
