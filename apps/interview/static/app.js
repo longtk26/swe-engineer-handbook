@@ -98,6 +98,7 @@ class LiveTranscript {
     this.phrases = []; this.pending = [];
     this.cur = []; this.preroll = []; this.speaking = false; this.silence = 0; this.noise = 0.003;
     this.interim = ""; this.interimBusy = false; this.lastInterim = 0;
+    this.gen = 0; // bumped by reset(): transcripts still on their way for cleared speech are dropped
   }
   resample(x) { // linear interpolation from the device rate to 16 kHz; v = [prev, ...x]
     const out = [];
@@ -137,15 +138,22 @@ class LiveTranscript {
     const audio = concat(this.cur);
     this.cur = []; this.speaking = false; this.silence = 0;
     const i = this.phrases.push(this.interim) - 1; // show the last guess until the final text arrives
+    const gen = this.gen;
     this.interim = "";
-    this.pending.push(sttPcm(audio).then((t) => { this.phrases[i] = t; this.emit(); }));
+    this.pending.push(sttPcm(audio).then((t) => { if (gen === this.gen) { this.phrases[i] = t; this.emit(); } }));
   }
   refresh() {
     this.interimBusy = true; this.lastInterim = Date.now();
-    const n = this.phrases.length;
+    const n = this.phrases.length, gen = this.gen;
     sttPcm(concat(this.cur)).then((t) => {
-      if (this.speaking && this.phrases.length === n) { this.interim = t; this.emit(); }
+      if (gen === this.gen && this.speaking && this.phrases.length === n) { this.interim = t; this.emit(); }
     }).finally(() => { this.interimBusy = false; });
+  }
+  reset() { // forget everything said so far and keep listening
+    this.gen++;
+    this.phrases = []; this.pending = []; this.cur = []; this.preroll = [];
+    this.speaking = false; this.silence = 0; this.interim = "";
+    this.emit();
   }
   text() { return [...this.phrases, this.interim].filter(Boolean).join(" "); }
   emit() { this.onText(this.text()); }
@@ -178,6 +186,7 @@ const mic = {
     this.live = new LiveTranscript(this.ctx.sampleRate, onText);
     this.on = true;
   },
+  clear() { this.live?.reset(); },
   async stop() {
     this.on = false;
     const live = this.live;
@@ -379,19 +388,51 @@ function roomView(s, sayNow) {
   const who = h("div", { class: "small muted" });
   const bar = h("div", { style: `width:${(100 * state.q) / qs.length}%` });
   const qLabel = h("span", { class: "small muted" });
-  const answer = h("textarea", { rows: 4, placeholder: "Your words appear here as you speak. You can also type, or fix a misheard word." });
+  const answer = h("textarea", { rows: 4 });
   const micBtn = h("button", { class: "mic", title: "Space", onclick: toggleMic }, "🎤");
   const sendBtn = h("button", { class: "primary", onclick: () => send() }, "Send answer");
+  const clearBtn = h("button", { title: "Esc", onclick: clearAnswer }, "Clear");
+  const speakTab = h("button", { onclick: () => setMode("speak") }, "🎤 Speak");
+  const typeTab = h("button", { onclick: () => setMode("type") }, "⌨️ Type");
   const autoSend = h("input", { type: "checkbox", checked: localStorage.autoSend !== "0", onchange: (e) => (localStorage.autoSend = e.target.checked ? "1" : "0") });
   const hide = h("input", { type: "checkbox", checked: localStorage.hideText === "1", onchange: (e) => { localStorage.hideText = e.target.checked ? "1" : "0"; sayEl.classList.toggle("hidden-text", e.target.checked); } });
-  const hint = h("div", { class: "small muted" }, "Press ", h("kbd", {}, "Space"), " or the mic to answer; again to stop. ", h("kbd", {}, "Ctrl"), "+", h("kbd", {}, "Enter"), " sends.");
+  const hint = h("div", { class: "small muted" });
+  const autoSendLabel = h("label", { class: "row small grow" }, autoSend, "Send when I stop the mic");
   const log = h("div", { class: "log" });
   const err = h("p", { class: "error small" });
 
   function label() { qLabel.textContent = `Question ${Math.min(state.q + 1, qs.length)} of ${qs.length}`; bar.style.width = `${(100 * state.q) / qs.length}%`; }
   function addLog(role, text) { log.append(h("p", { class: role === "candidate" ? "you" : "" }, h("strong", {}, role === "candidate" ? "You: " : "Interviewer: "), text)); log.scrollTop = log.scrollHeight; }
   function speak(text) { voice.speak(text, (on) => { who.textContent = on ? "Interviewer is speaking…" : "Your turn."; who.classList.toggle("speaking", on); }); }
-  function busy(on, text) { state.busy = on; sendBtn.disabled = micBtn.disabled = on; if (text != null) who.textContent = text; }
+  function busy(on, text) { state.busy = on; sendBtn.disabled = micBtn.disabled = clearBtn.disabled = on; if (text != null) who.textContent = text; }
+
+  function setMode(mode, why) {
+    if (mode === "type" && mic.on) toggleMic(); // keep what was said so far
+    state.mode = mode;
+    if (!why) localStorage.answerMode = mode;
+    speakTab.classList.toggle("on", mode === "speak");
+    typeTab.classList.toggle("on", mode === "type");
+    micBtn.hidden = mode === "type";
+    autoSendLabel.style.visibility = mode === "type" ? "hidden" : "";
+    answer.placeholder = mode === "type"
+      ? "Type your answer here."
+      : "Your words appear here as you speak. You can also type, or fix a misheard word.";
+    hint.replaceChildren(...(mode === "type"
+      ? [h("kbd", {}, "Ctrl"), "+", h("kbd", {}, "Enter"), " sends. ", h("kbd", {}, "Esc"), " clears."]
+      : ["Press ", h("kbd", {}, "Space"), " or the mic to answer, and again when you're done. ", h("kbd", {}, "Esc"), " or Clear starts your answer over, even while the mic is on. ", h("kbd", {}, "Ctrl"), "+", h("kbd", {}, "Enter"), " sends."]));
+    if (why) err.textContent = why;
+    if (mode === "type") answer.focus();
+  }
+
+  function clearAnswer() {
+    if (state.busy) return;
+    state.before = "";
+    answer.value = "";
+    if (mic.on) {
+      mic.clear();
+      who.textContent = "Cleared: start your answer again. Press Space or the mic when you're done.";
+    } else if (state.mode === "type") answer.focus();
+  }
 
   async function toggleMic() {
     if (state.busy) return;
@@ -418,8 +459,8 @@ function roomView(s, sayNow) {
       micBtn.classList.remove("rec");
       mic.on = false;
       answer.readOnly = false;
-      busy(false);
-      err.textContent = `Microphone: ${e.message}`;
+      busy(false, "");
+      setMode("type", `The microphone isn't available (${e.message}), so you can type your answers instead.`);
     }
   }
 
@@ -443,7 +484,8 @@ function roomView(s, sayNow) {
 
   function onKey(e) {
     if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); return; }
-    if (e.code !== "Space" || e.repeat || ["TEXTAREA", "INPUT", "SELECT", "BUTTON"].includes(document.activeElement?.tagName)) return;
+    if (e.key === "Escape") { e.preventDefault(); clearAnswer(); return; }
+    if (e.code !== "Space" || e.repeat || state.mode === "type" || ["TEXTAREA", "INPUT", "SELECT", "BUTTON"].includes(document.activeElement?.tagName)) return;
     e.preventDefault();
     toggleMic();
   }
@@ -457,6 +499,9 @@ function roomView(s, sayNow) {
 
   s.turns.forEach((t) => addLog(t.role, t.text));
   label();
+  const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
+  if (!canRecord) setMode("type", "This browser can't record here, so you can type your answers instead.");
+  else setMode(localStorage.answerMode === "type" ? "type" : "speak");
   render(
     h("div", { class: "room" },
       h("div", { class: "row" }, h("h1", { class: "grow" }, s.title || "Interview"), qLabel),
@@ -466,10 +511,11 @@ function roomView(s, sayNow) {
           h("button", { onclick: () => speak(sayEl.textContent) }, "Repeat"),
           h("label", { class: "row small" }, hide, "Hide the question text (listen only)"))),
       h("div", { class: "card stack" },
+        h("div", { class: "tabs" }, speakTab, typeTab),
         h("div", { class: "row" }, micBtn, h("div", { class: "grow" }, answer)),
-        h("div", { class: "row" }, sendBtn,
+        h("div", { class: "row" }, sendBtn, clearBtn,
           h("button", { onclick: () => send("") }, "Skip question"),
-          h("label", { class: "row small grow" }, autoSend, "Send when I stop the mic"),
+          autoSendLabel,
           h("button", { class: "danger", onclick: finish }, "End and get feedback")),
         hint, err),
       h("details", {}, h("summary", { class: "muted" }, "Transcript so far"), log)),
