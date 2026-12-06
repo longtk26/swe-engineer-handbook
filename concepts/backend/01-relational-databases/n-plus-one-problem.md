@@ -4,7 +4,7 @@ track: backend
 section: 01-relational-databases
 group: Relational Databases
 roadmap: https://roadmap.sh/backend
-status: approved
+status: draft
 last_reviewed: 2026-12-04
 ---
 
@@ -119,6 +119,7 @@ SELECT * FROM customers WHERE id IN (7, 12, 31, ...);
 - [Relational databases compared](relational-databases-compared.md): how each database's planner picks a join strategy.
 - ORMs (section 09, not written yet): where lazy loading and preloading come from.
 - Profiling database performance (section 09, not written yet): finding slow queries in general.
+- [REST](../02-apis/rest.md): list endpoints that load related data are where N+1 queries usually hide.
 
 ## References
 

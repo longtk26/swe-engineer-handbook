@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 2 approved · 0 draft · 0 needs-rewrite · 49 not-started (51 pages)
+**Progress:** 0 approved · 7 draft · 0 needs-rewrite · 44 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -19,17 +19,17 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | # | Section | Pages | What it's about |
 |---|---|---|---|
 | 01 | [Relational Databases](01-relational-databases/) | 2 | How the main SQL databases work inside, and the N+1 problem |
-| 02 | APIs | 5 | REST, GraphQL, gRPC and other API styles, and OpenAPI |
-| 03 | Authentication | 4 | Sessions, tokens, JWT, OAuth, OpenID Connect and SAML |
+| 02 | [APIs](02-apis/) | 5 | REST, GraphQL, gRPC and other API styles, and OpenAPI |
+| 03 | [Authentication](03-authentication/) | 4 | Sessions, tokens, JWT, OAuth, OpenID Connect and SAML |
 | 04 | Caching | 3 | Caching on the server and over HTTP |
 | 05 | Web Servers | 2 | Nginx, Apache, Caddy and what a web server does |
 | 06 | Web Security | 4 | Password hashing, OWASP risks, HTTPS and server hardening |
 | 07 | AI in Development | 0 | AI for coding and AI-powered features: covered in the AI track |
 | 08 | CI/CD | 1 | Building, testing and deploying automatically |
-| 09 | More about Databases | 5 | ORMs, transactions, normalisation, failures and profiling |
+| 09 | [More about Databases](09-more-about-databases/) | 5 | ORMs, transactions, normalisation, failures and profiling |
 | 10 | Testing | 3 | Unit, integration and functional tests |
-| 11 | Containers | 2 | Containers and container orchestration |
-| 12 | Message Brokers | 2 | Queues and event streams: Kafka and RabbitMQ |
+| 11 | [Containers](11-containers/) | 2 | Containers and container orchestration |
+| 12 | [Message Brokers](12-message-brokers/) | 2 | Queues and event streams: Kafka and RabbitMQ |
 | 13 | Architectural Patterns | 4 | Monoliths, microservices, serverless and more |
 | 14 | Search Engines | 1 | Full-text search with Elasticsearch and Solr |
 | 15 | Real-Time Data | 1 | Polling, server-sent events and WebSockets |
@@ -43,14 +43,14 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [Relational databases compared](01-relational-databases/relational-databases-compared.md) | Relational Databases | Relational Databases, PostgreSQL, SQLite, Oracle, MySQL, MariaDB, MS SQL | ✅ approved |
-| [The N+1 problem](01-relational-databases/n-plus-one-problem.md) | Relational Databases | N+1 Problem | ✅ approved |
+| [Relational databases compared](01-relational-databases/relational-databases-compared.md) | Relational Databases | Relational Databases, PostgreSQL, SQLite, Oracle, MySQL, MariaDB, MS SQL | 📝 draft |
+| [The N+1 problem](01-relational-databases/n-plus-one-problem.md) | Relational Databases | N+1 Problem | 📝 draft |
 
 ### 02 APIs
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| REST | API Styles | REST | ⬜ not-started |
+| [REST](02-apis/rest.md) | API Styles | REST | 📝 draft |
 | GraphQL | API Styles | GraphQL | ⬜ not-started |
 | gRPC | API Styles | gRPC | ⬜ not-started |
 | API styles compared | API Styles | Learn about APIs, JSON APIs, SOAP | ⬜ not-started |
@@ -62,7 +62,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 |---|---|---|---|
 | Authentication basics: passwords, sessions and tokens | Authentication | Authentication, Basic Authentication, Token Authentication, Cookie Based Auth | ⬜ not-started |
 | JWT | Authentication | | ⬜ not-started |
-| OAuth and OpenID Connect | Authentication | OAuth, OpenID | ⬜ not-started |
+| [OAuth and OpenID Connect](03-authentication/oauth-and-openid-connect.md) | Authentication | OAuth, OpenID | 📝 draft |
 | SAML | Authentication | | ⬜ not-started |
 
 ### 04 Caching
@@ -121,7 +121,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | ORMs | More about Databases | | ⬜ not-started |
-| Transactions and ACID | More about Databases | Transactions, ACID | ⬜ not-started |
+| [Transactions and ACID](09-more-about-databases/transactions-and-acid.md) | More about Databases | Transactions, ACID | 📝 draft |
 | Normalisation | More about Databases | Normalization | ⬜ not-started |
 | Database failure modes | More about Databases | Failure Modes | ⬜ not-started |
 | Profiling database performance | More about Databases | Profiling Performance | ⬜ not-started |
@@ -139,13 +139,13 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | Containers | Containerization | Containerization, LXC | ⬜ not-started |
-| Container orchestration | Container Orchestration | | ⬜ not-started |
+| [Container orchestration](11-containers/container-orchestration.md) | Container Orchestration | | 📝 draft |
 
 ### 12 Message Brokers
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Message brokers: queues and event streams | Message Brokers | Message Brokers | ⬜ not-started |
+| [Message brokers: queues and event streams](12-message-brokers/message-brokers-queues-and-event-streams.md) | Message Brokers | Message Brokers | 📝 draft |
 | Kafka and RabbitMQ compared | Message Brokers | Kafka, RabbitMQ | ⬜ not-started |
 
 ### 13 Architectural Patterns

@@ -4,7 +4,7 @@ track: backend
 section: 01-relational-databases
 group: Relational Databases
 roadmap: https://roadmap.sh/backend
-status: approved
+status: draft
 last_reviewed: 2026-12-04
 ---
 
@@ -289,7 +289,7 @@ To read plans yourself, use `EXPLAIN ANALYZE` in PostgreSQL and MySQL, `EXPLAIN 
 ## Related
 
 - [The N+1 problem](n-plus-one-problem.md): what the planner can't fix, because the application sends too many queries.
-- Transactions and ACID (section 09, not written yet): what a transaction guarantees, independent of the engine.
+- [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): what a transaction guarantees, independent of the engine, and how to write safely under concurrency.
 - Database indexes and data replication (section 16, not written yet): B-trees, and copying data to other servers.
 - NoSQL databases compared (section 17, not written yet): when a non-relational database fits better.
 

@@ -18,8 +18,8 @@ Each line is a relationship through a foreign key: one customer has many orders,
 
 | Concept | Status | In one line |
 |---|---|---|
-| [Relational databases compared](relational-databases-compared.md) | ✅ approved | How PostgreSQL, MySQL, MariaDB, SQL Server, Oracle and SQLite differ inside: storage, MVCC, isolation, locking and query planning |
-| [The N+1 problem](n-plus-one-problem.md) | ✅ approved | One query per row instead of one query for all rows, and how to fix it |
+| [Relational databases compared](relational-databases-compared.md) | 📝 draft | How PostgreSQL, MySQL, MariaDB, SQL Server, Oracle and SQLite differ inside: storage, MVCC, isolation, locking and query planning |
+| [The N+1 problem](n-plus-one-problem.md) | 📝 draft | One query per row instead of one query for all rows, and how to fix it |
 
 Suggested reading order: relational databases compared → the N+1 problem.
 
@@ -29,4 +29,4 @@ Suggested reading order: relational databases compared → the N+1 problem.
 
 ## After this section
 
-- 02 APIs (not written yet): exposing your data to clients.
+- [02 APIs](../02-apis/): exposing your data to clients.
