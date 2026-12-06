@@ -2,9 +2,11 @@
 #   make be   Postgres (Docker) + migrations + the Go API on http://127.0.0.1:8090
 #   make fe   the Next.js reader on http://localhost:3000, using the API from make be
 # Run them in two terminals: be first, then fe.
+#   make interview   local mock interviews on http://localhost:8765 (F07; off unless INTERVIEW_ENABLED=true)
 
 API_DIR := apps/api
 WEB_DIR := apps/web
+INTERVIEW_DIR := apps/interview
 API_PORT ?= 8090
 FE_PORT ?= 3000
 API_URL := http://127.0.0.1:$(API_PORT)
@@ -34,6 +36,13 @@ migrate: ## Apply pending migrations (needs the migrate CLI: brew install golang
 db-stop: ## Stop Postgres (data is kept in a Docker volume)
 	cd $(API_DIR) && docker compose stop postgres
 
+interview-setup: ## One-time setup for interview practice: Python env, Kokoro and Parakeet models
+	bash $(INTERVIEW_DIR)/scripts/setup.sh
+
+interview: ## Interview practice on :8765, local only (needs INTERVIEW_ENABLED=true in apps/interview/.env)
+	@test -d $(INTERVIEW_DIR)/.venv || (echo "run make interview-setup first" && exit 1)
+	cd $(INTERVIEW_DIR) && uv run python -m interview
+
 check: ## Lint and typecheck the API and the reader
 	cd $(API_DIR) && $(MAKE) lint
 	cd $(WEB_DIR) && pnpm exec tsc --noEmit && pnpm lint
@@ -44,4 +53,4 @@ test: ## Unit tests of the API
 build: ## Production build of the reader (needs the API running)
 	cd $(WEB_DIR) && HANDBOOK_API_URL=$(API_URL) pnpm build
 
-.PHONY: help be fe db migrate db-stop check test build
+.PHONY: help be fe db migrate db-stop interview-setup interview check test build

@@ -17,7 +17,9 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | `PRODUCT.md`, `DESIGN.md` | Design standard for the website: who it's for and what it can do; tokens and rules for how it looks |
 | `apps/api/` | Go Gin API that reads the Markdown and serves it under `/api/v1` ([F06](docs/features/F06-handbook-website.md)) |
 | `apps/web/` | Next.js website that renders the handbook (F06) |
-| `Makefile` | `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3000) run the website locally; `make check`, `make test` |
+| `apps/interview/` | Local mock-interview app: Python, Kokoro TTS, Parakeet STT, `claude`/`agy` as the interviewer; never deployed ([F07](docs/features/F07-interview-practice.md)) |
+| `interviews/` | Saved interview sessions (plan, transcript, feedback), one folder each (F07) |
+| `Makefile` | `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3000) run the website locally; `make check`, `make test`; `make interview-setup` and `make interview` run interview practice on :8765 (off unless `INTERVIEW_ENABLED=true`) |
 | `render.yaml`, `apps/web/vercel.json`, `.github/workflows/ci.yml` | Deploy (API on Render, web on Vercel) and CI; steps in F06 "Deploy" |
 | `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json` |
 

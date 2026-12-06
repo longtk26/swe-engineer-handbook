@@ -1,0 +1,147 @@
+"""Runs the interviewer through a logged-in CLI, so no API key is needed: Claude Code (claude) or agy.
+
+Each call is one headless turn (`-p`). A conversation continues by passing back the session id the
+previous turn returned (claude --resume, agy -r).
+"""
+
+import json
+import re
+import shutil
+import subprocess
+from dataclasses import dataclass
+from pathlib import Path
+
+BRAINS = ("claude", "agy")
+AGY_MAX_PROMPT = 120_000  # agy takes the prompt as one argument; Linux caps one argument at 128 KiB
+
+
+class BrainError(RuntimeError):
+    pass
+
+
+@dataclass
+class Reply:
+    text: str
+    data: dict | None
+    session: str | None
+
+
+def available() -> list[str]:
+    return [b for b in BRAINS if shutil.which(b)]
+
+
+def parse_json(text: str) -> dict | None:
+    """The first JSON object in a reply, also when it's wrapped in a code fence or prose."""
+    text = text.strip()
+    candidates = [text]
+    fence = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, re.DOTALL)
+    if fence:
+        candidates.append(fence.group(1))
+    if "{" in text:
+        candidates.append(text[text.index("{") : text.rindex("}") + 1])
+    for c in candidates:
+        try:
+            value = json.loads(c)
+        except (json.JSONDecodeError, ValueError):
+            continue
+        if isinstance(value, dict):
+            return value
+    return None
+
+
+def ask(
+    brain: str,
+    prompt: str,
+    *,
+    cwd: Path,
+    model: str = "",
+    system: str | None = None,
+    session: str | None = None,
+    schema: dict | None = None,
+    tools: str = "none",
+    timeout: int = 300,
+) -> Reply:
+    """One turn. tools: "none" (a plain conversation), "web" (may fetch and search the web), or "edit" (may
+    read and write files in cwd, and use the web; used only to draft handbook pages)."""
+    cwd.mkdir(parents=True, exist_ok=True)
+    if brain == "claude":
+        cmd, stdin = _claude_cmd(model, system, session, schema, tools), prompt
+    elif brain == "agy":
+        cmd, stdin = _agy_cmd(prompt, model, system, session, schema, tools), None
+    else:
+        raise BrainError(f"unknown brain {brain!r}: use one of {', '.join(BRAINS)}")
+    if not shutil.which(cmd[0]):
+        raise BrainError(f"{cmd[0]} is not installed or not on PATH")
+    try:
+        proc = subprocess.run(cmd, input=stdin, capture_output=True, text=True, cwd=cwd, timeout=timeout, check=False)
+    except subprocess.TimeoutExpired as e:
+        raise BrainError(f"{brain} did not answer within {timeout} s") from e
+    text, session_id = (_claude_result if brain == "claude" else _agy_result)(proc)
+    data = None
+    if schema is not None:
+        data = parse_json(text) if not isinstance(text, dict) else text
+        if data is None:
+            raise BrainError(f"{brain} did not return JSON: {str(text)[:300]}")
+    return Reply(text=text if isinstance(text, str) else json.dumps(text), data=data, session=session_id)
+
+
+def _claude_cmd(model, system, session, schema, tools) -> list[str]:
+    cmd = ["claude", "-p", "--output-format", "json"]
+    if tools == "edit":
+        # Runs in the repository: the handbook's CLAUDE.md loads, edits are accepted, nothing else runs.
+        names = ["Read", "Write", "Edit", "Glob", "Grep", "WebFetch", "WebSearch"]
+        cmd += ["--tools", *names, "--allowedTools", *names, "--permission-mode", "acceptEdits"]
+    elif tools == "web":
+        names = ["WebFetch", "WebSearch"]
+        cmd += ["--tools", *names, "--allowedTools", *names, "--setting-sources", ""]
+    else:
+        # A plain conversation: no tools, no user settings, hooks or plugins.
+        cmd += ["--tools", "", "--setting-sources", ""]
+    if system:
+        cmd += ["--append-system-prompt", system]
+    if session:
+        cmd += ["--resume", session]
+    if schema:
+        cmd += ["--json-schema", json.dumps(schema)]
+    if model:
+        cmd += ["--model", model]
+    return cmd
+
+
+def _claude_result(proc: subprocess.CompletedProcess) -> tuple[str | dict, str | None]:
+    try:
+        d = json.loads(proc.stdout)
+    except json.JSONDecodeError as e:
+        raise BrainError(f"claude failed: {(proc.stderr or proc.stdout).strip()[:500]}") from e
+    if d.get("is_error"):
+        raise BrainError(f"claude error: {str(d.get('result'))[:500]}")
+    return d.get("structured_output") or d.get("result") or "", d.get("session_id")
+
+
+def _agy_cmd(prompt, model, system, session, schema, tools) -> list[str]:
+    if system and not session:
+        # agy has no system-prompt flag: the first turn carries the instructions, and the
+        # conversation keeps them for the following turns.
+        prompt = f"{system}\n\n---\n\n{prompt}"
+    if len(prompt.encode()) > AGY_MAX_PROMPT:
+        raise BrainError("prompt too long for agy; shorten the job description or use claude")
+    cmd = ["agy", "--output-format", "json"]
+    if tools == "edit":
+        cmd += ["--mode", "accept-edits"]
+    if session:
+        cmd += ["-r", session]
+    if schema:
+        cmd += ["--json-schema", json.dumps(schema)]
+    if model:
+        cmd += ["--model", model]
+    return cmd + [f"-p={prompt}"]  # attached with =, so a prompt starting with "-" isn't read as a flag
+
+
+def _agy_result(proc: subprocess.CompletedProcess) -> tuple[str, str | None]:
+    try:
+        d = json.loads(proc.stdout)
+    except json.JSONDecodeError as e:
+        raise BrainError(f"agy failed: {(proc.stderr or proc.stdout).strip()[:500]}") from e
+    if d.get("status") != "SUCCESS":
+        raise BrainError(f"agy error: {d.get('error') or d.get('response') or 'unknown'}"[:500])
+    return d.get("response") or "", d.get("conversation_id") or None

@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| In progress | [F02 Concept page template](F02-concept-template.md), [F05 Progress tracking](F05-progress-tracking.md), [F06 Handbook website](F06-handbook-website.md) |
+| In progress | [F02 Concept page template](F02-concept-template.md), [F05 Progress tracking](F05-progress-tracking.md), [F06 Handbook website](F06-handbook-website.md), [F07 Interview practice](F07-interview-practice.md) |
 
 ## In short
 
