@@ -92,7 +92,10 @@ def create_app(settings: Settings) -> FastAPI:
         audio = await request.body()
         if not audio:
             raise HTTPException(400, "no audio")
-        return {"text": await run_in_threadpool(speech.transcribe, audio, settings)}
+        raw = request.headers.get("content-type", "").startswith("audio/pcm")  # live phrases: f32le, 16 kHz
+        if raw and len(audio) % 4:
+            raise HTTPException(400, "raw audio must be float32 samples")
+        return {"text": await run_in_threadpool(speech.transcribe, audio, settings, raw)}
 
     @app.post("/api/extract")
     def extract(body: Import):

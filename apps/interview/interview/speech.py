@@ -57,15 +57,21 @@ def synthesize(text: str, voice: str, speed: float) -> bytes:
     return buf.getvalue()
 
 
-def transcribe(audio_bytes: bytes, settings: Settings) -> str:
-    """Text of a recorded answer in any format the browser sends (webm/opus, ogg, wav)."""
+def transcribe(audio_bytes: bytes, settings: Settings, raw: bool = False) -> str:
+    """Text of recorded speech. raw: 16 kHz mono float32 PCM (live phrases from the page); otherwise any
+    format ffmpeg reads (webm/opus, ogg, wav)."""
+    if raw:
+        return _recognize(np.frombuffer(audio_bytes, dtype=np.float32), settings)
     pcm = subprocess.run(
         ["ffmpeg", "-loglevel", "error", "-i", "pipe:0", "-ac", "1", "-ar", "16000", "-f", "f32le", "pipe:1"],
         input=audio_bytes,
         capture_output=True,
         check=True,
     ).stdout
-    wave = np.frombuffer(pcm, dtype=np.float32)
+    return _recognize(np.frombuffer(pcm, dtype=np.float32), settings)
+
+
+def _recognize(wave: np.ndarray, settings: Settings) -> str:
     if wave.size < 16000 * 0.3:  # under 0.3 s: nothing said
         return ""
     return str(_parakeet(settings).recognize(wave, sample_rate=16000)).strip()

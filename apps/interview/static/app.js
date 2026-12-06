@@ -69,23 +69,120 @@ const voice = {
   stop() { this.token++; if (this.audio) { this.audio.pause(); this.audio = null; } },
 };
 
-// ---- speech in: MediaRecorder → /api/stt (Parakeet) -----------------------------------------------
+// ---- speech in: live captions ------------------------------------------------------------------
+// The mic's audio is resampled to 16 kHz in the page and cut into phrases at short pauses. Each finished
+// phrase goes to /api/stt (Parakeet) while you keep talking, and the phrase in progress is re-read about
+// once a second, so your words appear as you speak. You still stop the mic yourself.
+
+const TAP = `registerProcessor("tap", class extends AudioWorkletProcessor {
+  process(inputs) { const ch = inputs[0][0]; if (ch) this.port.postMessage(ch.slice(0)); return true; }
+});`;
+
+function sttPcm(samples) {
+  return fetch("/api/stt", { method: "POST", headers: { "Content-Type": "audio/pcm;rate=16000" }, body: samples.buffer })
+    .then((r) => (r.ok ? r.json() : { text: "" })).then((d) => d.text || "").catch(() => "");
+}
+
+function concat(frames) {
+  const out = new Float32Array(frames.reduce((n, f) => n + f.length, 0));
+  let at = 0;
+  for (const f of frames) { out.set(f, at); at += f.length; }
+  return out;
+}
+
+class LiveTranscript {
+  static FRAME = 320; // 20 ms at 16 kHz
+  constructor(rate, onText) {
+    this.ratio = rate / 16000; this.pos = 0; this.prev = 0; this.acc = [];
+    this.onText = onText;
+    this.phrases = []; this.pending = [];
+    this.cur = []; this.preroll = []; this.speaking = false; this.silence = 0; this.noise = 0.003;
+    this.interim = ""; this.interimBusy = false; this.lastInterim = 0;
+  }
+  resample(x) { // linear interpolation from the device rate to 16 kHz; v = [prev, ...x]
+    const out = [];
+    const n = x.length;
+    let pos = this.pos;
+    while (pos <= n - 1) {
+      const i = Math.floor(pos), f = pos - i, a = i === 0 ? this.prev : x[i - 1];
+      out.push(a + (x[i] - a) * f);
+      pos += this.ratio;
+    }
+    this.pos = pos - n; this.prev = x[n - 1];
+    return out;
+  }
+  push(chunk) {
+    for (const v of this.resample(chunk)) this.acc.push(v);
+    while (this.acc.length >= LiveTranscript.FRAME) this.frame(Float32Array.from(this.acc.splice(0, LiveTranscript.FRAME)));
+  }
+  frame(f) {
+    let e = 0;
+    for (const v of f) e += v * v;
+    const rms = Math.sqrt(e / f.length);
+    const loud = rms > Math.max(0.01, this.noise * 3);
+    if (!this.speaking) {
+      if (!loud) this.noise = 0.95 * this.noise + 0.05 * rms;
+      this.preroll.push(f);
+      if (this.preroll.length > 15) this.preroll.shift(); // keep 300 ms before the first sound
+      if (loud) { this.speaking = true; this.silence = 0; this.cur = this.preroll; this.preroll = []; }
+      return;
+    }
+    this.cur.push(f);
+    this.silence = loud ? 0 : this.silence + 20;
+    const ms = this.cur.length * 20;
+    if (this.silence >= 600 || ms >= 20000) return this.endPhrase(); // a pause, or a very long phrase
+    if (ms > 600 && !this.interimBusy && Date.now() - this.lastInterim > 1000) this.refresh();
+  }
+  endPhrase() {
+    const audio = concat(this.cur);
+    this.cur = []; this.speaking = false; this.silence = 0;
+    const i = this.phrases.push(this.interim) - 1; // show the last guess until the final text arrives
+    this.interim = "";
+    this.pending.push(sttPcm(audio).then((t) => { this.phrases[i] = t; this.emit(); }));
+  }
+  refresh() {
+    this.interimBusy = true; this.lastInterim = Date.now();
+    const n = this.phrases.length;
+    sttPcm(concat(this.cur)).then((t) => {
+      if (this.speaking && this.phrases.length === n) { this.interim = t; this.emit(); }
+    }).finally(() => { this.interimBusy = false; });
+  }
+  text() { return [...this.phrases, this.interim].filter(Boolean).join(" "); }
+  emit() { this.onText(this.text()); }
+  async finish() {
+    if (this.speaking && this.cur.length) this.endPhrase();
+    await Promise.all(this.pending);
+    this.interim = "";
+    return this.text();
+  }
+}
 
 const mic = {
-  rec: null, chunks: [], stream: null,
-  get on() { return this.rec?.state === "recording"; },
-  async start() {
-    this.stream ||= await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    this.chunks = [];
-    this.rec = new MediaRecorder(this.stream);
-    this.rec.ondataavailable = (e) => e.data.size && this.chunks.push(e.data);
-    this.rec.start();
+  stream: null, ctx: null, live: null, on: false,
+  async open() {
+    this.stream ||= await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
+    if (!this.ctx) {
+      const ctx = new AudioContext();
+      await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([TAP], { type: "text/javascript" })));
+      const tap = new AudioWorkletNode(ctx, "tap");
+      const mute = ctx.createGain();
+      mute.gain.value = 0;
+      ctx.createMediaStreamSource(this.stream).connect(tap).connect(mute).connect(ctx.destination); // pulled, silent
+      tap.port.onmessage = (e) => this.on && this.live?.push(e.data);
+      this.ctx = ctx;
+    }
+    await this.ctx.resume();
   },
-  stop() {
-    return new Promise((resolve) => {
-      this.rec.onstop = () => resolve(new Blob(this.chunks, { type: this.rec.mimeType }));
-      this.rec.stop();
-    });
+  async start(onText) {
+    await this.open();
+    this.live = new LiveTranscript(this.ctx.sampleRate, onText);
+    this.on = true;
+  },
+  async stop() {
+    this.on = false;
+    const live = this.live;
+    this.live = null;
+    return live ? live.finish() : "";
   },
 };
 
@@ -277,12 +374,12 @@ async function startInterview(s, btn) {
 function roomView(s, sayNow) {
   const qs = s.plan.questions;
   const lastSay = sayNow || [...s.turns].reverse().find((t) => t.role === "interviewer")?.text || "";
-  const state = { busy: false, q: s.q_index };
+  const state = { busy: false, q: s.q_index, before: "" };
   const sayEl = h("div", { class: `say ${localStorage.hideText === "1" ? "hidden-text" : ""}` }, lastSay);
   const who = h("div", { class: "small muted" });
   const bar = h("div", { style: `width:${(100 * state.q) / qs.length}%` });
   const qLabel = h("span", { class: "small muted" });
-  const answer = h("textarea", { rows: 4, placeholder: "Your answer appears here after you speak. You can also type, or fix a misheard word." });
+  const answer = h("textarea", { rows: 4, placeholder: "Your words appear here as you speak. You can also type, or fix a misheard word." });
   const micBtn = h("button", { class: "mic", title: "Space", onclick: toggleMic }, "🎤");
   const sendBtn = h("button", { class: "primary", onclick: () => send() }, "Send answer");
   const autoSend = h("input", { type: "checkbox", checked: localStorage.autoSend !== "0", onchange: (e) => (localStorage.autoSend = e.target.checked ? "1" : "0") });
@@ -299,22 +396,31 @@ function roomView(s, sayNow) {
   async function toggleMic() {
     if (state.busy) return;
     err.textContent = "";
+    const join = (text) => [state.before, text].filter(Boolean).join(" ");
     try {
       if (!mic.on) {
         voice.stop();
-        await mic.start();
+        state.before = answer.value.trim();
+        answer.readOnly = true;
+        await mic.start((text) => { answer.value = join(text); answer.scrollTop = answer.scrollHeight; });
         micBtn.classList.add("rec");
-        who.textContent = "Listening… press Space when you're done.";
+        who.textContent = "Listening: your words appear below. Press Space or the mic when you're done.";
         return;
       }
       micBtn.classList.remove("rec");
-      const blob = await mic.stop();
-      busy(true, "Transcribing…");
-      const { text } = await post("/api/stt", blob);
-      answer.value = (answer.value ? answer.value + " " : "") + text;
+      busy(true, "Finishing the transcript…");
+      const text = await mic.stop();
+      answer.readOnly = false;
+      answer.value = join(text);
       busy(false, text ? "Check your answer, then send." : "I didn't catch that: try again or type.");
       if (text && autoSend.checked) send();
-    } catch (e) { micBtn.classList.remove("rec"); busy(false); err.textContent = `Microphone: ${e.message}`; }
+    } catch (e) {
+      micBtn.classList.remove("rec");
+      mic.on = false;
+      answer.readOnly = false;
+      busy(false);
+      err.textContent = `Microphone: ${e.message}`;
+    }
   }
 
   async function send(text = answer.value.trim()) {
@@ -341,7 +447,11 @@ function roomView(s, sayNow) {
     e.preventDefault();
     toggleMic();
   }
-  function cleanup() { document.removeEventListener("keydown", onKey); window.removeEventListener("hashchange", cleanup); }
+  function cleanup() {
+    document.removeEventListener("keydown", onKey);
+    window.removeEventListener("hashchange", cleanup);
+    if (mic.on) mic.stop();
+  }
   document.addEventListener("keydown", onKey);
   window.addEventListener("hashchange", cleanup);
 
@@ -359,7 +469,7 @@ function roomView(s, sayNow) {
         h("div", { class: "row" }, micBtn, h("div", { class: "grow" }, answer)),
         h("div", { class: "row" }, sendBtn,
           h("button", { onclick: () => send("") }, "Skip question"),
-          h("label", { class: "row small grow" }, autoSend, "Send as soon as I stop talking"),
+          h("label", { class: "row small grow" }, autoSend, "Send when I stop the mic"),
           h("button", { class: "danger", onclick: finish }, "End and get feedback")),
         hint, err),
       h("details", {}, h("summary", { class: "muted" }, "Transcript so far"), log)),
