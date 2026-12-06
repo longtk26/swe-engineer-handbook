@@ -4,7 +4,7 @@ track: ai
 section: 01-how-llms-work
 group: Common Terminology
 roadmap: https://roadmap.sh/ai-engineer
-status: approved
+status: draft
 last_reviewed: 2026-12-04
 ---
 
@@ -89,6 +89,7 @@ Which models you can fine-tune, and how, depends on the provider: some offer fin
 - [Large language models](large-language-models.md): base models, instruct models and how they're made.
 - [Common terminology](common-terminology.md): fine-tuning next to the other key terms.
 - RAG vs fine-tuning (section 09, not written yet): a deeper comparison.
+- [Deterministic evals](../14-llm-evaluations/deterministic-evals.md): code-based graders, for your evaluation set and for reinforcement fine-tuning.
 
 ## References
 

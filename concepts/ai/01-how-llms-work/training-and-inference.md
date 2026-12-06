@@ -4,7 +4,7 @@ track: ai
 section: 01-how-llms-work
 group: Common Terminology
 roadmap: https://roadmap.sh/ai-engineer
-status: approved
+status: draft
 last_reviewed: 2026-12-04
 ---
 
@@ -104,6 +104,7 @@ Logging these numbers for every request is the start of cost monitoring.
 - [Context and the context window](context-window.md): why long inputs slow down prefill and cost more.
 - [Sampling parameters](sampling-parameters.md): how each output token is picked during decode.
 - [Transformers](transformers.md): the network design that reads the tokens and predicts the next one.
+- [Deterministic evals](../14-llm-evaluations/deterministic-evals.md): the code-based verifiers that score checkable tasks, in evals and as rewards in reinforcement learning.
 
 ## References
 

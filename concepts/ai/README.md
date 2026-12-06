@@ -10,7 +10,7 @@ How to build products on top of AI models: how LLMs work, how to prompt them and
 
 The order follows the [AI Engineer roadmap](https://roadmap.sh/ai-engineer). Read the sections in order the first time; later, jump to any page.
 
-**Progress:** 8 approved · 0 draft · 0 needs-rewrite · 84 not-started (92 pages)
+**Progress:** 6 approved · 3 draft · 0 needs-rewrite · 83 not-started (92 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on another page. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -31,7 +31,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 11 | Model Context Protocol (MCP) | 6 | The standard way to connect models to tools and data |
 | 12 | AI Safety and Ethics | 6 | Prompt injection, privacy, bias, moderation and safe defaults |
 | 13 | LLM Observability | 4 | Seeing what your AI app does in production |
-| 14 | LLM Evaluations | 5 | Measuring whether outputs are good |
+| 14 | [LLM Evaluations](14-llm-evaluations/) | 5 | Measuring whether outputs are good |
 | 15 | Regression Testing | 1 | Making sure a change doesn't make things worse |
 | 16 | Multimodal AI | 7 | Images, video and audio, in and out |
 | 17 | Development Tools | 3 | Coding with AI: how it changes the work, and the tools |
@@ -48,8 +48,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | [Transformers](01-how-llms-work/transformers.md) | Core LLM Elements |  | ✅ approved |
 | [Context and the context window](01-how-llms-work/context-window.md) | Core LLM Elements | Context, Context Window | ✅ approved |
 | [Sampling parameters](01-how-llms-work/sampling-parameters.md) | Core LLM Elements | Sampling Parameters, Temperature, Top-K, Top-P, Repetition Penalties | ✅ approved |
-| [Training and inference](01-how-llms-work/training-and-inference.md) | Common Terminology | Training, Inference | ✅ approved |
-| [Fine-tuning](01-how-llms-work/fine-tuning.md) | Common Terminology |  | ✅ approved |
+| [Training and inference](01-how-llms-work/training-and-inference.md) | Common Terminology | Training, Inference | 📝 draft |
+| [Fine-tuning](01-how-llms-work/fine-tuning.md) | Common Terminology |  | 📝 draft |
 
 ### 02 Prompt Engineering
 
@@ -185,7 +185,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Deterministic evals | Evaluation Types | | ⬜ not-started |
+| [Deterministic evals](14-llm-evaluations/deterministic-evals.md) | Evaluation Types | | 📝 draft |
 | Model-based evals | Evaluation Types | | ⬜ not-started |
 | Human evals | Evaluation Types | | ⬜ not-started |
 | Evaluation metrics | Evaluation Types | | ⬜ not-started |
