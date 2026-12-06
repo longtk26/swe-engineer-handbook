@@ -40,7 +40,7 @@ Timings and the models compared are in [apps/interview/README.md](../../apps/int
 - **Off by default.** The server starts only with `INTERVIEW_ENABLED=true` in `apps/interview/.env`, which is never committed.
 - **Local only.** It binds to `127.0.0.1` and is never deployed.
 - **Drafted pages are drafts.** A page the app drafts is `status: draft` until the owner approves it, like any other page. The app never commits.
-- **Drafting never changes another page's status.** Adding a Related link to an approved page leaves it approved.
+- **Edited pages go back to draft.** When a draft adds a Related link to an existing page, that page goes back to `status: draft` so the owner reviews it again. Nothing the app writes is ever set to `approved`.
 - **Interview turns don't load the handbook's `CLAUDE.md`.** The interviewer runs from `~/.local/state/handbook-interview/` with no tools. Only drafting a page runs inside the repository.
 
 ## Next steps

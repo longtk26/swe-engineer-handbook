@@ -273,8 +273,9 @@ Steps:
    interviewer for this role would ask.
 3. If the section folder doesn't exist yet, create its README.md from templates/section.md.
 4. Update the track README (the concept's row: link it, status draft, and the progress line) and the section
-   README's concept table. Link related pages both ways. When you add a Related link to an existing page, change
-   nothing else on it: never change another page's status (only the owner approves or reopens a page).
+   README's concept table. Link related pages both ways. An existing page you edit, even for one Related link, goes
+   back to status: draft so the owner reviews it again: update its rows in the section and track READMEs and the
+   progress line to match. Never set any page to approved; only the owner does.
 5. Leave diagrams out of this draft (the owner adds them later) and don't run git.
 Only cite reference URLs you actually opened.
 
