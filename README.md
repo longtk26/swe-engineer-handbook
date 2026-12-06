@@ -8,10 +8,10 @@ Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) road
 
 | Track | Based on | Status |
 |---|---|---|
-| [Basics](concepts/basics/) | Shared topics of the Frontend, Backend and DevOps roadmaps | In progress: section 01 approved except 1 page back in draft |
-| [AI Engineer](concepts/ai/) | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | In progress: section 01 approved except 2 pages back in draft; section 14 started |
+| [Basics](concepts/basics/) | Shared topics of the Frontend, Backend and DevOps roadmaps | In progress: section 01 approved |
+| [AI Engineer](concepts/ai/) | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | In progress: section 01 approved; section 14 started |
 | [Frontend](concepts/frontend/) | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Indexed; no section written yet |
-| [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: section 01 back in draft; sections 02, 03, 09, 11 and 12 started |
+| [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: section 01 approved; sections 02, 03, 09, 11 and 12 started |
 | DevOps | [roadmap.sh/devops](https://roadmap.sh/devops) | Planned |
 
 ## How to read it

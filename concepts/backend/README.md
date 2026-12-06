@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 0 approved · 7 draft · 0 needs-rewrite · 44 not-started (51 pages)
+**Progress:** 2 approved · 5 draft · 0 needs-rewrite · 44 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -43,8 +43,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [Relational databases compared](01-relational-databases/relational-databases-compared.md) | Relational Databases | Relational Databases, PostgreSQL, SQLite, Oracle, MySQL, MariaDB, MS SQL | 📝 draft |
-| [The N+1 problem](01-relational-databases/n-plus-one-problem.md) | Relational Databases | N+1 Problem | 📝 draft |
+| [Relational databases compared](01-relational-databases/relational-databases-compared.md) | Relational Databases | Relational Databases, PostgreSQL, Oracle, MySQL | ✅ approved |
+| [The N+1 problem](01-relational-databases/n-plus-one-problem.md) | Relational Databases | N+1 Problem | ✅ approved |
 
 ### 02 APIs
 
@@ -198,7 +198,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 ## Notes
 
-- **Shared topics.** The Internet section, which every role needs, lives in the [Basics](../basics/). Version control, the roadmap's Frontend Basics and Backend Languages blocks, and schema migrations are left out of the handbook. HTTPS and HTTP caching live here and the Frontend track points to them; AI in Development lives in the AI track. CORS and CSP live in the Frontend track because they are browser rules, even though the server sets them.
+- **Shared topics.** The Internet section, which every role needs, lives in the [Basics](../basics/). Version control, the roadmap's Frontend Basics and Backend Languages blocks, and schema migrations are left out of the handbook, and so are the roadmap's SQLite, MariaDB and MS SQL topics: the databases compared are PostgreSQL, MySQL and Oracle. HTTPS and HTTP caching live here and the Frontend track points to them; AI in Development lives in the AI track. CORS and CSP live in the Frontend track because they are browser rules, even though the server sets them.
 - **GraphQL** as an API style is in 02 APIs here; GraphQL client libraries are in Frontend 17.
 - **Containers** get a short introduction here; the DevOps track will go deeper.
 - Section folders are created when a section is written. How pages are split may still change when each section is written.

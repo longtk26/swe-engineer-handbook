@@ -4,8 +4,8 @@ track: backend
 section: 01-relational-databases
 group: Relational Databases
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed: 2026-12-04
+status: approved
+last_reviewed: 2026-12-06
 ---
 
 # The N+1 problem

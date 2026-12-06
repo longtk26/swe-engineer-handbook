@@ -68,7 +68,7 @@ Each level blocks more anomalies and costs more: more waiting or more aborted tr
 Two facts that matter for code:
 
 - **Stronger levels work by aborting transactions.** At repeatable read and serializable, PostgreSQL raises `SQLSTATE 40001` (serialization failure) instead of producing a wrong result. Your code must catch it and rerun the *whole* transaction from `BEGIN`.
-- **Defaults and meanings differ by engine.** PostgreSQL, SQL Server and Oracle default to read committed; MySQL defaults to repeatable read, but its plain `SELECT` reads an old snapshot while `UPDATE` changes the latest row, so it does not stop lost updates. [Relational databases compared](../01-relational-databases/relational-databases-compared.md) covers how each engine implements the levels.
+- **Defaults and meanings differ by engine.** PostgreSQL and Oracle default to read committed; MySQL defaults to repeatable read, but its plain `SELECT` reads an old snapshot while `UPDATE` changes the latest row, so it does not stop lost updates. [Relational databases compared](../01-relational-databases/relational-databases-compared.md) covers how each engine implements the levels.
 
 ### Tools for safe concurrent writes
 
@@ -231,7 +231,7 @@ Every query inside `fn` must use `txCtx`, the context that carries the transacti
 
 ## Related
 
-- [Relational databases compared](../01-relational-databases/relational-databases-compared.md): how PostgreSQL, MySQL, SQL Server, Oracle and SQLite implement MVCC, isolation levels and locks.
+- [Relational databases compared](../01-relational-databases/relational-databases-compared.md): how PostgreSQL, MySQL and Oracle implement MVCC, isolation levels and locks.
 - [REST](../02-apis/rest.md): idempotency keys at the HTTP level, so a client can retry a `POST` safely.
 - [Message brokers: queues and event streams](../12-message-brokers/message-brokers-queues-and-event-streams.md): at-least-once delivery, idempotent consumers and the outbox relay.
 - ORMs (this section, not written yet): how ORMs open transactions for you and map nested transactions to savepoints.
