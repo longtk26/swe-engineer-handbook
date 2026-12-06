@@ -4,8 +4,8 @@ track: ai
 section: 01-how-llms-work
 group: Common Terminology
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed: 2026-12-04
+status: approved
+last_reviewed: 2026-12-06
 ---
 
 # Training and inference

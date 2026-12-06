@@ -20,8 +20,8 @@ The model never writes a whole answer at once: it predicts one token, adds it to
 |---|---|---|
 | [Common terminology](common-terminology.md) | ✅ approved | Short definitions of the terms used across the track, with links to their sections: read this first |
 | [Large language models](large-language-models.md) | ✅ approved | A model trained on huge amounts of text to predict the next token |
-| [Training and inference](training-and-inference.md) | 📝 draft | Learning the weights once vs using them on every request |
-| [Fine-tuning](fine-tuning.md) | 📝 draft | Extra training on your own examples to change a model's behaviour |
+| [Training and inference](training-and-inference.md) | ✅ approved | Learning the weights once vs using them on every request |
+| [Fine-tuning](fine-tuning.md) | ✅ approved | Extra training on your own examples to change a model's behaviour |
 
 ### Core LLM Elements
 

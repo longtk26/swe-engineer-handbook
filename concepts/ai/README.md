@@ -10,7 +10,7 @@ How to build products on top of AI models: how LLMs work, how to prompt them and
 
 The order follows the [AI Engineer roadmap](https://roadmap.sh/ai-engineer). Read the sections in order the first time; later, jump to any page.
 
-**Progress:** 6 approved · 3 draft · 0 needs-rewrite · 83 not-started (92 pages)
+**Progress:** 8 approved · 1 draft · 0 needs-rewrite · 83 not-started (92 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on another page. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -48,8 +48,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | [Transformers](01-how-llms-work/transformers.md) | Core LLM Elements |  | ✅ approved |
 | [Context and the context window](01-how-llms-work/context-window.md) | Core LLM Elements | Context, Context Window | ✅ approved |
 | [Sampling parameters](01-how-llms-work/sampling-parameters.md) | Core LLM Elements | Sampling Parameters, Temperature, Top-K, Top-P, Repetition Penalties | ✅ approved |
-| [Training and inference](01-how-llms-work/training-and-inference.md) | Common Terminology | Training, Inference | 📝 draft |
-| [Fine-tuning](01-how-llms-work/fine-tuning.md) | Common Terminology |  | 📝 draft |
+| [Training and inference](01-how-llms-work/training-and-inference.md) | Common Terminology | Training, Inference | ✅ approved |
+| [Fine-tuning](01-how-llms-work/fine-tuning.md) | Common Terminology |  | ✅ approved |
 
 ### 02 Prompt Engineering
 
