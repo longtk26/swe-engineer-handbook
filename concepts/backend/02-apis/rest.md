@@ -4,8 +4,8 @@ track: backend
 section: 02-apis
 group: API Styles
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-06
 ---
 
 # REST

@@ -16,7 +16,7 @@ Grouped as on the roadmap.
 
 | Concept | Status | In one line |
 |---|---|---|
-| [REST](rest.md) | 📝 draft | Resources at URLs, standard methods and status codes, plus the design choices (pagination, idempotency, versioning, errors) that make an API easy to use |
+| [REST](rest.md) | ✅ approved | Resources at URLs, standard methods and status codes, plus the design choices (pagination, idempotency, versioning, errors) that make an API easy to use |
 | GraphQL | ⬜ not-started | One endpoint where the client asks for exactly the fields it needs |
 | gRPC | ⬜ not-started | Typed remote calls with Protocol Buffers over HTTP/2 |
 | API styles compared | ⬜ not-started | REST, GraphQL, gRPC, JSON APIs and SOAP side by side |

@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 2 approved · 5 draft · 0 needs-rewrite · 44 not-started (51 pages)
+**Progress:** 3 approved · 4 draft · 0 needs-rewrite · 44 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -50,7 +50,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [REST](02-apis/rest.md) | API Styles | REST | 📝 draft |
+| [REST](02-apis/rest.md) | API Styles | REST | ✅ approved |
 | GraphQL | API Styles | GraphQL | ⬜ not-started |
 | gRPC | API Styles | gRPC | ⬜ not-started |
 | API styles compared | API Styles | Learn about APIs, JSON APIs, SOAP | ⬜ not-started |
