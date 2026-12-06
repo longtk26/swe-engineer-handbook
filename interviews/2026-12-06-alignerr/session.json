@@ -1,0 +1,340 @@
+{
+  "id": "2026-12-06-alignerr",
+  "created": "2026-12-06T08:58:31",
+  "updated": "2026-12-06T09:06:12",
+  "state": "interviewing",
+  "error": "",
+  "plan": {
+    "role_summary": "This is a flexible, remote hourly contract (10-40 hrs/week) at Alignerr, Labelbox's expert network. The work is building or evaluating backend services, APIs and data pipelines that support AI training, evaluation and agent workloads, on a stack that is mostly Node.js/TypeScript and Python on GCP and Kubernetes, with Postgres/Spanner and Kafka/Pub/Sub. The interview will focus on API design, databases, message-driven pipelines, containers and multi-tenant isolation, auth and security for agent sandboxes, and working on your own asynchronously, with some questions on how LLM training and evaluation data is produced and graded.",
+    "topics": [
+      {
+        "name": "RESTful and GraphQL API design",
+        "why": "JD: 'Design, develop, and maintain robust back end services, APIs' and 'Solid understanding of RESTful API design'; Labelbox's stack uses GraphQL APIs.",
+        "coverage": "partial",
+        "pages": [
+          "concepts/basics/01-internet/http.md",
+          "concepts/basics/01-internet/http-versions.md"
+        ]
+      },
+      {
+        "name": "Relational databases and query performance",
+        "why": "JD: 'Experienced with relational and/or NoSQL databases (PostgreSQL, MongoDB, Redis)'; Labelbox runs MySQL, Spanner and PostgreSQL.",
+        "coverage": "covered",
+        "pages": [
+          "concepts/backend/01-relational-databases/relational-databases-compared.md",
+          "concepts/backend/01-relational-databases/n-plus-one-problem.md"
+        ]
+      },
+      {
+        "name": "Transactions, isolation and correctness (e.g. payouts)",
+        "why": "Paying out more than $1M a week to experts and scoring assessments needs correct, idempotent writes; the JD names distributed systems.",
+        "coverage": "partial",
+        "pages": [
+          "concepts/backend/01-relational-databases/relational-databases-compared.md"
+        ]
+      },
+      {
+        "name": "Message queues and event-driven pipelines",
+        "why": "JD: 'Integrate with ... message queues' and nice-to-have 'Kafka, Spark, Airflow' and 'event-driven design patterns'; the stack uses Kafka and Pub/Sub.",
+        "coverage": "missing",
+        "pages": []
+      },
+      {
+        "name": "Containers, Kubernetes and sandbox isolation",
+        "why": "JD: 'containerization (Docker, Kubernetes)'; the RMA sandbox post covers workspace isolation, separating organizations and allocating capacity.",
+        "coverage": "missing",
+        "pages": []
+      },
+      {
+        "name": "Authentication, authorization and agent security",
+        "why": "JD nice-to-have: 'authentication, authorization, and security best practices'; the blog post 'Giving agents access without giving up control' covers layered permissions and keeping credentials in a vault.",
+        "coverage": "missing",
+        "pages": []
+      },
+      {
+        "name": "Caching and high-throughput performance",
+        "why": "JD: 'Optimize system performance, reliability, and scalability' and nice-to-have 'caching strategies, or high-throughput systems'.",
+        "coverage": "missing",
+        "pages": []
+      },
+      {
+        "name": "Reliability patterns: rate limiting, backpressure, circuit breakers, observability",
+        "why": "JD: 'Troubleshoot production issues' and 'handle real-world traffic at scale'; Labelbox uses Datadog.",
+        "coverage": "missing",
+        "pages": []
+      },
+      {
+        "name": "Microservices and distributed systems architecture",
+        "why": "JD: 'microservices architecture, and distributed systems' and 'contribute to architectural decisions'.",
+        "coverage": "missing",
+        "pages": []
+      },
+      {
+        "name": "Testing and CI/CD",
+        "why": "JD: 'clean, well-documented, and testable code' and 'CI/CD pipelines'; Labelbox uses ArgoCD and Codefresh.",
+        "coverage": "missing",
+        "pages": []
+      },
+      {
+        "name": "LLM training, inference and evaluation basics",
+        "why": "JD: 'support AI training and inference workloads'; Alignerr and Horizon produce training and eval data, with deterministic verifiers and preference labels.",
+        "coverage": "partial",
+        "pages": [
+          "concepts/ai/01-how-llms-work/training-and-inference.md",
+          "concepts/ai/01-how-llms-work/fine-tuning.md",
+          "concepts/ai/01-how-llms-work/large-language-models.md",
+          "concepts/ai/01-how-llms-work/tokens.md",
+          "concepts/ai/01-how-llms-work/context-window.md"
+        ]
+      },
+      {
+        "name": "AI agents and deterministic evaluation (RL environments)",
+        "why": "Horizon and WorldSim build simulated backends that agents run multi-step tasks against, and deterministic verifiers grade each run.",
+        "coverage": "missing",
+        "pages": [
+          "concepts/ai/01-how-llms-work/common-terminology.md"
+        ]
+      }
+    ],
+    "gaps": [
+      {
+        "topic": "Message queues and event streams",
+        "why": "Kafka and Pub/Sub are core to Labelbox's stack, and the JD names message queues and event-driven design. Questions on delivery guarantees, ordering and idempotent consumers are likely, and no page covers them.",
+        "title": "Message brokers: queues and event streams",
+        "track": "backend",
+        "section": "12-message-brokers",
+        "path": "concepts/backend/12-message-brokers/message-brokers-queues-and-event-streams.md",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the message brokers page (status: draft) on queues vs. event streams, delivery guarantees, ordering per partition and key, idempotent consumers, dead-letter queues and the transactional outbox, with nine interview-style self-check questions and only references I opened (Kafka, Confluent, Pub/Sub, RabbitMQ, microservices.io); also created the section README and updated the backend track README (row linked, progress 2 approved · 3 draft · 46 not-started), and Related lists only unwritten pages so no approved page had to go back to draft."
+      },
+      {
+        "topic": "Kubernetes and container orchestration",
+        "why": "The JD names Docker and Kubernetes, and the RMA sandbox work depends on scheduling, isolation and capacity. No page covers them.",
+        "title": "Container orchestration",
+        "track": "backend",
+        "section": "11-containers",
+        "path": "concepts/backend/11-containers/container-orchestration.md",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the Container orchestration page (status: draft, no diagrams, git not run), covering Kubernetes control loops, scheduling, requests and limits, QoS, quotas, GPUs, isolation layers for untrusted code, autoscaling, probes and rollouts, with interview-style self-check questions and only the kubernetes.io and gVisor docs I opened as references; I also created the 11-containers section README and updated the backend track README (row linked as draft, section linked, progress now 2 approved · 3 draft · 46 not-started, because another process added two drafts while I worked), but I did not add a backlink on the approved Hosting page because any change would send it back to draft."
+      },
+      {
+        "topic": "Transactions, ACID and idempotency",
+        "why": "Payouts, assessment scoring and grading runs need exactly-once effects. The existing database page explains isolation defaults but not how to use transactions safely.",
+        "title": "Transactions and ACID",
+        "track": "backend",
+        "section": "09-more-about-databases",
+        "path": "concepts/backend/09-more-about-databases/transactions-and-acid.md",
+        "status": "drafted",
+        "error": "",
+        "summary": "I drafted the Transactions and ACID page (status: draft, no diagrams) with a new section 09 README and two-way links to the REST and message-brokers drafts; adding the backlink to \"Relational databases compared\" counts as a change, so under the F03 review rule that approved page is now draft again for you to re-approve, and the backend progress now reads 1 approved · 6 draft · 44 not-started."
+      },
+      {
+        "topic": "REST and GraphQL API design",
+        "why": "API design is the first required skill in the JD, and Labelbox uses GraphQL. The handbook only covers HTTP itself.",
+        "title": "REST",
+        "track": "backend",
+        "section": "02-apis",
+        "path": "concepts/backend/02-apis/rest.md",
+        "status": "drafted",
+        "error": "",
+        "summary": "I drafted the REST page as status: draft, without diagrams. It covers what interviewers ask about: the REST constraints, resource and URL design, methods and status codes, PUT vs PATCH, idempotency keys, cursor pagination, long-running operations, versioning, error formats, ETag/If-Match and REST vs GraphQL vs gRPC, plus a small Gin example and an API design checklist. I also created the 02-apis section README with no diagram, which every section README normally has, and updated the backend track README and its progress line. I linked the page both ways with the HTTP and N+1 pages, which are both approved, so those approved pages now have one new Related line each."
+      },
+      {
+        "topic": "Authorization and tokens for services and agents",
+        "why": "Layered permissions and keeping credentials away from agents are central to the Labelbox blog, and the JD lists auth as a nice-to-have. No page covers tokens or OAuth.",
+        "title": "OAuth and OpenID Connect",
+        "track": "backend",
+        "section": "03-authentication",
+        "path": "concepts/backend/03-authentication/oauth-and-openid-connect.md",
+        "status": "drafted",
+        "error": "",
+        "summary": "I drafted the OAuth and OpenID Connect page (status draft, no diagrams, no git): it covers roles, tokens, scopes vs audience, the code flow with PKCE and the other grants, ID tokens and how an API validates tokens, delegating to services and AI agents (least privilege, keeping secrets out of the model's context, token exchange, no token passthrough, DPoP, MCP authorization, confused deputy), a Go/Gin login example, pitfalls and 8 interview-style self-check questions. I also created the 03-authentication section README without its diagram, linked the page in the backend README, and recounted the progress line to 2 approved · 5 draft · 44 not-started because other pages were moving to draft in parallel. Its Related links all point to pages not written yet, so nothing links back; I left out a link to the approved HTTP page because adding the back-link would send that page back to draft. All 17 cited URLs were opened."
+      },
+      {
+        "topic": "Deterministic evals and verifiers",
+        "why": "Horizon grades agent runs with deterministic verifiers, and a backend contractor may write these tasks and graders. The AI track has no evaluation pages yet.",
+        "title": "Deterministic evals",
+        "track": "ai",
+        "section": "14-llm-evaluations",
+        "path": "concepts/ai/14-llm-evaluations/deterministic-evals.md",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the Deterministic evals page and a new section 14 README, with no diagrams and no git, covering kinds of checks, how agent tasks and verifiers are built, outcome-based grading, fail-to-pass and pass-to-pass tests, pass@k vs pass^k, how to check and run verifiers at scale, pitfalls and 8 interview-style self-check questions; adding the back-links to Training and inference and Fine-tuning sent both of those approved pages back to draft as the review rules require, so the track progress line is now 6 approved · 3 draft · 0 needs-rewrite · 83 not-started (92 pages) and the home README notes this."
+      }
+    ],
+    "questions": [
+      {
+        "topic": "Background",
+        "kind": "warm-up",
+        "question": "Tell me briefly about a backend system you built or maintained recently: what it did, what stack it used, and which part of it you owned.",
+        "pages": [],
+        "expected_points": [
+          "Gives a concrete system with its scale and stack",
+          "Makes clear which part they personally owned",
+          "Mentions a trade-off or production lesson"
+        ]
+      },
+      {
+        "topic": "API design",
+        "kind": "technical",
+        "question": "Say you're designing an API that lets clients submit expert-labelled tasks and fetch graded results. How would you choose between REST and GraphQL, and how would you handle pagination, versioning and retries that might create duplicates?",
+        "pages": [
+          "concepts/backend/02-apis/rest.md",
+          "concepts/basics/01-internet/http.md"
+        ],
+        "expected_points": [
+          "Compares resource-oriented REST with GraphQL's flexible queries, and notes the N+1 risk on GraphQL resolvers",
+          "Prefers cursor pagination to offset pagination for large, changing lists",
+          "Uses idempotency keys on POST, correct status codes and safe methods",
+          "Has a versioning or schema-evolution strategy"
+        ]
+      },
+      {
+        "topic": "Databases and query performance",
+        "kind": "technical",
+        "question": "An endpoint that lists projects with each one's expert assignments has become slow as the data grew. How would you diagnose it, and what would you fix?",
+        "pages": [
+          "concepts/backend/01-relational-databases/n-plus-one-problem.md",
+          "concepts/backend/01-relational-databases/relational-databases-compared.md"
+        ],
+        "expected_points": [
+          "Spots N+1 queries from logs or query counts, and fixes them with a join, a batched IN query or a dataloader",
+          "Uses EXPLAIN to check indexes on the foreign keys and filter columns",
+          "Considers pagination, and caching only after the queries are fixed"
+        ]
+      },
+      {
+        "topic": "Transactions and payouts",
+        "kind": "technical",
+        "question": "Experts are paid weekly based on approved hours. How would you make sure nobody is paid twice or missed, even if the payout job crashes halfway through?",
+        "pages": [
+          "concepts/backend/09-more-about-databases/transactions-and-acid.md",
+          "concepts/backend/01-relational-databases/relational-databases-compared.md"
+        ],
+        "expected_points": [
+          "Gives each payout an idempotency key with a unique constraint, and uses a state machine (pending, sent, confirmed)",
+          "Uses a transaction or outbox pattern so the DB write and the external payment call can't drift apart",
+          "Reconciles against the payment provider and keeps an audit log",
+          "Understands which isolation level is in use and the race conditions it allows"
+        ]
+      },
+      {
+        "topic": "Event-driven pipelines",
+        "kind": "technical",
+        "question": "Graded agent runs are published to Kafka or Pub/Sub and consumed by several downstream services. What delivery guarantees do you design for, and how do you handle ordering, duplicates and poison messages?",
+        "pages": [
+          "concepts/backend/12-message-brokers/message-brokers-queues-and-event-streams.md"
+        ],
+        "expected_points": [
+          "Assumes at-least-once delivery and makes consumers idempotent",
+          "Gets ordering from partition keys, and only within a key",
+          "Routes poison messages to a dead-letter queue, retries with backoff, and watches consumer lag",
+          "Knows the difference between a queue and a log or stream (replay, consumer groups)"
+        ]
+      },
+      {
+        "topic": "Agent sandbox design",
+        "kind": "design",
+        "question": "Design the backend for running AI-agent tasks in isolated sandboxes for many enterprise customers: each run gets a workspace, tools and a deterministic verifier, and idle compute should be released without losing files.",
+        "pages": [
+          "concepts/backend/11-containers/container-orchestration.md",
+          "concepts/ai/14-llm-evaluations/deterministic-evals.md",
+          "concepts/backend/03-authentication/oauth-and-openid-connect.md",
+          "concepts/ai/01-how-llms-work/training-and-inference.md"
+        ],
+        "expected_points": [
+          "Isolates tenants per org (namespaces or separate pods, network policies, gVisor or microVMs) and uses quotas for capacity",
+          "Snapshots state to object storage on idle and restores it on resume, and is clear which state is ephemeral and which persists",
+          "Keeps credentials in a vault behind a proxy rather than giving them to the agent, with least-privilege scoped tokens and a small blast radius",
+          "Has a scheduling queue, a verifier that grades the final environment state deterministically, and observability"
+        ]
+      },
+      {
+        "topic": "Debugging production issues independently",
+        "kind": "behavioral",
+        "question": "Tell me about a time you debugged a hard production issue mostly on your own, with the team asleep in another time zone. How did you investigate, and how did you hand it off?",
+        "pages": [],
+        "expected_points": [
+          "Investigated methodically, using logs, metrics and traces to narrow the cause",
+          "Mitigated before fixing it properly, and judged the risk of acting alone",
+          "Wrote clear asynchronous handoff notes or a postmortem for teammates in other time zones"
+        ]
+      },
+      {
+        "topic": "Role fit and AI-training work",
+        "kind": "company",
+        "question": "Alignerr coding work can mean building production services, or writing and grading backend tasks for RL environments like Horizon. Which appeals to you, and what makes a backend task a good training or evaluation example?",
+        "pages": [
+          "concepts/ai/01-how-llms-work/fine-tuning.md",
+          "concepts/ai/01-how-llms-work/training-and-inference.md",
+          "concepts/ai/14-llm-evaluations/deterministic-evals.md"
+        ],
+        "expected_points": [
+          "Understands Labelbox's business: data, RL environments and evaluations for AI labs",
+          "A good task is realistic, takes several steps, and can be verified deterministically without loopholes for reward hacking",
+          "Values clear rubrics, reproducibility and work that can be checked",
+          "Asks which stack and systems the contract actually touches"
+        ]
+      }
+    ]
+  },
+  "brain_session": "ce867251-9d1d-4cad-a6d0-654dadcc401a",
+  "q_index": 0,
+  "follow_ups": 2,
+  "turns": [
+    {
+      "role": "interviewer",
+      "text": "Hi, I'm Alex from Alignerr, thanks for joining me today. To start, tell me briefly about a backend system you built or maintained recently: what it did, what stack it used, and which part of it you owned.",
+      "q": 0,
+      "at": "2026-12-06T09:05:19",
+      "action": "ask"
+    },
+    {
+      "role": "candidate",
+      "text": "I",
+      "q": 0,
+      "at": "2026-12-06T09:05:42"
+    },
+    {
+      "role": "interviewer",
+      "text": "Sorry, I think I only caught the start of that. Take your time. What's one backend system you've worked on recently, and what was your part in it?",
+      "q": 0,
+      "at": "2026-12-06T09:05:42",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "The backend system that I am working on currently is a media handle video processing system.",
+      "q": 0,
+      "at": "2026-12-06T09:06:12"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, a video processing system. Can you walk me through the stack and roughly how much load it handles, and which piece you personally own?",
+      "q": 0,
+      "at": "2026-12-06T09:06:12",
+      "action": "follow_up"
+    }
+  ],
+  "assessments": {
+    "0": {
+      "note": "The candidate named a media and video processing system but gave no stack, scale, ownership or production lesson. The answer is still very thin.",
+      "score": 1
+    }
+  },
+  "feedback": null,
+  "mode": "job",
+  "title": "Back End Developer (AI Infrastructure)",
+  "company_name": "Alignerr",
+  "company": "What it does: Alignerr is a paid expert network where professionals get \"paid to train AI.\" Coders, writers, scientists and other subject-matter experts take flexible remote projects that create and review training and evaluation data for AI models. Examples include writing prompts, testing chatbots, reviewing content and evaluating code. The site says it is \"Powered by Labelbox,\" and Alignerr's help center says the work is done on the Labelbox platform. In practice, Alignerr is Labelbox's network for finding, vetting and paying experts.\n\nParent company: Labelbox is an AI data company. It is led by co-founder and CEO Manu Sharma and backed by a16z, B Capital and others. It sells to frontier AI labs and enterprises. Labelbox says more than 90% of leading US AI labs post-train and evaluate models on its platform and that it has more than 400 customers. Named customers include Walmart, Pinterest, Etsy, Peloton, Runway, Intuitive and JPL. Its case studies include Meta's GIM benchmark and a Google Cloud LLM evaluation.\n\nProducts (labelbox.com):\n(1) Horizon: reinforcement-learning environments and evals for post-training models on reasoning, tool use and computer use. It includes WorldSim, which simulates enterprise apps and business data. Deterministic verifiers grade each run, and expert preference labels add a second signal.\n(2) Recursion and Recursion Managed Agents: background agents for enterprises that are triggered by alerts, commits or schedules. Every run is graded, and the results feed into later runs. Pricing is per agent session hour. Labelbox launched the RL platform in June 2026, and the managed agents opened to customers in October 2026.\n(3) Terra: robotics data.\n(4) Alignerr: expert-written rubrics, preferences and graded assessments in law, finance, medicine, science and coding. Labelbox also offers Alignerr Connect, which lets clients hire vetted experts directly and see their assessment scores and interview transcripts.\n\nBusiness model and scale: Experts are paid hourly. Alignerr.com advertises $40-120/hr for most listed roles, an average of $80/hr, more than $1M paid out weekly and 1K+ experts hired weekly. Published network sizes vary by source and date. Alignerr.com says 100K+. Labelbox said 1M+ in February 2026 and 4M+ experts in 200+ domains on its current homepage. Revenue comes from labs and enterprises that buy data, RL environments and agents. Labelbox reports more than 5x year-over-year growth and says it became profitable in 2026; both figures are self-reported. Alignerr's own headcount is small (LinkedIn says 11-50), and Labelbox's total headcount is unknown.\n\nTech stack: This is based on Labelbox job postings that appeared in search results, not on an engineering blog. The backend is mostly Node.js and TypeScript, with Python and some Java and Kotlin. It uses GraphQL APIs, runs on GCP with Kubernetes, and stores data in MySQL, Spanner and PostgreSQL. Messaging uses Kafka and Pub/Sub, and the stack also includes Elasticsearch. DevOps tooling includes ArgoCD, Codefresh and Datadog, and the frontend uses React, Redux and TypeScript. Go appears only rarely. Which systems this contract role would actually touch is unknown. The posting is generic, and the alignerr.com testimonial suggests that many Alignerr coding projects involve evaluating or writing code for AI training rather than working on Labelbox's production systems. It's worth asking in the interview.\n\nHow engineering works: Labelbox's blog publishes deep engineering posts. Recent ones include \"Inside the RMA sandbox: where agents do their work\" (Dec 2, 2026), which covers workspace isolation, separating organizations, allocating capacity and recovering files after idle compute is released. Others are \"Inside Recursion Managed Agents: the architecture of reliable enterprise work\" (Nov 18, 2026), \"Giving agents access without giving up control\" (Nov 24, 2026), which covers layered permissions and keeping credentials away from agents, and \"Engineering trust in an autonomous world\" (Apr 2026), which covers supply-chain security and limiting blast radius by default. The research team publishes on alignment and evaluation, for example \"monitorability disposition\" and branchpoint analysis. Labelbox lists SOC 2 Type II, ISO 27001, GDPR and CCPA compliance. Its open-source activity and formal engineering values are unknown from the sources I opened.\n\nRecent news (last 12 months):\n- Feb 10, 2026: Labelbox acquired Upcraft, an agentic sales-automation startup, to use AI agents to recruit, engage and support Alignerr experts.\n- Jun 24, 2026: Labelbox launched Recursion, an RL platform for enterprise specialist agents.\n- Oct 2026: Recursion Managed Agents launched. On Oct 14, Labelbox announced a Series E of more than $100M at a $1.25B pre-money valuation, led by Infinitum Partners with Wipro Ventures, a16z, B Capital, Tau Ventures and Snowpoint. The money goes to Horizon and Recursion.\n- Nov 11, 2026: Labelbox announced a partnership with Wipro across Horizon and Recursion.\n- Search snippets from aggregators also mention a legal dispute with V7 and a mid-2026 layoff. I did not verify either.\n\nWhat to show interest in:\n- What the work actually involves: the posting describes building production services, but alignerr.com's coding projects center on evaluating code for AI training. Asking whether this role builds Labelbox or client infrastructure, or writes and grades backend tasks for RL environments such as Horizon, shows you understand the business.\n- Horizon RL environments: WorldSim builds simulated enterprise apps and business data, and deterministic verifiers grade each run. Building realistic backend services, APIs and databases that agents run multi-step tasks against, plus the verifiers that grade them, is a natural fit for a backend developer. Ask how environments get built and validated.\n- Agent sandbox infrastructure: the Dec 2, 2026 post 'Inside the RMA sandbox' covers isolating workspaces, separating organizations, allocating capacity and recovering files after idle compute is released. Discuss multi-tenant isolation, Kubernetes scheduling and state persistence trade-offs.\n- Security for agents: 'Giving agents access without giving up control' covers layered permissions and credentials kept in a vault, away from agents, and 'Engineering trust in an autonomous world' covers supply-chain risk and limiting blast radius. This maps to the posting's nice-to-have on authentication and authorization, so ask how contractors' code is reviewed and sandboxed.\n- Scaling the expert network: Alignerr went from about 1M experts (Feb 2026) to 4M+ (current homepage), and Labelbox bought Upcraft to put AI agents into recruiting and engaging experts. Ask about the backend challenges of matching, assessment scoring and paying out more than $1M a week at that scale.\n- Stack and working model: Labelbox postings point to Node.js/TypeScript and Python on GCP and Kubernetes, with Spanner, PostgreSQL, Kafka and Pub/Sub. Ask which stack contract work uses, how asynchronous code review and quality checks work across time zones, and how the hourly rate within the $20-100 range is set.\n\nSources:\n- https://www.alignerr.com\n- https://intercom.help/alignerr/en/articles/9540511-what-is-alignerr\n- https://labelbox.com\n- https://labelbox.com/blog\n- https://labelbox.com/blog/welcoming-upcraft-to-the-labelbox-team/\n- https://unite.ai/labelbox-raises-100m-plus-series-e-at-1-25b-valuation-to-advance-rl-and-ai-agents\n- https://job-boards.greenhouse.io/labelbox/jobs/4380528007",
+  "job_description": "Back End Developer (AI Infrastructure) - Alignerr - Ho Chi Minh City, Vietnam (Remote). Hourly contract, 10-40 hours/week, $20/hr - $100/hr.\n\nAbout The Role\nWhat if the code you write could directly power the AI systems shaping how millions of people interact with technology? We're looking for Back End Developers in Ho Chi Minh City to design, build, and optimize the server-side systems and APIs that drive cutting-edge AI products — from data pipelines and model-serving infrastructure to scalable microservices that handle real-world traffic at scale.\n\nThis is a fully remote, flexible contract role. Whether you're a seasoned engineer looking for meaningful project work or a strong developer ready to apply your skills to AI-adjacent infrastructure, this is your chance to build things that matter.\n\nOrganization: Alignerr\nType: Hourly Contract\nLocation: Remote\nCommitment: 10–40 hours/week\n\nWhat You'll Do\n- Design, develop, and maintain robust back end services, APIs, and data pipelines\n- Build scalable, high-performance server-side architecture to support AI training and inference workloads\n- Write clean, well-documented, and testable code following engineering best practices\n- Integrate with databases, message queues, cloud services, and third-party APIs\n- Optimize system performance, reliability, and scalability as usage grows\n- Collaborate asynchronously with distributed teams of engineers, researchers, and product leads\n- Troubleshoot production issues, conduct code reviews, and contribute to architectural decisions\n- Work independently on task-based and project-based assignments on your own schedule\n\nWho You Are\n- Proficient in one or more back end languages — Python, Go, Java, Node.js, Rust, or similar\n- Solid understanding of RESTful API design, microservices architecture, and distributed systems\n- Experienced with relational and/or NoSQL databases (PostgreSQL, MongoDB, Redis, etc.)\n- Comfortable working with cloud platforms such as AWS, GCP, or Azure\n- Familiar with version control (Git), CI/CD pipelines, and containerization (Docker, Kubernetes)\n- Strong problem-solving skills and the ability to debug complex systems independently\n- Self-motivated, reliable, and effective when working asynchronously without close supervision\n- Clear communicator who can document decisions and collaborate across time zones\n\nNice to Have\n- Experience building infrastructure for machine learning or AI systems\n- Familiarity with data processing frameworks (Apache Kafka, Spark, Airflow, or similar)\n- Background in performance optimization, caching strategies, or high-throughput systems\n- Knowledge of authentication, authorization, and security best practices\n- Experience with serverless architectures or event-driven design patterns\n- Contributions to open-source projects or a strong portfolio of personal/professional work",
+  "source_url": "",
+  "focus": [],
+  "num_questions": 8,
+  "max_follow_ups": 2,
+  "brain": "claude",
+  "model": "",
+  "voice": "af_heart"
+}
