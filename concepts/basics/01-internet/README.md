@@ -19,7 +19,7 @@ Every page load repeats these steps unless a cache can skip them, and each step 
 | Concept | Status | In one line |
 |---|---|---|
 | [How the internet works](how-the-internet-works.md) | ✅ approved | A network of networks moving small packets between IP addresses |
-| [HTTP](http.md) | 📝 draft | The request and response protocol between browsers and servers |
+| [HTTP](http.md) | ✅ approved | The request and response protocol between browsers and servers |
 | [HTTP versions](http-versions.md) | ✅ approved | HTTP/1.1, HTTP/2 and HTTP/3 compared, and where gRPC fits |
 | [Domain names and DNS](domain-names-and-dns.md) | ✅ approved | Human-friendly names, and the system that turns them into IP addresses |
 | [Hosting](hosting.md) | ✅ approved | Where a site runs so that anyone can reach it |

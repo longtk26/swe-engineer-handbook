@@ -4,8 +4,8 @@ track: basics
 section: 01-internet
 group: Internet
 roadmap: https://roadmap.sh/frontend
-status: draft
-last_reviewed: 2026-12-04
+status: approved
+last_reviewed: 2026-12-06
 ---
 
 # HTTP
