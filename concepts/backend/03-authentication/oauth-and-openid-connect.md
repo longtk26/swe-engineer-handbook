@@ -4,13 +4,33 @@ track: backend
 section: 03-authentication
 group: Authentication
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-07
 ---
 
 # OAuth and OpenID Connect
 
 > **TL;DR:** OAuth 2.0 is a protocol for **delegation**: it lets an app (the client) get a short-lived, limited **access token** to call an API on a user's behalf, or on its own behalf, without ever seeing the user's password. **OpenID Connect (OIDC)** is a thin layer on top that adds **login**: an **ID token**, a signed JWT that tells the app who the user is. OAuth answers "what may this client do, and where?"; OIDC answers "who just logged in?". Today's defaults are the authorization code flow with PKCE when a user is involved, and the client credentials grant for service-to-service calls.
+
+## What OAuth and OpenID Connect are
+
+**OAuth 2.0** is a standard way for an app to get permission to use an API for a user without ever getting the user's password. The user logs in at the system that owns their account (the **authorization server**), approves what the app asks for, and the app receives an **access token**: a key that opens only certain doors (the **scopes**), at one API, for a short time.
+
+A hotel key card is a good picture. The front desk checks who you are once and gives you a card. The card opens your room and the gym but no other rooms, and it stops working at checkout. The doors check the card, not your passport. In OAuth the authorization server is the front desk, the access token is the card, and the API is the door.
+
+OAuth is about **access**, not identity. An access token tells the API what its holder may do; it doesn't tell the app who the user is, just as a key card doesn't carry your name. **OpenID Connect (OIDC)** fills that gap. It is OAuth plus one more token: the **ID token**, a signed JWT (JSON Web Token) from the provider to the app that says "this is user 248289761001, they logged in at 10:05, here is their email". "Sign in with Google" is OIDC.
+
+![The user logs in at the authorization server, which gives the app an access token for the API and an ID token for itself](diagrams/oauth-oidc-overview.drawio.svg)
+
+The password goes only to the authorization server, and the app gets two different tokens: the access token travels on to the API, the ID token stays in the app.
+
+| | OAuth 2.0 | OpenID Connect |
+|---|---|---|
+| Question it answers | What may this app do, and at which API? | Who just logged in? |
+| What the app gets | An access token (often a refresh token too) | An ID token, on top of OAuth's tokens |
+| Who reads the token | The API | The app itself |
+| Typical use | "Let this app read my Google Drive" | "Sign in with Google" |
+| Spec | RFC 6749 (2012) | OpenID Connect Core 1.0 (2014) |
 
 ## Why it matters
 
@@ -72,6 +92,10 @@ A token with `files:write` still must not write another user's file. The API che
 ### The authorization code flow with PKCE
 
 This is the flow for any client acting for a user: web apps, single-page apps, mobile apps, CLIs and agent hosts. **PKCE** (Proof Key for Code Exchange, said "pixie", RFC 7636) binds the code to the client that asked for it.
+
+![Authorization code flow with PKCE: the browser carries only the code, the client swaps it for tokens on a direct call, then calls the API with the access token](diagrams/authorization-code-pkce-flow.drawio.svg)
+
+Look at the three bands: the browser only ever carries the code, the tokens come back on the direct server-to-server call, and only the access token goes on to the API.
 
 1. **Client prepares.** It makes a random `code_verifier`, hashes it into `code_challenge = BASE64URL(SHA256(code_verifier))`, and makes a random `state` (plus a `nonce` for OIDC). It keeps all three for this login only.
 2. **Client redirects the browser** to the authorization server:
