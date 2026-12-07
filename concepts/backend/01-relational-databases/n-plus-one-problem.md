@@ -120,6 +120,7 @@ SELECT * FROM customers WHERE id IN (7, 12, 31, ...);
 - ORMs (section 09, not written yet): where lazy loading and preloading come from.
 - Profiling database performance (section 09, not written yet): finding slow queries in general.
 - [REST](../02-apis/rest.md): list endpoints that load related data are where N+1 queries usually hide.
+- [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): the same problem in document stores when related data is joined in application code.
 
 ## References
 

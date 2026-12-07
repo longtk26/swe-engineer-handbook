@@ -234,6 +234,8 @@ Every query inside `fn` must use `txCtx`, the context that carries the transacti
 - [Relational databases compared](../01-relational-databases/relational-databases-compared.md): how PostgreSQL, MySQL and Oracle implement MVCC, isolation levels and locks.
 - [REST](../02-apis/rest.md): idempotency keys at the HTTP level, so a client can retry a `POST` safely.
 - [Message brokers: queues and event streams](../12-message-brokers/message-brokers-queues-and-event-streams.md): at-least-once delivery, idempotent consumers and the outbox relay.
+- [SQL vs NoSQL: when to use which](../17-nosql-databases/sql-vs-nosql.md): what transactions look like in MongoDB, DynamoDB and Cassandra, and when that matters.
+- [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): keeping data that changes together in one item when transactions are limited.
 - ORMs (this section, not written yet): how ORMs open transactions for you and map nested transactions to savepoints.
 - Database failure modes (this section, not written yet): what happens to transactions when a database or replica fails.
 - The CAP theorem (section 16, not written yet): a different meaning of "consistency".

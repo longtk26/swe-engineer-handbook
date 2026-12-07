@@ -223,6 +223,8 @@ The counter update alone isn't idempotent; the `processed_events` insert in the 
 
 - Kafka and RabbitMQ compared (this section, not written yet): how the two main brokers differ inside.
 - [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): the atomic commit that the outbox and dedupe table rely on.
+- [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): the outbox, CQRS read models and event sourcing as data designs.
+- [SQL vs NoSQL: when to use which](../17-nosql-databases/sql-vs-nosql.md): systems with several stores that events keep in sync.
 - Monoliths, SOA and microservices (section 13, not written yet): where services talk through events instead of direct calls.
 - Backpressure and load shifting (section 18, not written yet): what to do when consumers fall behind.
 

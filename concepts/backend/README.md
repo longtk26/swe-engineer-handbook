@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 6 approved · 0 draft · 0 needs-rewrite · 43 not-started (49 pages)
+**Progress:** 6 approved · 2 draft · 0 needs-rewrite · 43 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -34,7 +34,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 14 | Search Engines | 1 | Full-text search with Elasticsearch and Solr |
 | 15 | Real-Time Data | 1 | Polling, server-sent events and WebSockets |
 | 16 | Scaling Databases | 4 | Indexes, replication, sharding and the CAP theorem |
-| 17 | NoSQL Databases | 2 | Document, key-value, column, graph and time-series databases |
+| 17 | [NoSQL Databases](17-nosql-databases/) | 4 | SQL vs NoSQL, design patterns, and document, key-value, column, graph and time-series databases |
 | 18 | Building for Scale | 6 | Observability and patterns that keep systems up under load |
 
 ## Concepts by section
@@ -182,7 +182,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
+| [SQL vs NoSQL: when to use which](17-nosql-databases/sql-vs-nosql.md) | NoSQL Databases | | 📝 draft |
 | Types of NoSQL databases | NoSQL Databases | NoSQL Databases | ⬜ not-started |
+| [Database design patterns: SQL and NoSQL](17-nosql-databases/database-design-patterns.md) | NoSQL Databases | | 📝 draft |
 | NoSQL databases compared | NoSQL Databases | Firebase, RethinkDB, Redis, DynamoDB, MongoDB, CouchDB, Cassandra, ScyllaDB, ClickHouse, Neo4j, AWS Neptune, DGraph, Influx DB, TimescaleDB | ⬜ not-started |
 
 ### 18 Building for Scale
