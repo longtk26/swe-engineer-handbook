@@ -20,7 +20,7 @@ Each family is modelled around something different: relational around the data, 
 |---|---|---|
 | [SQL vs NoSQL: when to use which](sql-vs-nosql.md) | 📝 draft | What each kind gives up and gains, a comparison table, a decision flow and workload fits |
 | Types of NoSQL databases | ⬜ not-started | Key-value, document, wide-column, graph and time-series databases in depth |
-| [Database design patterns: SQL and NoSQL](database-design-patterns.md) | 📝 draft | Designing from the data vs from the queries: relational patterns, NoSQL patterns per family, anti-patterns |
+| [Database design patterns: SQL and NoSQL](database-design-patterns.md) | 📝 draft | Designing from the data vs from the queries: normal forms, table conventions, variants, RBAC, archiving, encrypted search; MongoDB, DynamoDB, Cassandra and graph patterns; pagination and feeds |
 | NoSQL databases compared | ⬜ not-started | Redis, DynamoDB, MongoDB, Cassandra, Neo4j, ClickHouse and others side by side |
 
 Suggested reading order: SQL vs NoSQL → types of NoSQL databases → database design patterns → NoSQL databases compared.

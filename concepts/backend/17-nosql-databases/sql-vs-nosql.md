@@ -60,13 +60,25 @@ Notice that the families differ in what they are modelled around: relational aro
 | Tooling and skills | Decades of tools, ORMs, people who know SQL | Product-specific APIs, tools and query languages |
 | Best known for | Business records: orders, payments, users, inventory | Scale, low latency at volume, flexible shapes, special data models |
 
+### Partition, replicate, shard
+
+Three words come up in every scaling discussion, and they do different jobs:
+
+| | Partitioning | Replication | Sharding |
+|---|---|---|---|
+| What it does | Splits one big table into pieces inside one database server | Keeps copies of the same data on other servers | Splits the data across several servers by a shard key |
+| Helps with | Pruning scans to recent data; dropping old data quickly | Scaling reads; failover when the primary dies | Scaling writes and storage beyond one server |
+| Costs | Queries without the partition key read every piece | Asynchronous replicas lag, so reads can be stale; a replica is not a backup (a bad `DELETE` is copied too) | Joins, unique checks and transactions across shards get hard; moving data between shards is work |
+| In relational databases | Built in | Built in | Done by the application or an extra layer |
+| In distributed NoSQL databases | The partition key spreads data | Built in, usually several copies | Built in: it's how they scale |
+
 ### Why the differences exist
 
 Most rows of the table come from one fact: **joins and transactions are cheap on one machine and expensive across many.**
 
 1. A relational database keeps all data where one engine can lock rows, check constraints and join tables in a single transaction. That makes it correct and flexible, but its write capacity is bounded by its primary server.
 2. Aggregate-oriented NoSQL databases spread data over many nodes by key. A request that touches one key goes to one node, so capacity grows by adding nodes. The price is that anything spanning keys (a join, a constraint, a transaction) would need several nodes to coordinate, so these databases limit it or leave it out. Cassandra, for example, has no joins, no foreign keys and no transactions across partitions.
-3. Copies on several nodes must agree. Waiting for all of them is slow and fails when a node is down; answering from one is fast but may return stale data. Many NoSQL databases let you choose per request. In Cassandra, reads and writes that each reach a quorum (a majority of copies) overlap and see the latest write. DynamoDB reads are eventually consistent by default; strongly consistent reads cost twice as much, and reads from global secondary indexes are always eventual. The CAP theorem describes this trade-off formally.
+3. Copies on several nodes must agree. Waiting for all of them is slow and fails when a node is down; answering from one is fast but may return stale data. Many NoSQL databases let you choose per request. In Cassandra, reads and writes that each reach a quorum (a majority of copies) overlap and see the latest write. DynamoDB reads are eventually consistent by default; strongly consistent reads cost twice as much, and reads from global secondary indexes are always eventual. The CAP theorem states the hard case: when the network splits the copies apart, a distributed database must either refuse some requests (keeping consistency) or answer with possibly stale data (keeping availability). Splits can't be designed away, so "consistent and available" only exists on a single server. A payment ledger should refuse; a social feed can show slightly old posts.
 4. A fixed schema lets the database check and optimise every row; a flexible schema lets each item have its own shape, so the checks move into code.
 
 ### When to use which
@@ -105,7 +117,7 @@ Notice that most paths end at a relational database. NoSQL is picked when a spec
 | Leaderboard | Redis sorted set | Ranking by score is a built-in operation |
 | Friend suggestions, fraud detection | Graph | Multi-hop traversal |
 | Server metrics, sensor data | Time-series | Time-ordered appends, downsampling, retention |
-| Full-text search | Search engine (Elasticsearch), fed from the main database | Relevance ranking and text analysis, which neither SQL nor most NoSQL databases do well |
+| Full-text search | Search engine (Elasticsearch), fed from the main database | `LIKE '%phone%'` can't use a B-tree index, so it scans every row, and it returns matches with no ranking. A search engine ranks by relevance, tolerates typos and returns the best 20 fast |
 | Analytics over billions of rows | Columnar analytics database (ClickHouse) or a warehouse | Scans and aggregates columns fast |
 
 ### Common myths
@@ -125,6 +137,7 @@ The line between the two keeps moving:
 - **SQL databases store documents.** PostgreSQL's `jsonb`, MySQL's `JSON` and Oracle's JSON type let one row hold flexible attributes, indexed and queried, next to normal constrained columns. For "mostly relational, a bit flexible", this often removes the reason to add a document database.
 - **NoSQL databases added SQL-like features.** MongoDB added multi-document transactions and schema validation; DynamoDB added transactions; Cassandra's query language, CQL, looks like SQL.
 - **Polyglot persistence.** Use more than one store, each for what it does best, with clear boundaries. Each store you add brings its own operations, monitoring, backups and skills to learn, so add one only for a real need.
+- **Database per service.** In a microservices system, each service owns its data, and other services reach it only through its API or its events, never by querying its tables. Each service can then pick the database that fits it and change its schema on its own. The price: no joins or transactions across services, so cross-service workflows use events and sagas, and screens that combine data keep their own read copies.
 
 ## In practice
 
@@ -141,12 +154,13 @@ The main database stays the source of truth; the others are copies or temporary 
 
 Questions to answer before choosing:
 
-1. What are the main reads and writes, and how many per second now and in two years?
-2. Which operations must change several records all or nothing?
-3. Which reads must see the latest write, and which can be a little stale?
-4. Will people ask new questions of this data that you can't predict today?
-5. Does the data have a natural key that every request uses?
-6. What can the team run, monitor and back up well, and is there a managed service?
+1. What are the main reads and writes, how many per second now and in two years, and is the workload read-heavy or write-heavy?
+2. How big is the data (item count times item size), and does the part that's read often fit in one server's memory?
+3. Which operations must change several records all or nothing?
+4. Which reads must see the latest write, and which can be a little stale?
+5. Will people ask new questions of this data that you can't predict today?
+6. Does the data have a natural key that every request uses?
+7. What can the team run, monitor and back up well, and is there a managed service?
 
 If the answers are "moderate load, several transactional operations, new questions likely", that's a relational database. If they're "huge load, one key per request, stale reads fine", that's a key-value or wide-column store.
 
@@ -167,6 +181,7 @@ If the answers are "moderate load, several transactional operations, new questio
 5. A product catalogue has 30 shared fields and hundreds of category-specific attributes. What would you choose, and how?
 6. Your app uses DynamoDB. A user updates their address and immediately sees the old one. Why, and how do you fix it?
 7. Name three things you give up when moving from PostgreSQL to Cassandra, and what you gain.
+8. Your orders table is slow. A colleague proposes "partitioning, replication or sharding" as if they were the same. What does each fix, and which would you try first?
 
 <details>
 <summary>Answers</summary>
@@ -178,6 +193,7 @@ If the answers are "moderate load, several transactional operations, new questio
 5. A relational table with the shared fields as typed columns and the category-specific attributes in a JSON column (`jsonb` with a GIN index in PostgreSQL), or a document database if records are almost always read whole and rarely joined. The relational option keeps constraints and SQL for reporting.
 6. DynamoDB reads are eventually consistent by default, and reads from a global secondary index always are. Read the item with `ConsistentRead` from the base table after a write, or return the updated item from the write itself and show that.
 7. You give up joins, foreign keys and transactions across partitions (and ad hoc queries). You gain writes that scale by adding nodes, no single primary, multi-data-centre replication and consistency you can tune per request.
+8. Partitioning splits the table on one server, so queries that filter on the partition key (usually a date) read less and old data drops fast. Replication adds read copies and failover but doesn't speed up writes. Sharding spreads writes and storage over servers but makes cross-shard queries and transactions hard. First check indexes and the slow queries with `EXPLAIN`, then partition by date if most queries hit recent orders, add replicas for read load, and shard only when one primary can't take the writes.
 
 </details>
 
@@ -199,3 +215,5 @@ If the answers are "moderate load, several transactional operations, new questio
 - Amazon DynamoDB: [Read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html), [Transactions](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transactions.html), [Transactions: how it works (100 actions, 4 MB)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html).
 - Apache Cassandra: [Architecture overview](https://cassandra.apache.org/doc/latest/cassandra/architecture/overview.html): what Cassandra does and doesn't support; [Dynamo](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html): replication, consistency levels and quorums.
 - [High availability, load balancing and replication (PostgreSQL)](https://www.postgresql.org/docs/current/high-availability.html): synchronous vs asynchronous replicas and stale reads.
+- [Comparison of B-tree and hash indexes (MySQL 8.4)](https://dev.mysql.com/doc/refman/8.4/en/index-btree-hash.html): why `LIKE` with a leading wildcard can't use an index.
+- [Pattern: Database per service (microservices.io)](https://microservices.io/patterns/data/database-per-service.html): keeping each service's data private, and the drawbacks.
