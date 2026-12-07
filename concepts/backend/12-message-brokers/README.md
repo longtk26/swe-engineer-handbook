@@ -25,7 +25,7 @@ Suggested reading order: message brokers: queues and event streams → Kafka and
 
 ## Before this section
 
-- [11 Containers](../11-containers/): packaging and running the services that produce and consume messages.
+- [DevOps 15 Container Orchestration](../../devops/15-container-orchestration/): packaging and running the services that produce and consume messages.
 
 ## After this section
 

@@ -39,7 +39,7 @@ concepts/
 | AI Engineer | `concepts/ai/` | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | First |
 | Frontend | `concepts/frontend/` | [roadmap.sh/frontend](https://roadmap.sh/frontend) | In progress |
 | Backend | `concepts/backend/` | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress |
-| DevOps | `concepts/devops/` | [roadmap.sh/devops](https://roadmap.sh/devops) | Later |
+| DevOps | `concepts/devops/` | [roadmap.sh/devops](https://roadmap.sh/devops) | In progress |
 
 **How a roadmap becomes folders.** A roadmap.sh roadmap has three levels: the main topics down its middle, groups of subtopics beside each one, and the subtopics themselves. They map like this:
 
@@ -64,6 +64,8 @@ concepts/
   | HTTPS, HTTP caching | Backend | Frontend |
   | CORS, CSP | Frontend | Backend |
   | AI in Development (LLMs, prompting, agents, MCP, AI coding tools) | AI | Frontend, Backend |
+  | Containers, container orchestration, Kubernetes | DevOps | Backend |
+  | Web servers, HTTPS and TLS, CI/CD basics, serverless, service mesh, observability (the concepts) | Backend | DevOps (which keeps the tool comparisons) |
 
 - The structure follows the roadmap; the text never copies it. See the writing rules in [CLAUDE.md](../../CLAUDE.md).
 
@@ -72,4 +74,4 @@ concepts/
 - Basics: Internet is approved. Version control is left out of the handbook (owner's decision, 2026-12-04).
 - AI track: the index lists all 17 sections; section 01 How LLMs Work is approved. Sections 02 to 17 follow, one per review round.
 - Frontend (41 pages, 19 sections) and Backend (51 pages, 18 sections) are indexed. Backend: section 01 Relational Databases is approved. The roadmap's Frontend Basics and Backend Languages blocks, the general Relational Databases/SQL page and Migrations are left out (owner's decision, 2026-12-04).
-- DevOps comes later.
+- DevOps (33 pages, 20 sections) is indexed. Containers and container orchestration moved there from Backend, and Kubernetes basics got its own page (owner's decision, 2026-12-07). Section 15 Container Orchestration is the first one written.

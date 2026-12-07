@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 5 approved · 2 draft · 0 needs-rewrite · 44 not-started (51 pages)
+**Progress:** 5 approved · 1 draft · 0 needs-rewrite · 43 not-started (49 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -28,7 +28,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 08 | CI/CD | 1 | Building, testing and deploying automatically |
 | 09 | [More about Databases](09-more-about-databases/) | 5 | ORMs, transactions, normalisation, failures and profiling |
 | 10 | Testing | 3 | Unit, integration and functional tests |
-| 11 | [Containers](11-containers/) | 2 | Containers and container orchestration |
+| 11 | Containers | 0 | Containers and container orchestration: covered in the DevOps track |
 | 12 | [Message Brokers](12-message-brokers/) | 2 | Queues and event streams: Kafka and RabbitMQ |
 | 13 | Architectural Patterns | 4 | Monoliths, microservices, serverless and more |
 | 14 | Search Engines | 1 | Full-text search with Elasticsearch and Solr |
@@ -138,8 +138,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Containers | Containerization | Containerization, LXC | ⬜ not-started |
-| [Container orchestration](11-containers/container-orchestration.md) | Container Orchestration | | 📝 draft |
+| Containers | Containerization | Containerization, LXC | ↪ DevOps 04 Containers |
+| Container orchestration | Container Orchestration | Container Orchestration | ↪ DevOps 15 Container orchestration |
 
 ### 12 Message Brokers
 
@@ -198,7 +198,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 ## Notes
 
-- **Shared topics.** The Internet section, which every role needs, lives in the [Basics](../basics/). Version control, the roadmap's Frontend Basics and Backend Languages blocks, and schema migrations are left out of the handbook, and so are the roadmap's SQLite, MariaDB and MS SQL topics: the databases compared are PostgreSQL, MySQL and Oracle. HTTPS and HTTP caching live here and the Frontend track points to them; AI in Development lives in the AI track. CORS and CSP live in the Frontend track because they are browser rules, even though the server sets them.
+- **Shared topics.** The Internet section, which every role needs, lives in the [Basics](../basics/). Version control, the roadmap's Frontend Basics and Backend Languages blocks, and schema migrations are left out of the handbook, and so are the roadmap's SQLite, MariaDB and MS SQL topics: the databases compared are PostgreSQL, MySQL and Oracle. HTTPS and HTTP caching live here and the Frontend track points to them; AI in Development lives in the AI track, and containers and container orchestration live in the DevOps track. CORS and CSP live in the Frontend track because they are browser rules, even though the server sets them.
 - **GraphQL** as an API style is in 02 APIs here; GraphQL client libraries are in Frontend 17.
 - **Containers** get a short introduction here; the DevOps track will go deeper.
 - Section folders are created when a section is written. How pages are split may still change when each section is written.
