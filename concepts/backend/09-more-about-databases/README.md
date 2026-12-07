@@ -15,7 +15,7 @@ Knowing how a database works inside is half the job; the other half is using it 
 | Concept | Status | In one line |
 |---|---|---|
 | ORMs | ⬜ not-started | Mapping objects in code to rows in tables, and what it hides |
-| [Transactions and ACID](transactions-and-acid.md) | 📝 draft | All-or-nothing changes, isolation anomalies, locks, retries and exactly-once effects with idempotency keys |
+| [Transactions and ACID](transactions-and-acid.md) | ✅ approved | All-or-nothing changes, isolation anomalies, locks, retries and exactly-once effects with idempotency keys |
 | Normalisation | ⬜ not-started | Designing tables so each fact is stored once |
 | Database failure modes | ⬜ not-started | What breaks in production databases, and how systems survive it |
 | Profiling database performance | ⬜ not-started | Finding and fixing slow queries |

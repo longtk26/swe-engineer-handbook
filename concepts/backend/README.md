@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 4 approved · 3 draft · 0 needs-rewrite · 44 not-started (51 pages)
+**Progress:** 5 approved · 2 draft · 0 needs-rewrite · 44 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -121,7 +121,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | ORMs | More about Databases | | ⬜ not-started |
-| [Transactions and ACID](09-more-about-databases/transactions-and-acid.md) | More about Databases | Transactions, ACID | 📝 draft |
+| [Transactions and ACID](09-more-about-databases/transactions-and-acid.md) | More about Databases | Transactions, ACID | ✅ approved |
 | Normalisation | More about Databases | Normalization | ⬜ not-started |
 | Database failure modes | More about Databases | Failure Modes | ⬜ not-started |
 | Profiling database performance | More about Databases | Profiling Performance | ⬜ not-started |

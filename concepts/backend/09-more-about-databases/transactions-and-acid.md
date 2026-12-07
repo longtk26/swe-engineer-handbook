@@ -4,8 +4,8 @@ track: backend
 section: 09-more-about-databases
 group: More about Databases
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-07
 ---
 
 # Transactions and ACID
