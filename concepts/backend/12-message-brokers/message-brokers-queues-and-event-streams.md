@@ -4,8 +4,8 @@ track: backend
 section: 12-message-brokers
 group: Message Brokers
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-07
 ---
 
 # Message brokers: queues and event streams

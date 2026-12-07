@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 5 approved · 1 draft · 0 needs-rewrite · 43 not-started (49 pages)
+**Progress:** 6 approved · 0 draft · 0 needs-rewrite · 43 not-started (49 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -145,7 +145,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [Message brokers: queues and event streams](12-message-brokers/message-brokers-queues-and-event-streams.md) | Message Brokers | Message Brokers | 📝 draft |
+| [Message brokers: queues and event streams](12-message-brokers/message-brokers-queues-and-event-streams.md) | Message Brokers | Message Brokers | ✅ approved |
 | Kafka and RabbitMQ compared | Message Brokers | Kafka, RabbitMQ | ⬜ not-started |
 
 ### 13 Architectural Patterns

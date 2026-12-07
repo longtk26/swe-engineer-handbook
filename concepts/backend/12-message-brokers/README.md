@@ -18,7 +18,7 @@ Grouped as on the roadmap.
 
 | Concept | Status | In one line |
 |---|---|---|
-| [Message brokers: queues and event streams](message-brokers-queues-and-event-streams.md) | 📝 draft | Queues vs logs, delivery guarantees, ordering per key, idempotent consumers, dead-letter queues and the outbox |
+| [Message brokers: queues and event streams](message-brokers-queues-and-event-streams.md) | ✅ approved | Queues vs logs, delivery guarantees, ordering per key, idempotent consumers, dead-letter queues and the outbox |
 | Kafka and RabbitMQ compared | ⬜ not-started | How the two main brokers store, route and deliver messages differently |
 
 Suggested reading order: message brokers: queues and event streams → Kafka and RabbitMQ compared.
