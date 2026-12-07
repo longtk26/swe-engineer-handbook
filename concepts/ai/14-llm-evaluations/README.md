@@ -16,7 +16,7 @@ Grouped as on the roadmap.
 
 | Concept | Status | In one line |
 |---|---|---|
-| [Deterministic evals](deterministic-evals.md) | 📝 draft | Grading outputs and agent runs with code: matches, tests and state checks that always give the same verdict |
+| [Deterministic evals](deterministic-evals.md) | ✅ approved | Grading outputs and agent runs with code: matches, tests and state checks that always give the same verdict |
 | Model-based evals | ⬜ not-started | Using an LLM as the judge when no rule can decide |
 | Human evals | ⬜ not-started | People grading outputs, the ground truth for the other graders |
 | Evaluation metrics | ⬜ not-started | Turning many scores into numbers you can compare |

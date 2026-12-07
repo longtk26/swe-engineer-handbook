@@ -4,8 +4,8 @@ track: ai
 section: 14-llm-evaluations
 group: Evaluation Types
 roadmap: https://roadmap.sh/ai-engineer
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-07
 ---
 
 # Deterministic evals

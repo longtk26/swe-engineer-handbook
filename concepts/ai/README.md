@@ -10,7 +10,7 @@ How to build products on top of AI models: how LLMs work, how to prompt them and
 
 The order follows the [AI Engineer roadmap](https://roadmap.sh/ai-engineer). Read the sections in order the first time; later, jump to any page.
 
-**Progress:** 8 approved · 1 draft · 0 needs-rewrite · 83 not-started (92 pages)
+**Progress:** 9 approved · 0 draft · 0 needs-rewrite · 83 not-started (92 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on another page. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -185,7 +185,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [Deterministic evals](14-llm-evaluations/deterministic-evals.md) | Evaluation Types | | 📝 draft |
+| [Deterministic evals](14-llm-evaluations/deterministic-evals.md) | Evaluation Types | | ✅ approved |
 | Model-based evals | Evaluation Types | | ⬜ not-started |
 | Human evals | Evaluation Types | | ⬜ not-started |
 | Evaluation metrics | Evaluation Types | | ⬜ not-started |
