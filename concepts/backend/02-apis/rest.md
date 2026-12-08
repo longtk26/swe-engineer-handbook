@@ -282,11 +282,15 @@ func (r *DatasetRouter) Register(engine *gin.Engine) {
 - [HTTP](../../basics/01-internet/http.md): the methods, status codes and headers REST is built on.
 - [The N+1 problem](../01-relational-databases/n-plus-one-problem.md): what happens when an endpoint loads related data one row at a time.
 - [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): storing an idempotency key in the same transaction as the work, and other ways to get exactly-once effects.
+- [OWASP Top 10 for backends](../06-web-security/owasp-top-10-for-backends.md): object-level authorization, mass assignment, safe error responses and other API security risks.
+- [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): recording RED metrics, structured request logs and W3C trace headers on API endpoints.
+- [Throttling and rate limiting](../18-building-for-scale/throttling-and-rate-limiting.md): rate-limiting algorithms, distributed enforcement, `429` / `Retry-After` / `RateLimit` headers and preventing retry storms.
 - GraphQL, gRPC and API styles compared (this section, not written yet): the alternatives in depth.
 - OpenAPI specifications (this section, not written yet): describing a REST API in a machine-readable file.
-- Authentication basics and JWT (section 03, not written yet): the tokens in the `Authorization` header.
+- [Authentication basics: passwords, sessions and tokens](../03-authentication/authentication-basics.md): sessions, cookie flags, bearer tokens and `Authorization` headers.
+- JWT (section 03, not written yet): the self-contained token format often carried in `Authorization: Bearer`.
+- [Caching basics](../04-caching/caching-basics.md): caching patterns, invalidation trade-offs, TTLs and stampede mitigation behind read endpoints.
 - HTTP caching (section 04, not written yet): `Cache-Control`, `ETag` and `304` in depth.
-- Throttling and rate limiting (section 18, not written yet): how limits are enforced.
 
 ## References
 

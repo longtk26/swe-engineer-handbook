@@ -462,7 +462,8 @@ The customer's name is copied in. If a customer renames themselves, decide wheth
 - [Message brokers: queues and event streams](../12-message-brokers/message-brokers-queues-and-event-streams.md): the transactional outbox and event-driven read models.
 - Normalisation (section 09, not written yet): the normal forms behind the relational default.
 - Types of NoSQL databases (this section, not written yet): each NoSQL family in more depth.
-- Database indexes and sharding (section 16, not written yet): how secondary indexes and partition keys work underneath.
+- [Database indexes](../16-scaling-databases/database-indexes.md): how B-trees, composite, covering, partial and GIN indexes work underneath.
+- Sharding (section 16, not written yet): how partition keys and sharding strategies spread data across servers.
 
 ## References
 

@@ -203,6 +203,7 @@ If the answers are "moderate load, several transactional operations, new questio
 - [Relational databases compared](../01-relational-databases/relational-databases-compared.md): how PostgreSQL, MySQL and Oracle differ inside.
 - [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): what relational transactions guarantee, which NoSQL databases offer only per item or with limits.
 - [Message brokers: queues and event streams](../12-message-brokers/message-brokers-queues-and-event-streams.md): how several stores in one system stay in sync through events.
+- [Caching basics](../04-caching/caching-basics.md): caching patterns, TTLs, eviction and invalidation when pairing an in-memory cache with a primary database.
 - Types of NoSQL databases and NoSQL databases compared (this section, not written yet): each family and product in depth.
 - Data replication and the CAP theorem (section 16, not written yet): why distributed copies force a choice between consistency and availability.
 - Search engines: Elasticsearch and Solr (section 14, not written yet): the store for full-text search.

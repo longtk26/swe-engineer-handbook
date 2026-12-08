@@ -120,7 +120,10 @@ SELECT * FROM customers WHERE id IN (7, 12, 31, ...);
 - ORMs (section 09, not written yet): where lazy loading and preloading come from.
 - Profiling database performance (section 09, not written yet): finding slow queries in general.
 - [REST](../02-apis/rest.md): list endpoints that load related data are where N+1 queries usually hide.
+- [Caching basics](../04-caching/caching-basics.md): why you fix N+1 queries before adding a cache in front of the database.
+- [Database indexes](../16-scaling-databases/database-indexes.md): indexing foreign keys and reading query plans once the N+1 round trips are removed.
 - [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): the same problem in document stores when related data is joined in application code.
+- [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): spotting N+1 queries in production as repeated database spans in a distributed trace.
 
 ## References
 

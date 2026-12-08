@@ -29,8 +29,8 @@ Suggested reading order: SQL vs NoSQL → types of NoSQL databases → database 
 
 - [01 Relational Databases](../01-relational-databases/): how PostgreSQL, MySQL and Oracle work inside.
 - [09 More about Databases](../09-more-about-databases/): transactions, ACID and safe concurrent writes.
-- 16 Scaling Databases (not written yet): indexes, replication, sharding and the CAP theorem.
+- [16 Scaling Databases](../16-scaling-databases/): indexes, replication, sharding and the CAP theorem.
 
 ## After this section
 
-- 18 Building for Scale (not written yet): observability and patterns that keep systems up under load.
+- [18 Building for Scale](../18-building-for-scale/): observability and patterns that keep systems up under load.

@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 6 approved · 2 draft · 0 needs-rewrite · 43 not-started (51 pages)
+**Progress:** 6 approved · 8 draft · 0 needs-rewrite · 37 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -21,9 +21,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 01 | [Relational Databases](01-relational-databases/) | 2 | How the main SQL databases work inside, and the N+1 problem |
 | 02 | [APIs](02-apis/) | 5 | REST, GraphQL, gRPC and other API styles, and OpenAPI |
 | 03 | [Authentication](03-authentication/) | 4 | Sessions, tokens, JWT, OAuth, OpenID Connect and SAML |
-| 04 | Caching | 3 | Caching on the server and over HTTP |
+| 04 | [Caching](04-caching/) | 3 | Caching on the server and over HTTP |
 | 05 | Web Servers | 2 | Nginx, Apache, Caddy and what a web server does |
-| 06 | Web Security | 4 | Password hashing, OWASP risks, HTTPS and server hardening |
+| 06 | [Web Security](06-web-security/) | 4 | Password hashing, OWASP risks, HTTPS and server hardening |
 | 07 | AI in Development | 0 | AI for coding and AI-powered features: covered in the AI track |
 | 08 | CI/CD | 1 | Building, testing and deploying automatically |
 | 09 | [More about Databases](09-more-about-databases/) | 5 | ORMs, transactions, normalisation, failures and profiling |
@@ -33,9 +33,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 13 | Architectural Patterns | 4 | Monoliths, microservices, serverless and more |
 | 14 | Search Engines | 1 | Full-text search with Elasticsearch and Solr |
 | 15 | Real-Time Data | 1 | Polling, server-sent events and WebSockets |
-| 16 | Scaling Databases | 4 | Indexes, replication, sharding and the CAP theorem |
+| 16 | [Scaling Databases](16-scaling-databases/) | 4 | Indexes, replication, sharding and the CAP theorem |
 | 17 | [NoSQL Databases](17-nosql-databases/) | 4 | SQL vs NoSQL, design patterns, and document, key-value, column, graph and time-series databases |
-| 18 | Building for Scale | 6 | Observability and patterns that keep systems up under load |
+| 18 | [Building for Scale](18-building-for-scale/) | 6 | Observability and patterns that keep systems up under load |
 
 ## Concepts by section
 
@@ -60,7 +60,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Authentication basics: passwords, sessions and tokens | Authentication | Authentication, Basic Authentication, Token Authentication, Cookie Based Auth | ⬜ not-started |
+| [Authentication basics: passwords, sessions and tokens](03-authentication/authentication-basics.md) | Authentication | Authentication, Basic Authentication, Token Authentication, Cookie Based Auth | 📝 draft |
 | JWT | Authentication | | ⬜ not-started |
 | [OAuth and OpenID Connect](03-authentication/oauth-and-openid-connect.md) | Authentication | OAuth, OpenID | ✅ approved |
 | SAML | Authentication | | ⬜ not-started |
@@ -69,7 +69,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Caching basics | Caching | Caching | ⬜ not-started |
+| [Caching basics](04-caching/caching-basics.md) | Caching | Caching | 📝 draft |
 | HTTP caching | Caching | HTTP Caching, Cache-Control (Frontend 17) | ⬜ not-started |
 | Server-side caching: Redis and Memcached | Server Side | Redis, Memcached | ⬜ not-started |
 
@@ -85,7 +85,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | Hashing passwords | Hashing Algorithms | Web Security, MD5, SHA, scrypt, bcrypt | ⬜ not-started |
-| OWASP Top 10 for backends | Web Security | OWASP Risks | ⬜ not-started |
+| [OWASP Top 10 for backends](06-web-security/owasp-top-10-for-backends.md) | Web Security | OWASP Risks | 📝 draft |
 | HTTPS and TLS | Web Security | HTTPS, SSL/TLS | ⬜ not-started |
 | Server security | Web Security | | ⬜ not-started |
 | CORS | Web Security | | ↪ Frontend 11 CORS |
@@ -173,7 +173,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Database indexes | Scaling Databases | | ⬜ not-started |
+| [Database indexes](16-scaling-databases/database-indexes.md) | Scaling Databases | | 📝 draft |
 | Data replication | Scaling Databases | | ⬜ not-started |
 | Sharding | Scaling Databases | Sharding Strategies | ⬜ not-started |
 | The CAP theorem | Scaling Databases | CAP Theorem | ⬜ not-started |
@@ -192,9 +192,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | Building for scale | Building For Scale | Building For Scale | ⬜ not-started |
-| Observability: instrumentation, monitoring and telemetry | Building For Scale | Observability, Instrumentation, Monitoring, Telemetry | ⬜ not-started |
+| [Observability: instrumentation, monitoring and telemetry](18-building-for-scale/observability.md) | Building For Scale | Observability, Instrumentation, Monitoring, Telemetry | 📝 draft |
 | Graceful degradation | Mitigation Strategies | | ⬜ not-started |
-| Throttling and rate limiting | Mitigation Strategies | Throttling | ⬜ not-started |
+| [Throttling and rate limiting](18-building-for-scale/throttling-and-rate-limiting.md) | Mitigation Strategies | Throttling | 📝 draft |
 | Backpressure and load shifting | Mitigation Strategies | Backpressure, Loadshifting | ⬜ not-started |
 | Circuit breakers | Mitigation Strategies | Circuit Breaker | ⬜ not-started |
 

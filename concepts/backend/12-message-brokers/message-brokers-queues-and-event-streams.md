@@ -225,6 +225,9 @@ The counter update alone isn't idempotent; the `processed_events` insert in the 
 - [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): the atomic commit that the outbox and dedupe table rely on.
 - [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): the outbox, CQRS read models and event sourcing as data designs.
 - [SQL vs NoSQL: when to use which](../17-nosql-databases/sql-vs-nosql.md): systems with several stores that events keep in sync.
+- [Caching basics](../04-caching/caching-basics.md): event-driven cache invalidation and avoiding dual-write races between a database and a cache.
+- [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): propagating trace context in message headers and monitoring consumer lag and dead-letter queues.
+- [Throttling and rate limiting](../18-building-for-scale/throttling-and-rate-limiting.md): capping API and producer request rates alongside queue-based load levelling.
 - Monoliths, SOA and microservices (section 13, not written yet): where services talk through events instead of direct calls.
 - Backpressure and load shifting (section 18, not written yet): what to do when consumers fall behind.
 
