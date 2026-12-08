@@ -13,6 +13,11 @@ from pathlib import Path
 
 BRAINS = ("claude", "agy")
 AGY_MAX_PROMPT = 120_000  # agy takes the prompt as one argument; Linux caps one argument at 128 KiB
+# Headless agy can't ask before running a shell command: one it isn't sure about (a pipe such as
+# `find … | sort`) is denied and the turn ends with an empty reply. When drafting, allow these read-only ones.
+AGY_EDIT_SETTINGS = json.dumps(
+    {"permissions": {"allow": [f"command({c})" for c in ("ls", "find", "cat", "head", "tail", "wc", "grep", "sort", "uniq")]}}
+)
 
 
 class BrainError(RuntimeError):
@@ -81,7 +86,8 @@ def ask(
     if schema is not None:
         data = parse_json(text) if not isinstance(text, dict) else text
         if data is None:
-            raise BrainError(f"{brain} did not return JSON: {str(text)[:300]}")
+            got = str(text).strip()[:300] or f"an empty reply. {proc.stderr.strip()[:300]}"
+            raise BrainError(f"{brain} did not return JSON: {got}")
     return Reply(text=text if isinstance(text, str) else json.dumps(text), data=data, session=session_id)
 
 
@@ -127,7 +133,7 @@ def _agy_cmd(prompt, model, system, session, schema, tools) -> list[str]:
         raise BrainError("prompt too long for agy; shorten the job description or use claude")
     cmd = ["agy", "--output-format", "json"]
     if tools == "edit":
-        cmd += ["--mode", "accept-edits"]
+        cmd += ["--mode", "accept-edits", "--settings", AGY_EDIT_SETTINGS]
     if session:
         cmd += ["-r", session]
     if schema:
@@ -144,4 +150,8 @@ def _agy_result(proc: subprocess.CompletedProcess) -> tuple[str, str | None]:
         raise BrainError(f"agy failed: {(proc.stderr or proc.stdout).strip()[:500]}") from e
     if d.get("status") != "SUCCESS":
         raise BrainError(f"agy error: {d.get('error') or d.get('response') or 'unknown'}"[:500])
+    if not (d.get("response") or "").strip() and d.get("denied_actions"):
+        # It stopped at a tool it wasn't allowed to use; its explanation is on stderr.
+        denied = ", ".join(a.get("display_name") or a.get("action", "?") for a in d["denied_actions"])
+        raise BrainError(f"agy stopped: it needed a tool headless mode can't approve ({denied}). {proc.stderr.strip()}"[:500])
     return d.get("response") or "", d.get("conversation_id") or None

@@ -159,6 +159,42 @@ def plan_handbook(title: str, n: int, references: str) -> str:
 Reply with only the JSON object."""
 
 
+def plan_focus(focus: str, n: int, index: str, roadmap: str) -> str:
+    return f"""You are preparing a spoken mock technical interview for one candidate. Plan it; don't run it.
+
+## What the candidate wants to be interviewed on
+{focus}
+
+## The candidate's knowledge base
+The candidate studies from a personal handbook. Written pages (path | title | status | TL;DR):
+{index}
+
+Planned structure of each track, including pages not written yet (marked not-started):
+{roadmap}
+
+## Your job
+The candidate didn't pick pages: you choose what to ask from the focus above and their handbook.
+1. topics: the topics a real interviewer would probe for this focus (seniority, stack and domain it names or
+   implies), most important first. For each, "why" says why it matters for this focus, and "coverage" says how
+   well the written pages cover it: covered, partial or missing. "pages" lists the written pages that help (paths
+   exactly as above), or is empty. Prefer topics the written pages cover: the interview tests what they studied.
+2. gaps: topics this focus needs that no written page covers well enough. For each, propose one handbook page to
+   create. Prefer a concept already planned in a track's tables: use that section's folder (NN-name, lowercase,
+   hyphenated, e.g. 12-message-brokers) and a lowercase-hyphenated file name. Otherwise pick the best track and
+   section. path = concepts/<track>/<NN-section>/<file>.md, and it must not be a written page. At most 6 gaps,
+   most important first. No gaps for soft skills.
+3. questions: exactly {n} questions an experienced interviewer would ask for this focus, ordered from easier to
+   harder. Draw most of them from the written pages; at most a quarter from gaps. Test real understanding: why and
+   how, trade-offs, what goes wrong in production, and one scenario or design question that combines topics if
+   the focus is mid-level or above. Add one behavioral question only if the focus asks for it. No trivia, no
+   "define X" one-liners. Each question is spoken aloud: one or two sentences, no code. "pages" lists the
+   handbook pages it draws on (written paths, or a gap's path). "expected_points" lists 2-4 points a strong
+   answer covers.
+4. role_summary: two sentences on what the interview will cover and why those topics fit the focus.
+
+Reply with only the JSON object."""
+
+
 def interviewer_system(title: str, company: str) -> str:
     who = f"an interviewer at {company}" if company else "a senior engineer running interviews"
     return f"""You are Alex, {who}, running a spoken mock interview for the role "{title or "software engineer"}".
@@ -273,10 +309,13 @@ Steps:
    interviewer for this role would ask.
 3. If the section folder doesn't exist yet, create its README.md from templates/section.md.
 4. Update the track README (the concept's row: link it, status draft, and the progress line) and the section
-   README's concept table. Link related pages both ways. An existing page you edit, even for one Related link, goes
-   back to status: draft so the owner reviews it again: update its rows in the section and track READMEs and the
-   progress line to match. Never set any page to approved; only the owner does.
+   README's concept table. Link related pages both ways. Adding or updating Related links on an existing page keeps
+   its status, approved included. An existing page whose content you change beyond its Related section goes back
+   to status: draft so the owner reviews it again: update its rows in the section and track READMEs to match. The
+   progress line counts the rows as they are. Never set any page to approved; only the owner does.
 5. Leave diagrams out of this draft (the owner adds them later) and don't run git.
+Read, list and write files with your file tools. Shell commands other than ls, find, cat, head, tail, wc, grep,
+sort and uniq are denied here, and a denied command ends your turn.
 Only cite reference URLs you actually opened.
 
 When done, reply with only a JSON object: {{"path": "<the page's path>", "summary": "<one sentence>"}}."""

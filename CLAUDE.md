@@ -49,6 +49,7 @@ Claude Code doesn't load the skills in `.agents/skills/` on its own. Before star
 ## Review workflow
 
 - A new or rewritten page gets `status: draft`. Only the owner sets `approved`.
+- Adding or updating links in a page's Related section keeps its status, approved included. Any other change to an approved page sets it back to `draft` for the owner to review again.
 - When the owner asks for changes, set `needs-rewrite`, rewrite, then set `draft` again.
 - After changing a page's status, update the progress table in the track's README.
 - Deliver one section per round, so each review stays small.

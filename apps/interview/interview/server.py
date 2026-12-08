@@ -111,8 +111,8 @@ def create_app(settings: Settings) -> FastAPI:
     def new_session(body: NewSession):
         if body.mode == "job" and not body.job_description.strip():
             raise HTTPException(400, "paste the job description")
-        if body.mode == "handbook" and not body.focus:
-            raise HTTPException(400, "pick at least one handbook page")
+        if body.mode == "handbook" and not body.focus and not body.title.strip():
+            raise HTTPException(400, "type what to be interviewed on, or pick handbook pages")
         if body.brain not in brains.available():
             raise HTTPException(400, f"{body.brain} is not installed")
         s = sessions.create(body.model_dump())

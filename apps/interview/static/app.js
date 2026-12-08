@@ -274,8 +274,9 @@ async function newView() {
     h("div", {}, h("label", {}, "Company information"), f.company),
     h("div", {}, h("label", {}, "Job description"), f.jd));
   const bookPane = h("div", { class: "stack", hidden: true },
-    h("div", {}, h("label", {}, "Focus (optional)"), h("input", { type: "text", placeholder: "Mid-level backend interview", oninput: (e) => (f.title.value = e.target.value) })),
-    h("div", {}, h("label", {}, "Pages to be tested on"), tree));
+    h("div", {}, h("label", {}, "Focus"), h("input", { type: "text", placeholder: "Mid-level backend interview: databases, APIs and auth", oninput: (e) => (f.title.value = e.target.value) }),
+      h("p", { class: "small muted" }, "Type what you want to be interviewed on: the interviewer reads your whole handbook, picks the pages that fit, and suggests pages for what's missing. Or tick pages below to be tested on those only.")),
+    h("div", {}, h("label", {}, "Pages to be tested on (optional)"), tree));
   const tabs = h("div", { class: "tabs" },
     h("button", { class: "on", onclick: (e) => setMode("job", e) }, "Job interview"),
     h("button", { onclick: (e) => setMode("handbook", e) }, "From my handbook"));
@@ -351,7 +352,7 @@ function planView(s) {
   render(
     h("h1", {}, s.title || "Interview", s.company_name ? h("span", { class: "muted" }, ` · ${s.company_name}`) : null),
     h("p", {}, p.role_summary),
-    p.topics?.length && s.mode === "job" ? h("div", {},
+    p.topics?.length && (s.mode === "job" || !s.focus?.length) ? h("div", {},
       h("h2", {}, "Topics and your handbook"),
       h("table", {}, h("tr", {}, h("th", {}, "Topic"), h("th", {}, "Coverage"), h("th", {}, "Pages")),
         p.topics.map((t) => h("tr", {}, h("td", {}, t.name, h("div", { class: "muted small" }, t.why)), h("td", {}, chip(t.coverage)), h("td", { class: "small" }, t.pages.map((x) => h("div", {}, h("code", {}, x)))))))) : null,

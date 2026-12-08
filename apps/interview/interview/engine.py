@@ -91,8 +91,10 @@ def plan(sid: str, settings: Settings) -> None:
         prompt = prompts.plan_job(
             s.get("title", ""), s.get("company", ""), s["job_description"], n, handbook.index_text(), handbook.roadmap_text()
         )
+    elif not s.get("focus"):  # only a focus typed: the planner picks the pages from the whole handbook
+        prompt = prompts.plan_focus(s["title"], n, handbook.index_text(), handbook.roadmap_text())
     else:
-        refs = "\n\n".join(f"### {p}\n{handbook.page_reference(p, 3500)}" for p in s.get("focus", []))
+        refs ="\n\n".join(f"### {p}\n{handbook.page_reference(p, 3500)}" for p in s.get("focus", []))
         prompt = prompts.plan_handbook(s.get("title", ""), n, refs)
     try:
         reply = brains.ask(
