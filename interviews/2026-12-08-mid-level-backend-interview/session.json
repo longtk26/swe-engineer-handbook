@@ -1,0 +1,299 @@
+{
+  "id": "2026-12-08-mid-level-backend-interview",
+  "created": "2026-12-08T15:45:48",
+  "updated": "2026-12-08T16:27:44",
+  "state": "ready",
+  "error": "",
+  "plan": {
+    "gaps": [
+      {
+        "path": "concepts/backend/16-scaling-databases/database-indexes.md",
+        "section": "16-scaling-databases",
+        "title": "Database indexes",
+        "topic": "Database indexing and scaling",
+        "track": "backend",
+        "why": "Mid-level backend interviews almost always probe how indexes speed up reads, slow down writes, and guide query plan tuning, and no written page covers indexing yet.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the Database indexes concept page and section 16 README covering B-trees, composite/covering/partial/specialized indexes, write overhead, EXPLAIN plan tuning and online index builds, and updated related pages and progress tables."
+      },
+      {
+        "path": "concepts/backend/04-caching/caching-basics.md",
+        "section": "04-caching",
+        "title": "Caching basics",
+        "topic": "Caching strategies",
+        "track": "backend",
+        "why": "Caching patterns, invalidation trade-offs, TTLs, and stampede mitigation are core tools for protecting backend databases under load, and the caching section has no written pages yet.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the Caching basics concept page and 04 Caching section README covering caching layers, read/write patterns, invalidation trade-offs, TTLs, eviction policies, and stampede/penetration/avalanche mitigations, and updated the backend track index and bidirectional related links."
+      },
+      {
+        "path": "concepts/backend/03-authentication/authentication-basics.md",
+        "section": "03-authentication",
+        "title": "Authentication basics: passwords, sessions and tokens",
+        "topic": "Authentication and authorization",
+        "track": "backend",
+        "why": "OAuth and OIDC are covered, but mid-level interviews also test stateful sessions versus stateless tokens, cookie security flags, and token revocation.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the authentication basics concept page covering password verification, HTTP Basic auth, stateful sessions versus stateless tokens, cookie security flags, CSRF, browser storage, and token revocation, and updated the backend track/section READMEs and bidirectional Related links."
+      },
+      {
+        "path": "concepts/backend/18-building-for-scale/throttling-and-rate-limiting.md",
+        "section": "18-building-for-scale",
+        "title": "Throttling and rate limiting",
+        "topic": "Production resilience and observability",
+        "track": "backend",
+        "why": "Protecting APIs from traffic spikes and abusive clients with rate limiting and backpressure is a standard mid-level production reliability topic with no written coverage yet.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the Throttling and rate limiting concept page covering core algorithms, distributed Redis Lua enforcement, HTTP response contracts, fail-open/fail-closed trade-offs and retry-storm prevention, and updated the backend track README, section README and bidirectional related links."
+      },
+      {
+        "path": "concepts/backend/18-building-for-scale/observability.md",
+        "section": "18-building-for-scale",
+        "title": "Observability: instrumentation, monitoring and telemetry",
+        "topic": "Production resilience and observability",
+        "track": "backend",
+        "why": "Mid-level engineers are expected to debug production incidents using structured logs, metrics, and distributed traces, which are not yet written in the handbook.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the observability concept page covering structured logs, metrics, distributed tracing, OpenTelemetry, Golden Signals, SLOs, and incident debugging, created section 18's README, and updated reciprocal links and draft statuses across section and track READMEs."
+      },
+      {
+        "path": "concepts/backend/06-web-security/owasp-top-10-for-backends.md",
+        "section": "06-web-security",
+        "title": "OWASP Top 10 for backends",
+        "topic": "Backend web security",
+        "track": "backend",
+        "why": "Preventing SQL injection, broken access control, and insecure credential handling is expected of any mid-level backend engineer, and the web security section is currently empty.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the OWASP Top 10 for backends concept page and section 06 Web Security README, linked it both ways with REST and OAuth/OIDC, and updated all affected statuses and progress counts."
+      }
+    ],
+    "questions": [
+      {
+        "expected_points": [
+          "Use POST to create the order (returning 201 Created) and accept a client-generated idempotency key so retries return the original result rather than charging twice.",
+          "Distinguish safe and idempotent HTTP methods from POST, explaining why network retries on POST can cause duplicate side effects without server-side deduplication.",
+          "Return clear, consistent error responses distinguishing client errors that should not be retried blindly (4xx) from transient server errors (5xx) that can be retried with backoff."
+        ],
+        "kind": "warm-up",
+        "pages": [
+          "concepts/backend/02-apis/rest.md",
+          "concepts/basics/01-internet/http.md"
+        ],
+        "question": "Imagine you are designing an endpoint to create a payment order that mobile clients might retry over a flaky connection. How would you choose the HTTP method, status codes, and retry safety mechanism so duplicate charges do not happen?",
+        "topic": "API design and HTTP fundamentals"
+      },
+      {
+        "expected_points": [
+          "Identifies the N+1 query problem, typically triggered by ORM lazy loading running one query for the orders plus one query per row for each customer.",
+          "Explains how to verify it using query logging, ORM query counters, or database traces showing hundreds of repetitive queries for a single request.",
+          "Fixes it with eager loading via a join or a single batched query, while noting trade-offs like avoiding bloated joins or broken pagination on one-to-many relationships."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/01-relational-databases/n-plus-one-problem.md"
+        ],
+        "question": "An endpoint that lists recent orders along with each customer's name feels fast locally but times out in production once a page returns a few hundred rows. What is likely happening between the application and the database, and how would you confirm and fix it?",
+        "topic": "Relational database internals and N+1 queries"
+      },
+      {
+        "expected_points": [
+          "Separates OpenID Connect (authentication, proving who logged in via a signed ID token) from OAuth 2.0 (delegated authorization, granting scoped access via a short-lived access token).",
+          "Explains that authorization code flow with PKCE avoids exposing tokens in browser URLs and prevents intercepted authorization codes from being exchanged by an attacker.",
+          "Identifies the client credentials grant for service-to-service communication where no end user is involved."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/03-authentication/oauth-and-openid-connect.md"
+        ],
+        "question": "When a backend needs to verify who just signed in versus let a third-party app call your API on a user's behalf, how do OpenID Connect and OAuth 2.0 divide that work? Why is authorization code flow with PKCE the default when a user is involved, and what grant would you use for service-to-service calls instead?",
+        "topic": "Authentication and authorization"
+      },
+      {
+        "expected_points": [
+          "Explains that every additional index slows down writes (inserts, updates, and deletes) and consumes extra disk and memory because each index must be kept in sync.",
+          "Recommends inspecting real query plans and access patterns to create targeted composite indexes ordered by equality filters and selectivity rather than indexing every column.",
+          "Mentions alternatives for heavy reporting queries, such as read replicas, partial indexes, or separating analytical workloads from the high-write transactional table."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/16-scaling-databases/database-indexes.md"
+        ],
+        "question": "A teammate proposes adding an index on every filterable column of a high-write events table to speed up reporting queries. What trade-offs would you push back on, and how would you decide which indexes to create instead?",
+        "topic": "Database indexing and scaling"
+      },
+      {
+        "expected_points": [
+          "Explains why default isolation levels such as Read Committed still allow two transactions to read the same inventory count and overwrite each other in a lost update.",
+          "Compares concrete fixes: an atomic conditional update, explicit row-level locking, optimistic concurrency with a version check, or higher isolation combined with application retries on serialization errors.",
+          "Notes engine differences like PostgreSQL Read Committed versus MySQL InnoDB Repeatable Read and MVCC storage differences, and emphasizes keeping transactions short to limit lock contention."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/09-more-about-databases/transactions-and-acid.md",
+          "concepts/backend/01-relational-databases/relational-databases-compared.md"
+        ],
+        "question": "Two concurrent checkout requests try to buy the last item in stock at the exact same moment, and both wrap their read and update in a database transaction. Why can overselling still happen under default isolation levels, and how do locking strategies and differences between PostgreSQL and MySQL affect your fix?",
+        "topic": "Transactions, ACID, and concurrency control"
+      },
+      {
+        "expected_points": [
+          "Identifies a cache stampede (thundering herd) where many concurrent requests miss the expired hot key at once and overwhelm the database.",
+          "Proposes concrete protections such as request coalescing or single-flight locking, jittered expiration times, proactive background refresh, or serving stale values while revalidating.",
+          "Discusses invalidation trade-offs between cache-aside with explicit write invalidation versus short TTLs, and handling misses for nonexistent keys."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/04-caching/caching-basics.md"
+        ],
+        "question": "Your team puts a shared cache in front of a product catalog database to lower read latency, and during a flash sale the database CPU spikes to one hundred percent the moment a popular key expires. What happened, and how would you redesign the caching and invalidation strategy to protect the database?",
+        "topic": "Caching strategies"
+      },
+      {
+        "expected_points": [
+          "Keeps the billing ledger in a relational database because it needs multi-row ACID transactions, strict constraints, and flexible ad-hoc queries.",
+          "Evaluates NoSQL only where a specific access pattern dominates, such as a high-volume activity feed with well-known read shapes, noting that polyglot persistence is common in production.",
+          "Contrasts relational modeling (normalize data around entities and join at read time) with NoSQL modeling (design around queries, denormalize data read together, and choose partition keys so requests stay on one partition)."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/17-nosql-databases/sql-vs-nosql.md",
+          "concepts/backend/17-nosql-databases/database-design-patterns.md"
+        ],
+        "question": "A product team is building an activity feed alongside a billing ledger and asks whether to put everything in a NoSQL document database for speed and flexibility. How would you decide what stays relational versus what fits NoSQL, and how does the data modeling approach differ between the two?",
+        "topic": "Data modeling: SQL vs NoSQL trade-offs"
+      },
+      {
+        "expected_points": [
+          "Accepts the checkout over an idempotent REST endpoint, commits the order in a short database transaction, and decouples inventory, email, and analytics work asynchronously so slow downstream services do not block checkout.",
+          "Chooses an event stream over a simple queue when multiple independent consumer groups need the same order events at their own pace with replay capability, while noting when a work queue fits single-consumer jobs.",
+          "Handles at-least-once delivery and per-partition ordering by partitioning on order or customer ID and making every consumer idempotent so duplicate deliveries leave the same final state.",
+          "Scales consumer replicas with a container orchestrator within partition parallelism limits, using health checks, retries or dead-letter handling for failing messages, and safe rolling deployments."
+        ],
+        "kind": "design",
+        "pages": [
+          "concepts/backend/12-message-brokers/message-brokers-queues-and-event-streams.md",
+          "concepts/backend/09-more-about-databases/transactions-and-acid.md",
+          "concepts/backend/02-apis/rest.md",
+          "concepts/devops/15-container-orchestration/container-orchestration.md"
+        ],
+        "question": "Design the backend flow for an e-commerce order service that accepts checkout requests, records the order, and notifies separate inventory, email, and analytics services reliably during bursty traffic. How would you choose between a queue and an event stream, handle duplicate or out-of-order messages, and scale the consumers safely?",
+        "topic": "Asynchronous messaging, queues, and event streams"
+      }
+    ],
+    "role_summary": "This mock interview evaluates mid-level backend engineering fundamentals across REST API design, relational database performance and transactions, authentication, SQL versus NoSQL modeling, caching, indexing, and asynchronous messaging with production scaling considerations. These topics match what a mid-level backend engineer owns day to day: building reliable APIs, diagnosing data and concurrency bottlenecks in production, and making pragmatic architectural trade-offs under real traffic.",
+    "topics": [
+      {
+        "coverage": "covered",
+        "name": "API design and HTTP fundamentals",
+        "pages": [
+          "concepts/backend/02-apis/rest.md",
+          "concepts/basics/01-internet/http.md",
+          "concepts/basics/01-internet/http-versions.md"
+        ],
+        "why": "Mid-level backend engineers design and evolve service APIs daily, requiring sound judgment on resource design, HTTP semantics, idempotent retries, pagination, and transport behavior."
+      },
+      {
+        "coverage": "covered",
+        "name": "Relational database internals and N+1 queries",
+        "pages": [
+          "concepts/backend/01-relational-databases/relational-databases-compared.md",
+          "concepts/backend/01-relational-databases/n-plus-one-problem.md"
+        ],
+        "why": "Production backend bottlenecks frequently stem from ORM query patterns and storage engine behavior across PostgreSQL, MySQL, and Oracle."
+      },
+      {
+        "coverage": "covered",
+        "name": "Transactions, ACID, and concurrency control",
+        "pages": [
+          "concepts/backend/09-more-about-databases/transactions-and-acid.md",
+          "concepts/backend/01-relational-databases/relational-databases-compared.md"
+        ],
+        "why": "Preventing data corruption, lost updates, and deadlocks under concurrent traffic is a defining responsibility for mid-level backend engineers."
+      },
+      {
+        "coverage": "covered",
+        "name": "Asynchronous messaging, queues, and event streams",
+        "pages": [
+          "concepts/backend/12-message-brokers/message-brokers-queues-and-event-streams.md"
+        ],
+        "why": "Decoupling services with queues and event streams while handling at-least-once delivery, ordering, and idempotent consumers is essential for resilient backend systems."
+      },
+      {
+        "coverage": "covered",
+        "name": "Data modeling: SQL vs NoSQL trade-offs",
+        "pages": [
+          "concepts/backend/17-nosql-databases/sql-vs-nosql.md",
+          "concepts/backend/17-nosql-databases/database-design-patterns.md"
+        ],
+        "why": "Mid-level engineers regularly make schema and storage decisions, needing to weigh relational guarantees against query-driven NoSQL designs."
+      },
+      {
+        "coverage": "partial",
+        "name": "Authentication and authorization",
+        "pages": [
+          "concepts/backend/03-authentication/oauth-and-openid-connect.md"
+        ],
+        "why": "Backend services enforce identity and access control across user logins and service-to-service calls, spanning OAuth/OIDC as well as sessions, cookies, and tokens."
+      },
+      {
+        "coverage": "missing",
+        "name": "Database indexing and scaling",
+        "pages": [],
+        "why": "Diagnosing slow queries, choosing effective indexes without hurting write throughput, and planning read scaling are core mid-level backend skills."
+      },
+      {
+        "coverage": "missing",
+        "name": "Caching strategies",
+        "pages": [],
+        "why": "Using HTTP and server-side caches safely while avoiding stale data and cache stampedes is a primary lever for scaling backend latency and throughput."
+      },
+      {
+        "coverage": "partial",
+        "name": "Deployment and container orchestration",
+        "pages": [
+          "concepts/devops/15-container-orchestration/container-orchestration.md",
+          "concepts/devops/15-container-orchestration/kubernetes-basics.md",
+          "concepts/basics/01-internet/domain-names-and-dns.md",
+          "concepts/basics/01-internet/hosting.md"
+        ],
+        "why": "Mid-level backend engineers ship and operate containerized services in production, so they must understand rolling updates, scaling replicas, health checks, and DNS routing."
+      },
+      {
+        "coverage": "missing",
+        "name": "Production resilience and observability",
+        "pages": [],
+        "why": "Keeping backend services healthy under load depends on rate limiting, circuit breaking, and diagnosing failures with logs, metrics, and traces."
+      },
+      {
+        "coverage": "missing",
+        "name": "Backend web security",
+        "pages": [],
+        "why": "Backend services protect user data and credentials, so engineers must guard against common vulnerabilities such as injection and broken access control."
+      }
+    ]
+  },
+  "brain_session": null,
+  "q_index": 0,
+  "follow_ups": 0,
+  "turns": [],
+  "assessments": {},
+  "feedback": null,
+  "mode": "handbook",
+  "title": "Mid-level backend interview",
+  "company_name": "",
+  "company": "",
+  "job_description": "",
+  "source_url": "",
+  "focus": [],
+  "num_questions": 8,
+  "max_follow_ups": 2,
+  "brain": "agy",
+  "model": "",
+  "voice": "af_heart"
+}
