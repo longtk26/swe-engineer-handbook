@@ -1,0 +1,627 @@
+{
+  "id": "2026-12-09-mid-level-backend-interview",
+  "created": "2026-12-09T14:53:46",
+  "updated": "2026-12-09T16:43:22",
+  "state": "done",
+  "error": "",
+  "plan": {
+    "gaps": [
+      {
+        "path": "concepts/backend/16-scaling-databases/data-replication.md",
+        "section": "16-scaling-databases",
+        "title": "Data replication",
+        "topic": "Database scaling and replication",
+        "track": "backend",
+        "why": "Mid-level backend interviews frequently probe read replicas, synchronous versus asynchronous replication, replication lag, and strategies for preserving read-after-write consistency.",
+        "status": "drafted",
+        "summary": "Drafted Data replication: primary-replica, physical vs logical, sync/async/semi-sync, replication lag anomalies, read-after-write strategies, failover and split-brain."
+      },
+      {
+        "path": "concepts/backend/18-building-for-scale/circuit-breakers.md",
+        "section": "18-building-for-scale",
+        "title": "Circuit breakers",
+        "topic": "Resilience, rate limiting, and observability",
+        "track": "backend",
+        "why": "Preventing cascading failures when downstream dependencies slow down or fail requires combining timeouts, retries with backoff, and circuit breakers, which are not yet covered alongside rate limiting.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the Circuit breakers concept page covering state transitions, timeouts, backoff retries with jitter and retry budgets, bulkheads, fallbacks and proxy-level outlier detection, and updated the backend track, section README and bidirectional related links."
+      },
+      {
+        "path": "concepts/backend/10-testing/integration-testing.md",
+        "section": "10-testing",
+        "title": "Integration testing",
+        "topic": "Testing strategies for backend services",
+        "track": "backend",
+        "why": "Mid-level engineers are expected to test real database queries, transactions, and API contracts reliably without relying solely on brittle mocks.",
+        "status": "skipped"
+      },
+      {
+        "path": "concepts/backend/13-architectural-patterns/monoliths-soa-and-microservices.md",
+        "section": "13-architectural-patterns",
+        "title": "Monoliths, SOA and microservices",
+        "topic": "Service architecture and microservices trade-offs",
+        "track": "backend",
+        "why": "Interviewers regularly test whether mid-level candidates understand when to keep a modular monolith versus splitting out services and what operational and consistency costs microservices introduce.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted \"Monoliths, SOA and microservices\" and created the 13 Architectural Patterns section README, covering modular monoliths vs SOA vs microservices, database-per-service consistency trade-offs, operational costs, Strangler Fig migration, and bidirectional related links."
+      },
+      {
+        "path": "concepts/backend/08-ci-cd/ci-cd-basics.md",
+        "section": "08-ci-cd",
+        "title": "CI/CD basics",
+        "topic": "CI/CD and container deployments",
+        "track": "backend",
+        "why": "Owning backend services in production requires knowing how automated build, test, migration, and safe rollout pipelines work alongside container orchestration.",
+        "status": "drafted",
+        "error": "",
+        "summary": "Drafted the CI/CD basics concept page and 08-ci-cd section README covering automated build/test pipelines, immutable artifacts, container orchestration rollouts, zero-downtime expand-and-contract migrations, pipeline security, and DORA metrics, with updated track progress and bidirectional related links."
+      }
+    ],
+    "questions": [
+      {
+        "expected_points": [
+          "Retrying a non-idempotent POST can create duplicate payments or double-charge the user if the server processed the first request before the response timed out.",
+          "Have the client send an idempotency key, persist it atomically with the payment outcome, and return the stored response on duplicate requests.",
+          "Use consistent HTTP status codes and error payloads so clients distinguish retryable failures like timeouts and 5xx errors from non-retryable 4xx client errors."
+        ],
+        "kind": "warm-up",
+        "pages": [
+          "concepts/backend/02-apis/rest.md",
+          "concepts/basics/01-internet/http.md"
+        ],
+        "question": "When a mobile client times out waiting for a payment creation endpoint and retries the request, what can go wrong if the endpoint is a plain POST request, and how would you design the API to handle retries safely?",
+        "topic": "REST API design and HTTP fundamentals"
+      },
+      {
+        "expected_points": [
+          "Check query logs or distributed traces to count queries per request for N+1, and run EXPLAIN ANALYZE on slow queries to verify whether the planner is doing a full table scan instead of using an index.",
+          "Resolve N+1 by eager loading related line items with a join or a single batched IN query instead of querying inside a loop.",
+          "Design a composite B-tree index with equality columns before range or sort columns (such as user ID before creation timestamp), balancing faster reads against extra write and storage overhead."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/01-relational-databases/n-plus-one-problem.md",
+          "concepts/backend/16-scaling-databases/database-indexes.md"
+        ],
+        "question": "An endpoint that lists a user's recent orders along with each order's line items became dramatically slower as the table grew, even though each query looks simple. How would you diagnose whether you are hitting an N plus one problem or a missing index, and how would you fix each?",
+        "topic": "Relational databases, indexing, and query performance"
+      },
+      {
+        "expected_points": [
+          "Server-side sessions in Redis or a database give instant revocation and fresh permissions on each request, at the cost of a store lookup per request and proper HttpOnly, Secure, and SameSite cookie settings.",
+          "Stateless JWTs verify locally without a store lookup, but stay valid until expiry unless paired with short lifetimes, refresh-token rotation, or a revocation check that reintroduces shared state.",
+          "Enforce object-level and tenant-level authorization checks on every endpoint so an authenticated user from one tenant cannot access or modify another tenant's resources."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/03-authentication/authentication-basics.md",
+          "concepts/backend/06-web-security/owasp-top-10-for-backends.md"
+        ],
+        "question": "You are building a multi-tenant web application where an admin needs to revoke a compromised user's access immediately. Would you use server-side sessions or stateless JWTs, and what authorization checks would you still enforce on every request?",
+        "topic": "Authentication, authorization, and backend security"
+      },
+      {
+        "expected_points": [
+          "Concurrent misses on a hot key trigger a cache stampede, and synchronized expirations across many keys can cause a cache avalanche that overwhelms the database.",
+          "Mitigate stampedes and avalanches with randomized TTL jitter, request coalescing or single-flight locks so only one request queries the database, or early background refresh.",
+          "Reduce stale data on writes by updating the database first and then deleting the cache key, and consider short negative caching if misses for nonexistent IDs could cause cache penetration."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/04-caching/caching-basics.md"
+        ],
+        "question": "Suppose a popular product page uses cache-aside with a fixed five-minute expiration, and every few minutes database CPU spikes hard right as the key expires. Why is that happening, and how would you change your caching strategy to prevent both these spikes and stale writes?",
+        "topic": "Caching strategies and failure modes"
+      },
+      {
+        "expected_points": [
+          "Under default isolation levels like Read Committed, two transactions can both read the remaining stock as one before either commits, leading to a lost update or write skew.",
+          "Prevent overselling using an atomic conditional update, pessimistic row locking (such as SELECT FOR UPDATE), optimistic locking with a version column, or Serializable isolation with retry handling.",
+          "Keep transactions short and never hold database locks across external network calls like payment providers so lock contention does not degrade throughput."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/09-more-about-databases/transactions-and-acid.md",
+          "concepts/backend/01-relational-databases/relational-databases-compared.md"
+        ],
+        "question": "Two concurrent checkout requests try to reserve the last unit of inventory at the same time in a relational database, and both end up succeeding. How can that happen even inside database transactions, and what mechanisms would you use to prevent overselling without hurting throughput?",
+        "topic": "Transactions, ACID, and concurrency safety"
+      },
+      {
+        "expected_points": [
+          "Asynchronous replication introduces replication lag, so a read routed to a replica immediately after a write to the primary can return stale data and break read-after-write consistency.",
+          "Practical fixes include routing a user's own reads to the primary briefly after a write, reading critical post-write views directly from the primary, or tracking replication positions so reads wait for a caught-up replica.",
+          "Synchronous replication eliminates stale reads but adds write latency and reduces availability when replicas are slow or unreachable."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/16-scaling-databases/data-replication.md"
+        ],
+        "question": "After you add read replicas to take pressure off your primary database, users start reporting that their profile updates vanish when they refresh the page right after saving. What is causing this, and what are the practical ways to solve it?",
+        "topic": "Database scaling and replication"
+      },
+      {
+        "expected_points": [
+          "Use a work queue when each task should be handled once by one competing worker and removed, and an event stream when multiple independent consumer groups need ordered events and replayability.",
+          "Because most brokers guarantee at-least-once delivery, make consumers idempotent using deduplication keys or idempotent state updates so duplicate processing leaves the same result.",
+          "Ordering holds only within a partition or key, so partition by a business key like order ID, handle stale or out-of-order events with versions or timestamps, and send unprocessable messages to a dead-letter queue."
+        ],
+        "kind": "technical",
+        "pages": [
+          "concepts/backend/12-message-brokers/message-brokers-queues-and-event-streams.md"
+        ],
+        "question": "You are decoupling order processing from email notifications, inventory updates, and analytics using a message broker. When would you choose a work queue versus an event stream, and how do you handle duplicate or out-of-order deliveries in your consumers?",
+        "topic": "Asynchronous messaging and event-driven processing"
+      },
+      {
+        "expected_points": [
+          "Protect ingestion with per-client rate limiting (such as a Redis-backed token bucket or sliding window) returning 429 responses with Retry-After headers, plus concurrency caps and load shedding under saturation.",
+          "Decouple ingestion from downstream consumers by validating and persisting or publishing events to a partitioned queue or event stream immediately, acknowledging quickly so slow downstream services do not cause timeouts.",
+          "Justify storage around access patterns and guarantees—such as PostgreSQL for relational metadata and delivery tracking, or a partition-key NoSQL store if raw high-volume writes dominate—using idempotency keys to absorb webhook retries.",
+          "Instrument with metrics to alert on latency and error spikes, distributed traces across ingestion and workers to find the slow stage, and structured logs sharing a trace ID to debug failing requests."
+        ],
+        "kind": "design",
+        "pages": [
+          "concepts/backend/18-building-for-scale/throttling-and-rate-limiting.md",
+          "concepts/backend/18-building-for-scale/observability.md",
+          "concepts/backend/12-message-brokers/message-brokers-queues-and-event-streams.md",
+          "concepts/backend/17-nosql-databases/sql-vs-nosql.md"
+        ],
+        "question": "Imagine you are designing a public webhook ingestion service that receives bursts of third-party events, stores them durably, and fans them out to internal services. Walk me through how you would protect the service from noisy clients, choose your storage and async pipeline, and instrument it so an on-call engineer can quickly pinpoint why latencies spiked.",
+        "topic": "Resilience, rate limiting, and observability"
+      }
+    ],
+    "role_summary": "This interview focuses on core mid-level backend engineering skills across relational databases, transactions, REST APIs, caching, authentication, asynchronous messaging, and production resilience. These topics reflect what a mid-level backend engineer owns day to day: building reliable services, diagnosing real performance and concurrency issues, and making sound architectural trade-offs under load.",
+    "topics": [
+      {
+        "coverage": "covered",
+        "name": "Relational databases, indexing, and query performance",
+        "pages": [
+          "concepts/backend/16-scaling-databases/database-indexes.md",
+          "concepts/backend/01-relational-databases/n-plus-one-problem.md",
+          "concepts/backend/01-relational-databases/relational-databases-compared.md"
+        ],
+        "why": "Mid-level backend engineers are expected to diagnose slow queries, design effective indexes, and catch ORM anti-patterns like N+1 before they degrade production databases."
+      },
+      {
+        "coverage": "covered",
+        "name": "Transactions, ACID, and concurrency safety",
+        "pages": [
+          "concepts/backend/09-more-about-databases/transactions-and-acid.md",
+          "concepts/backend/01-relational-databases/relational-databases-compared.md"
+        ],
+        "why": "Maintaining data integrity under concurrent requests—through isolation levels, locking, retries, and idempotency—is essential for preventing subtle production bugs."
+      },
+      {
+        "coverage": "covered",
+        "name": "REST API design and HTTP fundamentals",
+        "pages": [
+          "concepts/backend/02-apis/rest.md",
+          "concepts/basics/01-internet/http.md",
+          "concepts/basics/01-internet/http-versions.md"
+        ],
+        "why": "Designing predictable HTTP and REST interfaces with safe retries, consistent status codes, pagination, and versioning is core daily work at the mid-level."
+      },
+      {
+        "coverage": "covered",
+        "name": "Caching strategies and failure modes",
+        "pages": [
+          "concepts/backend/04-caching/caching-basics.md"
+        ],
+        "why": "Caching is a primary tool for scaling read-heavy backends, and mid-level engineers must handle invalidation, stampedes, and stale data safely under load."
+      },
+      {
+        "coverage": "covered",
+        "name": "Authentication, authorization, and backend security",
+        "pages": [
+          "concepts/backend/03-authentication/authentication-basics.md",
+          "concepts/backend/03-authentication/oauth-and-openid-connect.md",
+          "concepts/backend/06-web-security/owasp-top-10-for-backends.md"
+        ],
+        "why": "Backend engineers own sensitive endpoints and must choose appropriately between sessions, JWTs, and OAuth/OIDC while preventing authorization bypasses and OWASP risks."
+      },
+      {
+        "coverage": "covered",
+        "name": "Asynchronous messaging and event-driven processing",
+        "pages": [
+          "concepts/backend/12-message-brokers/message-brokers-queues-and-event-streams.md"
+        ],
+        "why": "Decoupling background work and cross-service events requires reasoning about queues versus event streams, delivery semantics, ordering, and idempotent consumers."
+      },
+      {
+        "coverage": "covered",
+        "name": "Data modeling and SQL vs NoSQL trade-offs",
+        "pages": [
+          "concepts/backend/17-nosql-databases/sql-vs-nosql.md",
+          "concepts/backend/17-nosql-databases/database-design-patterns.md"
+        ],
+        "why": "Choosing the right database paradigm and structuring schemas around consistency needs versus access patterns is a key design expectation for mid-level engineers."
+      },
+      {
+        "coverage": "partial",
+        "name": "Resilience, rate limiting, and observability",
+        "pages": [
+          "concepts/backend/18-building-for-scale/throttling-and-rate-limiting.md",
+          "concepts/backend/18-building-for-scale/observability.md"
+        ],
+        "why": "Operating services reliably under traffic spikes and downstream failures requires rate limiting, telemetry for incident debugging, and fault isolation such as circuit breakers."
+      },
+      {
+        "coverage": "partial",
+        "name": "Database scaling and replication",
+        "pages": [
+          "concepts/backend/16-scaling-databases/database-indexes.md",
+          "concepts/backend/17-nosql-databases/sql-vs-nosql.md"
+        ],
+        "why": "Scaling beyond a single database node forces mid-level engineers to reason about read replicas, replication lag, sharding trade-offs, and consistency guarantees."
+      },
+      {
+        "coverage": "missing",
+        "name": "Testing strategies for backend services",
+        "pages": [],
+        "why": "Mid-level engineers are expected to write maintainable unit and integration tests that verify database behavior, transactions, and API contracts without brittle mocking."
+      },
+      {
+        "coverage": "missing",
+        "name": "Service architecture and microservices trade-offs",
+        "pages": [],
+        "why": "Evaluating modular monoliths versus microservices—and understanding the operational and data-consistency costs of service boundaries—commonly arises in mid-level interviews."
+      },
+      {
+        "coverage": "partial",
+        "name": "CI/CD and container deployments",
+        "pages": [
+          "concepts/devops/15-container-orchestration/container-orchestration.md",
+          "concepts/devops/15-container-orchestration/kubernetes-basics.md"
+        ],
+        "why": "Shipping and operating backend services end-to-end requires understanding container orchestration alongside automated build, test, and deployment pipelines."
+      }
+    ]
+  },
+  "brain_session": "5640837b-a162-4145-b595-52e1ee3345f0",
+  "q_index": 6,
+  "follow_ups": 0,
+  "turns": [
+    {
+      "role": "interviewer",
+      "text": "Hi, I'm Alex, and I'll be running your backend interview today. To start, suppose a mobile client times out waiting for a payment creation endpoint and retries the request. What can go wrong if it's a plain POST request, and how would you design the API to handle retries safely?",
+      "q": 0,
+      "at": "2026-12-09T15:14:38",
+      "action": "ask"
+    },
+    {
+      "role": "candidate",
+      "text": "We can meet a case that payment creation is duplicated when retrying the request.\nTo handle this designed API need to cover idempotency. We should add an idempotency id in header to check whether our request has been processed or not.",
+      "q": 0,
+      "at": "2026-12-09T15:17:11"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, got it. On the server side, how would you store and check that key when a retry arrives, and what should the endpoint return to the client?",
+      "q": 0,
+      "at": "2026-12-09T15:17:11",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "- For example: we will have a `payment` table has column `idempotencyId`\n- When a retry arrives, we will get the idempotencyId in header and check in database whether it is exist. If yes, refused the request with 409 Conflict status return to the client, if not approved and handle the payment.",
+      "q": 0,
+      "at": "2026-12-09T15:23:01"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, thanks. One last follow-up on this one: how should the API help the mobile client decide which failed requests it should retry and which ones it shouldn't?",
+      "q": 0,
+      "at": "2026-12-09T15:23:01",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "- The API can return an error key in API response such as {err_key: `DUPLICATE_PAYMENT | SOMETHING WAS FAILED`}. If it is duplicated don't need to retry, if it is an uknown case responsed from server, should try again",
+      "q": 0,
+      "at": "2026-12-09T15:25:11"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, thanks, let's move on to the next question. An endpoint listing a user's recent orders and each order's line items became much slower as the table grew, even though every query looks simple. How would you diagnose whether you're hitting an N plus one problem or a missing index, and how would you fix each?",
+      "q": 1,
+      "at": "2026-12-09T15:25:11",
+      "action": "next"
+    },
+    {
+      "role": "candidate",
+      "text": "- Because we have known the reason due to the query list orders. I will check the query to know does it meet query in loop, if each order fetch each own items as a separate request (1 order has 50 items, we will have 51 queries in once) will cause N+1 problem. To fix this just need to get all order ids in one query, use IN keywords to get order items, then we will only have 2 queries instead of redundant query on each order.\n\n- To check missing index or not I need to use the ANALYZE or EXPLAIN in postgres or MySQL to know its execution plan. Need to check how do we write the query, if we find orders by user_id and created_at, we need to create a combined index on these 2 columns.",
+      "q": 1,
+      "at": "2026-12-09T15:37:23"
+    },
+    {
+      "role": "interviewer",
+      "text": "Got it. When you create that combined index on user ID and created at, does the column order matter, and are there any downsides to adding indexes like that?",
+      "q": 1,
+      "at": "2026-12-09T15:37:23",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "- When creating combined index, order is a matter. Because if we create index with (created_at, user_id) a query with user_id may not met the index but it use full table scan instead.\n\n- The downsides are: Index need more storage to consume, it also affect to INSERT/DELETE/UPDATE query because the index need to be re-updated",
+      "q": 1,
+      "at": "2026-12-09T15:55:45"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, thanks, let's move on to question three. Imagine you're building a multi-tenant web application where an admin needs to revoke a compromised user's access immediately. Would you use server-side sessions or stateless JWTs, and what authorization checks would you still enforce on every request?",
+      "q": 2,
+      "at": "2026-12-09T15:55:45",
+      "action": "next"
+    },
+    {
+      "role": "candidate",
+      "text": "- It depends on initial way that we chose. Both server-side and stateless JWTs work well.\n- In case server-side sessions we just simply mark the access_token is revoked, the user will lose the access immediately\n- In case stateless JWTs, we can save the token ID in redis, when an admin requesting a revoke request we just simply marked it is revoked status in redis and set a TTL for it\n- Authorization checks on every request is the access token is valid, expired or not, revoked or not.",
+      "q": 2,
+      "at": "2026-12-09T16:01:54"
+    },
+    {
+      "role": "interviewer",
+      "text": "Got it. Once you've confirmed the user's token is valid and not revoked, what else do you need to verify when they try to read or update a specific resource in a multi-tenant app?",
+      "q": 2,
+      "at": "2026-12-09T16:01:54",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "- In a multi-tenant app, first we need to get the tenant-id from the request's header, then route the request to correct database, next we will check their permissions on read/update on specific resource to consider allow or reject the request.",
+      "q": 2,
+      "at": "2026-12-09T16:05:54"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, thanks. What if an authenticated user from tenant A simply sends tenant B's ID in that request header—how do you prevent that?",
+      "q": 2,
+      "at": "2026-12-09T16:05:54",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "- We still have user-id parser from JWT or sessions, simply check user is exist in that tenant or not.",
+      "q": 2,
+      "at": "2026-12-09T16:07:43"
+    },
+    {
+      "role": "interviewer",
+      "text": "Got it, thanks, let's move on to question four. Suppose a popular product page uses cache-aside with a fixed five-minute expiration, and database CPU spikes hard every time that key expires. Why is that happening, and how would you change your caching strategy to prevent both these spikes and stale writes?",
+      "q": 3,
+      "at": "2026-12-09T16:07:43",
+      "action": "next"
+    },
+    {
+      "role": "candidate",
+      "text": "- If the CPU spikes hard every time that key expires, may we have a large of requests spam to our database lead to high CPU. To end of this, we should use the write-through or write-back. In this case we will always access data from cache and can avoid spike CPU, if system accept eventually design, should use write-through strategy",
+      "q": 3,
+      "at": "2026-12-09T16:20:53"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, got it. If we stick with cache-aside for this product page, how could you stop hundreds of requests from all hitting the database at once when a hot key or a batch of keys expires?",
+      "q": 3,
+      "at": "2026-12-09T16:20:53",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "If we stick with cache-aside, we should add a queue to handle requests by batch, to reduce load on database, our consumer will handle requests under a suitable amount of requests.",
+      "q": 3,
+      "at": "2026-12-09T16:22:39"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, thanks. And what about when a product gets updated—in what order would you update the database and the cache to avoid serving stale data?",
+      "q": 3,
+      "at": "2026-12-09T16:22:39",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "- The order should be cache update first, then database to avoide stale data",
+      "q": 3,
+      "at": "2026-12-09T16:23:40"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, thanks, let's move on to question five. Two concurrent checkout requests try to reserve the last unit of inventory in a relational database at the same time, and both succeed. How can that happen even inside database transactions, and how would you prevent overselling without hurting throughput?",
+      "q": 4,
+      "at": "2026-12-09T16:23:40",
+      "action": "next"
+    },
+    {
+      "role": "candidate",
+      "text": "- This can happen as read level read-committed. If transaction A and B occur concurrently, they will read the last unit is the same value and checkout success for both\n- I have 2 ways:\n  + We can use SELECT for UPDATE to block another transaction\n  + Use the optimistic lock with a column version, at commit step one of transactions will be failed",
+      "q": 4,
+      "at": "2026-12-09T16:27:31"
+    },
+    {
+      "role": "interviewer",
+      "text": "Got it. In a busy checkout flow, what can cause those locking approaches to hurt throughput, and how would you avoid that?",
+      "q": 4,
+      "at": "2026-12-09T16:27:31",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "(the candidate said nothing / skipped this question)",
+      "q": 4,
+      "at": "2026-12-09T16:33:04"
+    },
+    {
+      "role": "interviewer",
+      "text": "No problem, let's move on to question six. After adding read replicas to take pressure off your primary database, users report that their profile updates disappear when they refresh right after saving. What's causing that, and what are the practical ways to solve it?",
+      "q": 5,
+      "at": "2026-12-09T16:33:04",
+      "action": "next"
+    },
+    {
+      "role": "candidate",
+      "text": "We will have some reasons causing that\n- replicas are not still be synced with primary database, lead to read requests to replicas return old data while user updated their profile.\n- We return cache data in profile API, and we have some mistake in invalidate logic.\n\nTo solve this add configuration to auto sync data between read replicas and primary to avoid stale data. Fix logic invalidate when user update profile (if this is the case)",
+      "q": 5,
+      "at": "2026-12-09T16:39:09"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, got it. If you make the primary wait for replicas to sync on every write, what trade-offs or downsides does that introduce?",
+      "q": 5,
+      "at": "2026-12-09T16:39:09",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "- The trade-off is a slow write requests, but it ensure our user will not see stale data.",
+      "q": 5,
+      "at": "2026-12-09T16:40:23"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, thanks. If you want to keep replication asynchronous so writes stay fast, how could your backend still ensure users see their own profile updates right after saving?",
+      "q": 5,
+      "at": "2026-12-09T16:40:23",
+      "action": "follow_up"
+    },
+    {
+      "role": "candidate",
+      "text": "- If we choose asynchronous to allow writes stay fast, we should add a cache with write-back strategy. Then users still see their own profile updates right after saving",
+      "q": 5,
+      "at": "2026-12-09T16:41:46"
+    },
+    {
+      "role": "interviewer",
+      "text": "Got it, thanks, let's move on to question seven. Suppose you're decoupling order processing from email notifications, inventory updates, and analytics using a message broker. When would you choose a work queue versus an event stream, and how would you handle duplicate or out-of-order deliveries in your consumers?",
+      "q": 6,
+      "at": "2026-12-09T16:41:46",
+      "action": "next"
+    }
+  ],
+  "assessments": {
+    "0": {
+      "note": "Correctly identified duplicate payment risk, proposed an idempotency key header persisted in the payment table, and suggested structured error keys to guide retries. Missed atomic persistence with a unique constraint, returning the stored original response instead of 409 Conflict, and using HTTP 4xx versus 5xx status codes to distinguish non-retryable from retryable failures.",
+      "score": 3
+    },
+    "1": {
+      "note": "Correctly explained N+1 and fixed it with a batched IN query, used EXPLAIN ANALYZE to check for full table scans, recognized composite index column ordering for user_id before created_at, and noted storage and write overhead. Minor gaps: did not mention query logs or traces to count queries per request, nor explicitly state the general equality-before-range B-tree rule.",
+      "score": 4
+    },
+    "2": {
+      "note": "Proposed immediate revocation via server state or a Redis blocklist with TTL and, after prompting, checked resource permissions and verified the authenticated user belongs to the target tenant. Missed comparing server-side session and stateless JWT trade-offs (store lookup, cookie security flags, short lifetimes with refresh rotation, and reintroducing shared state) and initially conflated authentication with authorization.",
+      "score": 2
+    },
+    "3": {
+      "note": "Recognized that concurrent requests hitting the database upon key expiration cause the CPU spike, but missed cache stampede and avalanche mitigations (TTL jitter, single-flight locking, early refresh) and recommended updating the cache before the database instead of updating the database first and deleting the cache key.",
+      "score": 2
+    },
+    "4": {
+      "note": "Correctly explained how Read Committed lets two concurrent transactions read the same last unit and proposed SELECT FOR UPDATE and optimistic locking with a version column. Missed throughput considerations such as keeping transactions short, not holding locks across external calls, and atomic conditional updates after skipping the follow-up.",
+      "score": 3
+    },
+    "5": {
+      "note": "Identified replication lag as the cause of stale reads and recognized that synchronous replication adds write latency. Missed the availability downside of synchronous replication and standard read-after-write solutions (routing a user's post-write reads to the primary or tracking replication positions), instead suggesting a write-back cache.",
+      "score": 2
+    }
+  },
+  "feedback": {
+    "improve": [
+      "Distinguish caching and write strategies accurately: confused write-through with eventual consistency, suggested a write-back cache for read-after-write consistency, and recommended updating the cache before the database.",
+      "Go beyond happy-path mechanics to address failure modes and trade-offs proactively, including concurrent idempotency races, availability impacts of synchronous replication, and lock contention across external calls.",
+      "Separate authentication from authorization clearly and avoid trusting client-supplied headers like tenant-id without anchoring access checks to server-verified identity and resource ownership.",
+      "Work through challenging follow-ups from first principles rather than skipping them outright, as happened on the database locking throughput question."
+    ],
+    "next_steps": [
+      "Drill caching patterns and failure modes: practice explaining cache-aside stampede and avalanche mitigations (TTL jitter, single-flight locks, early refresh), the update-database-then-delete-cache invalidation order, and the exact difference between write-through and write-back.",
+      "Practice articulating architectural trade-offs out loud for sessions vs. JWTs (store lookups, cookie security flags, short lifetimes with refresh rotation, and shared revocation state) and async vs. sync replication (write latency, availability, and read-after-write routing patterns).",
+      "Rehearse end-to-end API and transaction edge cases: trace concurrent payment retries (atomic unique constraint persistence, returning the original stored response, and 4xx vs. 5xx retry semantics) and short inventory transactions that never hold database locks across external network calls."
+    ],
+    "overall": "The candidate shows solid foundational relational database skills—diagnosing N+1 queries, designing composite indexes with column ordering in mind, and explaining Read Committed race conditions with pessimistic and optimistic locking—along with a basic grasp of API idempotency. However, across caching, multi-tenant authentication and authorization, and replication consistency, the answers lacked mid-level production depth and included several risky recommendations such as updating the cache before the database, using a write-back cache for read-after-write consistency, and trusting a client-supplied tenant header before prompting. Skipping the throughput follow-up on database locking also left an important gap in operating concurrent systems under load. Overall, this is a lean no hire for a mid-level backend role today, though focused practice on distributed backend patterns and failure modes could close the gap.",
+    "questions": [
+      {
+        "good": "Identified the duplicate payment risk on retried POST requests and proposed passing an idempotency key in a request header stored alongside the payment record. Also suggested returning a structured error code so the mobile client can distinguish duplicate requests from unexpected server failures.",
+        "missing": "Described a check-then-insert flow without atomic persistence or a unique database constraint, leaving a race window if two retries arrive concurrently. Returning 409 Conflict forces the client to handle a duplicate of an already-succeeded payment as an error instead of returning the stored original response, and the answer did not use standard HTTP 4xx versus 5xx status codes to guide client retry behavior.",
+        "model_answer": "Retrying a non-idempotent POST after a timeout can charge the user twice if the server already processed the first request before the connection dropped. To make retries safe, require the client to send an idempotency key header, enforce uniqueness on that key in the database, and persist the key and payment result atomically inside the same transaction. When a duplicate key arrives, return the original stored response rather than creating a new charge or rejecting it with a conflict error. Pair this with consistent HTTP status codes and error payloads so clients retry timeouts and 5xx server errors with backoff while treating 4xx client errors as non-retryable.",
+        "number": 1,
+        "review_pages": [
+          "concepts/backend/02-apis/rest.md",
+          "concepts/basics/01-internet/http.md"
+        ],
+        "score": 3
+      },
+      {
+        "good": "Clearly explained the N+1 query pattern and how to eliminate it by batching line-item lookups with an IN query, reducing the endpoint to two queries. Correctly used EXPLAIN and ANALYZE to inspect query execution plans, recognized why column order matters in a composite index on user_id and created_at, and noted both storage and write-overhead downsides of adding indexes.",
+        "missing": "Relied on inspecting code rather than checking query logs or distributed traces to count queries per request in production, and slightly inverted the N+1 example by describing one order with 50 items as 51 queries rather than 50 orders producing 51 queries. Did not mention eager loading via a JOIN as an alternative or state the general B-tree rule of placing equality columns before range or sort columns.",
+        "model_answer": "Start by checking query logs, ORM instrumentation, or distributed traces to count how many SQL queries a single request runs, which quickly exposes an N+1 loop, and run EXPLAIN ANALYZE on slow queries to verify whether the planner is doing a full table scan instead of an index scan. Fix an N+1 problem by eager loading related line items with a JOIN or a single batched IN query for all retrieved order IDs rather than querying inside a loop. For a missing index, create a composite B-tree index with equality columns before range or sort columns, such as user_id followed by created_at, so the database can filter and order directly from the index. Balance those faster reads against the extra storage and the write overhead incurred on inserts, updates, and deletes.",
+        "number": 2,
+        "review_pages": [
+          "concepts/backend/01-relational-databases/n-plus-one-problem.md",
+          "concepts/backend/16-scaling-databases/database-indexes.md"
+        ],
+        "score": 4
+      },
+      {
+        "good": "Recognized that immediate revocation requires server-side state and proposed storing revoked JWT IDs in Redis with a TTL. After follow-up prompts, added resource-level permission checks and verified that the authenticated user belongs to the target tenant rather than blindly accepting the tenant header.",
+        "missing": "Did not compare the core trade-offs between server-side sessions (instant revocation and fresh permissions vs. per-request store lookups and HttpOnly, Secure, and SameSite cookie settings) and stateless JWTs (local verification vs. staying valid until expiry unless paired with short lifetimes, refresh-token rotation, or a shared-state blocklist). Initially equated authorization with token validity checks and relied on a client-supplied tenant-id header before being prompted on cross-tenant spoofing.",
+        "model_answer": "Server-side sessions stored in Redis or a database are the most direct choice when immediate revocation is required, because deleting the session cuts off access on the next request and ensures fresh permissions, at the cost of a store lookup per request and proper HttpOnly, Secure, and SameSite cookie configuration. Stateless JWTs avoid a lookup during verification, but they remain valid until expiry unless you combine very short lifetimes with refresh-token rotation or add a Redis revocation check that reintroduces shared state. Beyond verifying authentication, every endpoint must enforce tenant-level and object-level authorization derived from the authenticated user's verified tenant membership rather than trusting a client-supplied tenant header. This prevents an authenticated user in one tenant from reading or modifying another tenant's resources.",
+        "number": 3,
+        "review_pages": [
+          "concepts/backend/03-authentication/authentication-basics.md",
+          "concepts/backend/06-web-security/owasp-top-10-for-backends.md"
+        ],
+        "score": 2
+      },
+      {
+        "good": "Correctly recognized that a burst of concurrent requests hitting the database right after the cache key expires is what causes the CPU spike.",
+        "missing": "Missed standard cache stampede and avalanche mitigations such as randomized TTL jitter, single-flight request coalescing or locking, and early background refresh. Confused write-through with eventual consistency, suggested adding a queue to batch synchronous page reads, and recommended updating the cache before the database on writes—which risks serving uncommitted or stale data—instead of updating the database first and deleting the cache key.",
+        "model_answer": "When a hot key expires, many concurrent requests miss the cache and query the database at once, causing a cache stampede, and synchronized expirations across many keys trigger a cache avalanche. Mitigate these spikes under cache-aside by adding randomized TTL jitter, using single-flight request coalescing or a per-key lock so only one request queries the database while others wait, or refreshing hot keys asynchronously before expiry. To avoid stale data on writes, update the database first and then delete the cache key so the next read repopulates fresh state instead of risking inconsistent cache entries on failed or racing writes. If lookups for nonexistent IDs can also flood the database, add short-lived negative caching to prevent cache penetration.",
+        "number": 4,
+        "review_pages": [
+          "concepts/backend/04-caching/caching-basics.md"
+        ],
+        "score": 2
+      },
+      {
+        "good": "Accurately explained how Read Committed isolation allows two concurrent transactions to both read the remaining inventory as one and oversell. Proposed two sound concurrency controls: pessimistic row locking with SELECT FOR UPDATE and optimistic locking with a version column.",
+        "missing": "Skipped the follow-up on throughput impacts, missing critical production practices such as keeping transactions short and never holding database locks across external network calls like payment gateways. Also did not mention atomic conditional updates or retry handling for optimistic locking and Serializable conflicts.",
+        "model_answer": "Under default Read Committed isolation, two concurrent transactions can both read the remaining stock as one before either commits, causing a lost update that reserves the last unit twice. You can prevent overselling with an atomic conditional update that decrements stock only when quantity is at least one, pessimistic row locking using SELECT FOR UPDATE, optimistic locking with a version column and retries, or Serializable isolation with retry handling. To avoid hurting throughput during busy checkouts, keep transactions short and never hold database locks while waiting on external network calls such as payment providers. Instead, reserve inventory in a brief transaction and finalize or release it after the external call completes.",
+        "number": 5,
+        "review_pages": [
+          "concepts/backend/09-more-about-databases/transactions-and-acid.md"
+        ],
+        "score": 3
+      },
+      {
+        "good": "Correctly identified replication lag between the primary and read replicas as the cause of stale profile reads, and recognized that synchronous replication adds latency to write requests.",
+        "missing": "Missed the availability downside of synchronous replication, where slow or unreachable replicas can block or degrade writes on the primary. Did not propose standard read-after-write solutions for asynchronous replication—such as routing a user's own post-write reads to the primary briefly, reading critical views from the primary, or tracking replication positions—instead suggesting a write-back cache.",
+        "model_answer": "Asynchronous replication introduces replication lag, so a read routed to a replica right after a write to the primary can return stale data and break read-after-write consistency. Synchronous replication avoids stale reads, but it increases write latency and hurts availability whenever a replica is slow or unreachable. Practical fixes that keep writes fast under asynchronous replication include routing a user's own reads to the primary for a short window after a write, serving critical post-write views directly from the primary, or tracking the write's replication position so reads wait for a caught-up replica.",
+        "number": 6,
+        "review_pages": [
+          "concepts/backend/16-scaling-databases/data-replication.md"
+        ],
+        "score": 2
+      }
+    ],
+    "strengths": [
+      "Clear, structured delivery using concise bullet points to separate root causes, fixes, and trade-offs.",
+      "Strong practical grasp of relational SQL performance, accurately applying EXPLAIN/ANALYZE, batched IN queries, composite index column order, and index write and storage overhead.",
+      "Good baseline intuition for core backend failure scenarios, spotting duplicate POST payment risks, Read Committed race conditions, and replication lag without hints.",
+      "Receptive to interviewer follow-ups, adjusting answers directly when probed on index ordering, tenant header spoofing, and synchronous replication latency."
+    ],
+    "verdict": "lean no hire"
+  },
+  "mode": "handbook",
+  "title": "Mid-level backend interview",
+  "company_name": "",
+  "company": "",
+  "job_description": "",
+  "source_url": "",
+  "focus": [],
+  "num_questions": 8,
+  "max_follow_ups": 2,
+  "brain": "agy",
+  "model": "",
+  "voice": "af_heart"
+}
