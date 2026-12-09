@@ -314,8 +314,9 @@ Steps:
    to status: draft so the owner reviews it again: update its rows in the section and track READMEs to match. The
    progress line counts the rows as they are. Never set any page to approved; only the owner does.
 5. Leave diagrams out of this draft (the owner adds them later) and don't run git.
-Read, list and write files with your file tools. Shell commands other than ls, find, cat, head, tail, wc, grep,
-sort and uniq are denied here, and a denied command ends your turn.
+Read, list and write files with your file tools. A shell command runs here only when it is one plain ls, find, cat,
+head, tail, wc, grep, sort or uniq call: pipes, ;, &&, ||, redirects, echo and true are denied, and a denied command
+ends your turn. Run checks one command at a time.
 Only cite reference URLs you actually opened.
 
 When done, reply with only a JSON object: {{"path": "<the page's path>", "summary": "<one sentence>"}}."""

@@ -14,14 +14,29 @@ from pathlib import Path
 BRAINS = ("claude", "agy")
 AGY_MAX_PROMPT = 120_000  # agy takes the prompt as one argument; Linux caps one argument at 128 KiB
 # Headless agy can't ask before running a shell command: one it isn't sure about (a pipe such as
-# `find … | sort`) is denied and the turn ends with an empty reply. When drafting, allow these read-only ones.
-AGY_EDIT_SETTINGS = json.dumps(
-    {"permissions": {"allow": [f"command({c})" for c in ("ls", "find", "cat", "head", "tail", "wc", "grep", "sort", "uniq")]}}
+# `find … | sort`, or `grep … || true; echo`) is denied and the turn ends with an empty reply. When drafting,
+# allow these read-only ones, and resume the conversation a few times when it still trips over one.
+AGY_ALLOWED = ("ls", "find", "cat", "head", "tail", "wc", "grep", "sort", "uniq")
+AGY_EDIT_SETTINGS = json.dumps({"permissions": {"allow": [f"command({c})" for c in AGY_ALLOWED]}})
+AGY_DENIED_RETRIES = 3
+AGY_DENIED_NUDGE = (
+    "Your last shell command was denied, so your turn stopped. Here a command runs only when it is one plain "
+    f"{', '.join(AGY_ALLOWED)} call: no pipes, ;, &&, ||, redirects, echo or true. Prefer your file tools for "
+    "reading and searching. Carry on from where you stopped without redoing finished work, then give the final reply "
+    "the task asked for."
 )
 
 
 class BrainError(RuntimeError):
     pass
+
+
+class Denied(BrainError):
+    """agy stopped at a tool headless mode can't approve; session is the conversation to resume."""
+
+    def __init__(self, message: str, session: str | None):
+        super().__init__(message)
+        self.session = session
 
 
 @dataclass
@@ -65,6 +80,7 @@ def ask(
     schema: dict | None = None,
     tools: str = "none",
     timeout: int = 300,
+    _denied_retries: int = AGY_DENIED_RETRIES,
 ) -> Reply:
     """One turn. tools: "none" (a plain conversation), "web" (may fetch and search the web), or "edit" (may
     read and write files in cwd, and use the web; used only to draft handbook pages)."""
@@ -81,7 +97,24 @@ def ask(
         proc = subprocess.run(cmd, input=stdin, capture_output=True, text=True, cwd=cwd, timeout=timeout, check=False)
     except subprocess.TimeoutExpired as e:
         raise BrainError(f"{brain} did not answer within {timeout} s") from e
-    text, session_id = (_claude_result if brain == "claude" else _agy_result)(proc)
+    try:
+        text, session_id = (_claude_result if brain == "claude" else _agy_result)(proc)
+    except Denied as e:
+        # While drafting, a denied command shouldn't throw away the work done so far: resume the same
+        # conversation and tell agy which commands it may run.
+        if tools != "edit" or not e.session or _denied_retries <= 0:
+            raise
+        return ask(
+            brain,
+            AGY_DENIED_NUDGE,
+            cwd=cwd,
+            model=model,
+            session=e.session,
+            schema=schema,
+            tools=tools,
+            timeout=timeout,
+            _denied_retries=_denied_retries - 1,
+        )
     data = None
     if schema is not None:
         data = parse_json(text) if not isinstance(text, dict) else text
@@ -153,5 +186,8 @@ def _agy_result(proc: subprocess.CompletedProcess) -> tuple[str, str | None]:
     if not (d.get("response") or "").strip() and d.get("denied_actions"):
         # It stopped at a tool it wasn't allowed to use; its explanation is on stderr.
         denied = ", ".join(a.get("display_name") or a.get("action", "?") for a in d["denied_actions"])
-        raise BrainError(f"agy stopped: it needed a tool headless mode can't approve ({denied}). {proc.stderr.strip()}"[:500])
+        raise Denied(
+            f"agy stopped: it needed a tool headless mode can't approve ({denied}). {proc.stderr.strip()}"[:500],
+            d.get("conversation_id") or None,
+        )
     return d.get("response") or "", d.get("conversation_id") or None
