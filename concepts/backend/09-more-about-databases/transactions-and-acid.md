@@ -235,6 +235,7 @@ Every query inside `fn` must use `txCtx`, the context that carries the transacti
 - [REST](../02-apis/rest.md): idempotency keys at the HTTP level, so a client can retry a `POST` safely.
 - [CI/CD basics](../08-ci-cd/ci-cd-basics.md): zero-downtime expand-and-contract migrations, `lock_timeout` and avoiding DDL locks that block live transactions.
 - [Message brokers: queues and event streams](../12-message-brokers/message-brokers-queues-and-event-streams.md): at-least-once delivery, idempotent consumers and the outbox relay.
+- [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): why local ACID transactions don't cross service databases, and how sagas and compensating actions replace them.
 - [SQL vs NoSQL: when to use which](../17-nosql-databases/sql-vs-nosql.md): what transactions look like in MongoDB, DynamoDB and Cassandra, and when that matters.
 - [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): keeping data that changes together in one item when transactions are limited.
 - ORMs (this section, not written yet): how ORMs open transactions for you and map nested transactions to savepoints.

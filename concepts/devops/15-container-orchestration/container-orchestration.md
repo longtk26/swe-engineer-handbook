@@ -193,6 +193,7 @@ These habits work on every orchestrator (most come from the twelve-factor app me
 - [Hosting](../../basics/01-internet/hosting.md): where orchestration sits among the ways to run an app.
 - [CI/CD basics](../../backend/08-ci-cd/ci-cd-basics.md): building immutable images, running migrations and deploying them safely to the cluster.
 - GitOps (section 18, not written yet): keeping the desired state in Git and syncing it to the cluster.
+- [Monoliths, SOA and microservices](../../backend/13-architectural-patterns/monoliths-soa-and-microservices.md): when splitting a monolith into independent services justifies the operational overhead of an orchestrator.
 - Service mesh (Backend 13, not written yet): traffic, retries and encryption between services in a cluster.
 - Twelve-factor apps (Backend 13, not written yet): app habits that suit orchestrators.
 - Serverless (Backend 13, not written yet): the next step up, where the platform also hides the containers.

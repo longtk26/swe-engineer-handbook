@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 6 approved · 9 draft · 0 needs-rewrite · 36 not-started (51 pages)
+**Progress:** 6 approved · 10 draft · 0 needs-rewrite · 35 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -30,7 +30,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 10 | Testing | 3 | Unit, integration and functional tests |
 | 11 | Containers | 0 | Containers and container orchestration: covered in the DevOps track |
 | 12 | [Message Brokers](12-message-brokers/) | 2 | Queues and event streams: Kafka and RabbitMQ |
-| 13 | Architectural Patterns | 4 | Monoliths, microservices, serverless and more |
+| 13 | [Architectural Patterns](13-architectural-patterns/) | 4 | Monoliths, microservices, serverless and more |
 | 14 | Search Engines | 1 | Full-text search with Elasticsearch and Solr |
 | 15 | Real-Time Data | 1 | Polling, server-sent events and WebSockets |
 | 16 | [Scaling Databases](16-scaling-databases/) | 4 | Indexes, replication, sharding and the CAP theorem |
@@ -152,7 +152,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Monoliths, SOA and microservices | Architectural Patterns | Architectural Patterns, Monolith, SOA, Microservices | ⬜ not-started |
+| [Monoliths, SOA and microservices](13-architectural-patterns/monoliths-soa-and-microservices.md) | Architectural Patterns | Architectural Patterns, Monolith, SOA, Microservices | 📝 draft |
 | Serverless | Architectural Patterns | | ⬜ not-started |
 | Service mesh | Architectural Patterns | | ⬜ not-started |
 | Twelve-factor apps | Architectural Patterns | Twelve Factor Apps | ⬜ not-started |

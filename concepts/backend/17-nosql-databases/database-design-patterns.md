@@ -460,6 +460,7 @@ The customer's name is copied in. If a customer renames themselves, decide wheth
 - [The N+1 problem](../01-relational-databases/n-plus-one-problem.md): the cost of fetching related data one item at a time, in SQL or in a document store.
 - [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): what a transaction guarantees, and why NoSQL designs keep changes inside one item.
 - [Message brokers: queues and event streams](../12-message-brokers/message-brokers-queues-and-event-streams.md): the transactional outbox and event-driven read models.
+- [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): CQRS read models, transactional outbox and avoiding cross-service joins when each service owns its data.
 - Normalisation (section 09, not written yet): the normal forms behind the relational default.
 - Types of NoSQL databases (this section, not written yet): each NoSQL family in more depth.
 - [Database indexes](../16-scaling-databases/database-indexes.md): how B-trees, composite, covering, partial and GIN indexes work underneath.

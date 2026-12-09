@@ -228,7 +228,7 @@ The counter update alone isn't idempotent; the `processed_events` insert in the 
 - [Caching basics](../04-caching/caching-basics.md): event-driven cache invalidation and avoiding dual-write races between a database and a cache.
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): propagating trace context in message headers and monitoring consumer lag and dead-letter queues.
 - [Throttling and rate limiting](../18-building-for-scale/throttling-and-rate-limiting.md): capping API and producer request rates alongside queue-based load levelling.
-- Monoliths, SOA and microservices (section 13, not written yet): where services talk through events instead of direct calls.
+- [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): where services talk through events instead of direct calls, and why sagas rely on outboxes and idempotent consumers.
 - Backpressure and load shifting (section 18, not written yet): what to do when consumers fall behind.
 
 ## References

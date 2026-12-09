@@ -29,4 +29,4 @@ Suggested reading order: message brokers: queues and event streams → Kafka and
 
 ## After this section
 
-- 13 Architectural Patterns (not written yet): monoliths, microservices and the event-driven designs that brokers make possible.
+- [13 Architectural Patterns](../13-architectural-patterns/): monoliths, microservices and the event-driven designs that brokers make possible.

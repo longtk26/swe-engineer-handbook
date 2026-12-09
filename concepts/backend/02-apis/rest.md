@@ -286,6 +286,7 @@ func (r *DatasetRouter) Register(engine *gin.Engine) {
 - [CI/CD basics](../08-ci-cd/ci-cd-basics.md): backward-compatible API changes, expand-and-contract rollouts and automated integration tests in deployment pipelines.
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): recording RED metrics, structured request logs and W3C trace headers on API endpoints.
 - [Throttling and rate limiting](../18-building-for-scale/throttling-and-rate-limiting.md): rate-limiting algorithms, distributed enforcement, `429` / `Retry-After` / `RateLimit` headers and preventing retry storms.
+- [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): backward-compatible API contracts, versioning and API gateways between services.
 - GraphQL, gRPC and API styles compared (this section, not written yet): the alternatives in depth.
 - OpenAPI specifications (this section, not written yet): describing a REST API in a machine-readable file.
 - [Authentication basics: passwords, sessions and tokens](../03-authentication/authentication-basics.md): sessions, cookie flags, bearer tokens and `Authorization` headers.
