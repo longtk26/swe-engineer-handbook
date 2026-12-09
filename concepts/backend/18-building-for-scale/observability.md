@@ -310,6 +310,7 @@ Suppose an alert fires: *p99 latency on `POST /api/v1/orders` jumped from 150 ms
 - [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): why splitting a monolith into services makes distributed tracing, centralized logging and per-service metrics mandatory.
 - [The N+1 problem](../01-relational-databases/n-plus-one-problem.md): a classic performance bug that shows up clearly as a waterfall of repeated database spans in a distributed trace.
 - [Database indexes](../16-scaling-databases/database-indexes.md): diagnosing and fixing missing indexes when a distributed trace points to a slow SQL span.
+- [Data replication](../16-scaling-databases/data-replication.md): monitoring replication lag, standby health and inactive replication slots before they cause stale reads or outages.
 - [Caching basics](../04-caching/caching-basics.md): measuring cache hit ratio, eviction rate, miss latency and fallback spikes to tell whether a cache is helping.
 - [Throttling and rate limiting](throttling-and-rate-limiting.md): capping request rates, tracking `429` spikes and saturation metrics, and choosing when to shed load.
 - Building for scale (this section, not written yet): scaling strategies that rely on observability to find real bottlenecks.

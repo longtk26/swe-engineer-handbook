@@ -269,7 +269,8 @@ Before dropping any row with `idx_scan = 0`: confirm stats weren't reset recentl
 - [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): indexing foreign keys, soft deletes with partial indexes, `jsonb` GIN indexes, keyset pagination and secondary indexes in NoSQL stores.
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): spotting missing indexes in production as long SQL spans in distributed traces.
 - Profiling database performance (section 09, not written yet): finding slow queries across a workload with slow query logs and `pg_stat_statements`.
-- Data replication and Sharding (this section, not written yet): scaling reads and writes once indexing on one server isn't enough.
+- [Data replication](data-replication.md): scaling read traffic and adding failover once indexing on one server isn't enough.
+- Sharding (this section, not written yet): splitting writes and storage horizontally across servers once one primary hits its limit.
 - Search engines: Elasticsearch and Solr (section 14, not written yet): inverted indexes built specifically for full-text search at scale.
 
 ## References

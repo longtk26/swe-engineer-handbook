@@ -238,6 +238,7 @@ Every query inside `fn` must use `txCtx`, the context that carries the transacti
 - [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): why local ACID transactions don't cross service databases, and how sagas and compensating actions replace them.
 - [SQL vs NoSQL: when to use which](../17-nosql-databases/sql-vs-nosql.md): what transactions look like in MongoDB, DynamoDB and Cassandra, and when that matters.
 - [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): keeping data that changes together in one item when transactions are limited.
+- [Data replication](../16-scaling-databases/data-replication.md): extending durability past one disk with replicas, and how sync vs async replication trades write latency for data safety.
 - ORMs (this section, not written yet): how ORMs open transactions for you and map nested transactions to savepoints.
 - Database failure modes (this section, not written yet): what happens to transactions when a database or replica fails.
 - The CAP theorem (section 16, not written yet): a different meaning of "consistency".

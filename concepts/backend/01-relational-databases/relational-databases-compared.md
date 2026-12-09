@@ -267,7 +267,7 @@ To read plans yourself, use `EXPLAIN ANALYZE` in PostgreSQL and MySQL, and `DBMS
 - [The N+1 problem](n-plus-one-problem.md): what the planner can't fix, because the application sends too many queries.
 - [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): what a transaction guarantees, independent of the engine, and how to write safely under concurrency.
 - [Database indexes](../16-scaling-databases/database-indexes.md): B-trees, composite column order, covering and partial indexes, write costs and query plans.
-- Data replication (section 16, not written yet): copying data to other servers.
+- [Data replication](../16-scaling-databases/data-replication.md): copying data to other servers, sync vs async trade-offs, replication lag and failover.
 - [SQL vs NoSQL: when to use which](../17-nosql-databases/sql-vs-nosql.md): when a non-relational database fits better.
 
 ## References

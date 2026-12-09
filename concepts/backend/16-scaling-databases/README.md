@@ -19,7 +19,7 @@ Grouped as on the roadmap.
 | Concept | Status | In one line |
 |---|---|---|
 | [Database indexes](database-indexes.md) | 📝 draft | How B-trees and specialized indexes speed up reads, slow down writes, and guide query plans |
-| Data replication | ⬜ not-started | Copying changes from a primary to read replicas, replication lag and failover |
+| [Data replication](data-replication.md) | 📝 draft | Copying changes from a primary to read replicas, sync vs async, lag, read-after-write consistency and failover |
 | Sharding | ⬜ not-started | Splitting a database horizontally across servers by shard key, and the trade-offs |
 | The CAP theorem | ⬜ not-started | Consistency vs availability during a network partition, and what it means in practice |
 
