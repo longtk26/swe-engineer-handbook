@@ -296,7 +296,7 @@ Without `nodelay`, NGINX queues burst requests and releases them at a strict `10
 - [Observability: instrumentation, monitoring and telemetry](observability.md): monitoring `429` rates, saturation metrics and per-tenant spikes to tune limits and alert on abuse.
 - [Message brokers: queues and event streams](../12-message-brokers/message-brokers-queues-and-event-streams.md): absorbing traffic bursts with queues so producers don't overwhelm downstream workers.
 - Backpressure and load shifting (this section, not written yet): reacting to downstream saturation by slowing producers or shedding excess work.
-- Circuit breakers (this section, not written yet): failing fast when a downstream dependency is already unhealthy so timeouts don't cascade.
+- [Circuit breakers](circuit-breakers.md): failing fast when a downstream dependency is already unhealthy, paired with timeouts, backoff retries and bulkheads.
 - Graceful degradation (this section, not written yet): serving reduced functionality instead of failing completely under heavy load.
 - [Caching basics](../04-caching/caching-basics.md): protecting the database during a cache outage or avalanche, plus shared patterns like TTLs, jitter and fail-open timeouts.
 - Server-side caching: Redis and Memcached (section 04, not written yet): Redis data structures, atomic Lua scripts and memory management.

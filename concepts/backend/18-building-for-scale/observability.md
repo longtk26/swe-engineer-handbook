@@ -314,7 +314,8 @@ Suppose an alert fires: *p99 latency on `POST /api/v1/orders` jumped from 150 ms
 - [Caching basics](../04-caching/caching-basics.md): measuring cache hit ratio, eviction rate, miss latency and fallback spikes to tell whether a cache is helping.
 - [Throttling and rate limiting](throttling-and-rate-limiting.md): capping request rates, tracking `429` spikes and saturation metrics, and choosing when to shed load.
 - Building for scale (this section, not written yet): scaling strategies that rely on observability to find real bottlenecks.
-- Circuit breakers, Graceful degradation and Backpressure and load shifting (this section, not written yet): resilience patterns whose triggers and health are driven by metrics and alerts.
+- [Circuit breakers](circuit-breakers.md): tracking breaker state gauges, state transitions, short-circuited calls and tail latency to tune timeouts and catch open circuits.
+- Graceful degradation and Backpressure and load shifting (this section, not written yet): resilience patterns whose triggers and health are driven by metrics and alerts.
 - Profiling database performance (section 09, not written yet): digging into slow queries once a trace points at the database.
 - Infrastructure monitoring, Log management and Observability tools compared (DevOps track, sections 13, 14 and 16, not written yet): comparing Prometheus, Grafana, Jaeger, Loki, Elastic Stack, Datadog and OpenTelemetry deployments.
 - LLM Observability (AI track, section 13, not written yet): tracing prompts, token cost and model latency in AI-powered services.

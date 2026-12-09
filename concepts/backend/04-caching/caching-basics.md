@@ -309,8 +309,9 @@ Include a **schema version**, **tenant/scope**, **entity**, and **ID** in every 
 - [SQL vs NoSQL: when to use which](../17-nosql-databases/sql-vs-nosql.md): using an in-memory key-value store alongside a relational primary database, and how caching compares with read replicas.
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): tracking cache hit ratio, eviction rate, miss latency and fallback spikes in metrics and traces.
 - [Throttling and rate limiting](../18-building-for-scale/throttling-and-rate-limiting.md): protecting the database during a cache outage or avalanche, plus shared patterns like TTLs, jitter and fail-open timeouts.
-- Circuit breakers and Graceful degradation (section 18, not written yet): failing fast when a cache slows down and serving reduced responses under overload.
 - [Data replication](../16-scaling-databases/data-replication.md): how asynchronous read replicas cause stale-read bugs when combined with caching.
+- [Circuit breakers](../18-building-for-scale/circuit-breakers.md): failing fast when a cache slows down, paired with short timeouts and bounded fallback concurrency.
+- Graceful degradation (section 18, not written yet): serving reduced responses under overload or dependency failure.
 
 ## References
 

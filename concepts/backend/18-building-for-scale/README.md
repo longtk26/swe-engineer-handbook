@@ -28,7 +28,7 @@ Grouped as on the roadmap.
 | Graceful degradation | ⬜ not-started | Serving reduced functionality instead of failing completely when a dependency breaks |
 | [Throttling and rate limiting](throttling-and-rate-limiting.md) | 📝 draft | Capping request rates per client or tenant to protect shared capacity |
 | Backpressure and load shifting | ⬜ not-started | Slowing producers or shedding excess work when consumers fall behind |
-| Circuit breakers | ⬜ not-started | Stopping calls to a failing dependency fast so timeouts don't cascade |
+| [Circuit breakers](circuit-breakers.md) | 📝 draft | Stopping calls to a failing dependency fast with timeouts, backoff retries and fail-fast state transitions |
 
 Suggested reading order: building for scale → observability → graceful degradation → throttling and rate limiting → backpressure and load shifting → circuit breakers.
 

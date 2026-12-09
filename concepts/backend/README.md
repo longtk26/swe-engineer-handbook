@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 6 approved · 11 draft · 0 needs-rewrite · 34 not-started (51 pages)
+**Progress:** 6 approved · 12 draft · 0 needs-rewrite · 33 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -196,7 +196,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Graceful degradation | Mitigation Strategies | | ⬜ not-started |
 | [Throttling and rate limiting](18-building-for-scale/throttling-and-rate-limiting.md) | Mitigation Strategies | Throttling | 📝 draft |
 | Backpressure and load shifting | Mitigation Strategies | Backpressure, Loadshifting | ⬜ not-started |
-| Circuit breakers | Mitigation Strategies | Circuit Breaker | ⬜ not-started |
+| [Circuit breakers](18-building-for-scale/circuit-breakers.md) | Mitigation Strategies | Circuit Breaker | 📝 draft |
 
 ## Notes
 
