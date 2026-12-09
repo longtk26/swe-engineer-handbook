@@ -157,7 +157,19 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.get("/")
     def index():
-        return FileResponse(STATIC / "index.html")
+        return FileResponse(STATIC / "index.html", headers=NO_CACHE)
 
-    app.mount("/static", StaticFiles(directory=STATIC), name="static")
+    app.mount("/static", _FreshStatic(directory=STATIC), name="static")
     return app
+
+
+# The page and its JS/CSS change while you work on the app: make the browser check for a newer copy on
+# every load (a cheap 304 when nothing changed) instead of reusing a stale one.
+NO_CACHE = {"Cache-Control": "no-cache"}
+
+
+class _FreshStatic(StaticFiles):
+    def file_response(self, *args, **kwargs):
+        response = super().file_response(*args, **kwargs)
+        response.headers.update(NO_CACHE)
+        return response

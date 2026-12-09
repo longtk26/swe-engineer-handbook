@@ -33,7 +33,8 @@ async function api(path, opts = {}) {
 }
 const post = (path, body) => api(path, { method: "POST", body: body instanceof Blob ? body : JSON.stringify(body || {}) });
 
-function render(...nodes) { $app.replaceChildren(...nodes); }
+// Like h(): arrays (from .map) are flattened and null/false skipped; replaceChildren would stringify them.
+function render(...nodes) { $app.replaceChildren(...nodes.flat().filter((n) => n != null && n !== false)); }
 function chip(text, cls) { return h("span", { class: `chip ${cls || text}` }, text); }
 function stopPolling() { clearTimeout(pollTimer); pollTimer = null; }
 function poll(fn, ms = 2000) { stopPolling(); pollTimer = setTimeout(fn, ms); }
