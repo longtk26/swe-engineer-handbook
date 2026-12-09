@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 6 approved · 8 draft · 0 needs-rewrite · 37 not-started (51 pages)
+**Progress:** 6 approved · 9 draft · 0 needs-rewrite · 36 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -25,7 +25,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 05 | Web Servers | 2 | Nginx, Apache, Caddy and what a web server does |
 | 06 | [Web Security](06-web-security/) | 4 | Password hashing, OWASP risks, HTTPS and server hardening |
 | 07 | AI in Development | 0 | AI for coding and AI-powered features: covered in the AI track |
-| 08 | CI/CD | 1 | Building, testing and deploying automatically |
+| 08 | [CI/CD](08-ci-cd/) | 1 | Building, testing and deploying automatically |
 | 09 | [More about Databases](09-more-about-databases/) | 5 | ORMs, transactions, normalisation, failures and profiling |
 | 10 | Testing | 3 | Unit, integration and functional tests |
 | 11 | Containers | 0 | Containers and container orchestration: covered in the DevOps track |
@@ -114,7 +114,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| CI/CD basics | CI / CD | | ⬜ not-started |
+| [CI/CD basics](08-ci-cd/ci-cd-basics.md) | CI / CD | | 📝 draft |
 
 ### 09 More about Databases
 

@@ -328,6 +328,7 @@ When designing an endpoint or reviewing a pull request:
 - [OAuth and OpenID Connect](../03-authentication/oauth-and-openid-connect.md): delegated authorization, token validation, and why scopes alone don't replace object-level checks.
 - [REST](../02-apis/rest.md): status codes, consistent error bodies without internal leaks, rate limiting, and keeping database models separate from API responses.
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): structured logging, scrubbing secrets and PII, and alerting on anomalies.
+- [CI/CD basics](../08-ci-cd/ci-cd-basics.md): hardening build and deploy pipelines with OIDC, pinned dependencies, protected environments and supply chain checks (A03).
 - [Throttling and rate limiting](../18-building-for-scale/throttling-and-rate-limiting.md): protecting login, OTP and expensive endpoints from brute force, credential stuffing and resource exhaustion.
 - Hashing passwords (this section, not written yet): how Argon2id, scrypt and bcrypt work inside, salts and work factors.
 - HTTPS and TLS (this section, not written yet): encrypting traffic in transit and verifying server identity.

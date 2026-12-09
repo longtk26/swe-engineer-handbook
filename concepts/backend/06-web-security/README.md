@@ -37,5 +37,5 @@ Suggested reading order: hashing passwords → OWASP Top 10 for backends → HTT
 
 ## After this section
 
-- 08 CI/CD (not written yet): automating builds, tests, security scans and deployments.
+- [08 CI/CD](../08-ci-cd/): automating builds, tests, security scans and deployments.
 - [09 More about Databases](../09-more-about-databases/): transactions, isolation and keeping data consistent under concurrent writes.

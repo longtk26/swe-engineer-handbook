@@ -191,7 +191,7 @@ These habits work on every orchestrator (most come from the twelve-factor app me
 - [Kubernetes basics](kubernetes-basics.md): how the most common orchestrator implements these ideas.
 - Containers (section 04, not written yet): what a container is and how images are built.
 - [Hosting](../../basics/01-internet/hosting.md): where orchestration sits among the ways to run an app.
-- CI/CD basics (Backend 08, not written yet): building images and deploying them to the cluster.
+- [CI/CD basics](../../backend/08-ci-cd/ci-cd-basics.md): building immutable images, running migrations and deploying them safely to the cluster.
 - GitOps (section 18, not written yet): keeping the desired state in Git and syncing it to the cluster.
 - Service mesh (Backend 13, not written yet): traffic, retries and encryption between services in a cluster.
 - Twelve-factor apps (Backend 13, not written yet): app habits that suit orchestrators.
