@@ -77,5 +77,5 @@ concepts/
 - Basics: Internet is approved. Version control is left out of the handbook (owner's decision, 2026-12-04).
 - AI track: the index lists all 17 sections; section 01 How LLMs Work is approved. Sections 02 to 17 follow, one per review round.
 - Frontend (41 pages, 19 sections) and Backend (51 pages, 18 sections) are indexed. Backend: section 01 Relational Databases is approved. The roadmap's Frontend Basics and Backend Languages blocks, the general Relational Databases/SQL page and Migrations are left out (owner's decision, 2026-12-04).
-- DSA (45 pages, 19 sections, 150 problems) is indexed (2026-12-10). Section 01 Foundations comes first.
+- DSA (45 pages, 19 sections, 150 problems) is indexed (2026-12-10). Section 01 Foundations is drafted.
 - DevOps (33 pages, 20 sections) is indexed. Containers and container orchestration moved there from Backend, and Kubernetes basics got its own page (owner's decision, 2026-12-07). Section 15 Container Orchestration is the first one written.

@@ -13,7 +13,7 @@ Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) road
 | [Frontend](concepts/frontend/) | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Indexed; no section written yet |
 | [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: section 01 approved; sections 02, 03, 04, 06, 09, 12, 16, 17 and 18 started |
 | [DevOps](concepts/devops/) | [roadmap.sh/devops](https://roadmap.sh/devops) | In progress: section 15 approved |
-| [DSA](concepts/dsa/) | [neetcode.io/roadmap](https://neetcode.io/roadmap) | Indexed; no section written yet |
+| [DSA](concepts/dsa/) | [neetcode.io/roadmap](https://neetcode.io/roadmap) | In progress: section 01 drafted; section 02 problems ready to run |
 
 ## How to read it
 

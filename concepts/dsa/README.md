@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 0 draft · 0 needs-rewrite · 45 not-started (45 pages)
+**Progress:** 0 approved · 5 draft · 0 needs-rewrite · 40 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -46,11 +46,11 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Big-O: time and space complexity | Foundations | Big-O, Big-Theta, amortised cost, space complexity | ⬜ not-started |
-| Recursion and the call stack | Foundations | Base case, recursive case, call stack, stack overflow, memoisation | ⬜ not-started |
-| Sorting algorithms | Foundations | Merge sort, quicksort, counting sort, stable sort, built-in sort with a key | ⬜ not-started |
-| Python and TypeScript for coding interviews | Foundations | Lists, dicts, sets, deque, heapq, Counter, bisect; arrays, Map, Set and what TypeScript lacks | ⬜ not-started |
-| Solving a problem out loud | Foundations | Restate, clarify, examples, brute force, optimise, code, test, complexity | ⬜ not-started |
+| [Big-O: time and space complexity](01-foundations/big-o-time-and-space-complexity.md) | Foundations | Big-O, reading cost from code, amortised cost, average vs worst case, space complexity, constraints | 📝 draft |
+| [Recursion and the call stack](01-foundations/recursion-and-the-call-stack.md) | Foundations | Base case, recursive case, call stack, stack overflow, memoisation | 📝 draft |
+| [Sorting algorithms](01-foundations/sorting-algorithms.md) | Foundations | Merge sort, quicksort, counting sort, stable sort, built-in sort with a key | 📝 draft |
+| [Python and TypeScript for coding interviews](01-foundations/python-and-typescript-for-coding-interviews.md) | Foundations | Lists, dicts, sets, deque, heapq, Counter, bisect; arrays, Map, Set and what TypeScript lacks | 📝 draft |
+| [Solving a problem out loud](01-foundations/solving-a-problem-out-loud.md) | Foundations | Restate, clarify, examples, brute force, optimise, code, test, complexity | 📝 draft |
 
 ### 02 Arrays & Hashing
 
