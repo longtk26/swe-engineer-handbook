@@ -132,12 +132,12 @@ A new mode in the interview app (`make interview`, [F07](F07-interview-practice.
 
 **Set up.** Choose:
 
-- **Problem source:** *A topic I've studied* (an unsolved problem from sections with at least one solved problem), *Unseen* (a problem outside the NeetCode 150 at the same level, closest to a real interview), or *A specific problem*.
+- **Problem source:** *A topic I've studied* (an unsolved problem with tests, from a section with at least one solved problem; until anything is solved, from a section whose pages are written), *Unseen* (a problem outside the NeetCode 150 at the same level, closest to a real interview), or *A specific problem* (any of the 150; one without a folder in `practice/dsa/` gets a brief and tests written by the interviewer, like an unseen one).
 - **Language:** Python or TypeScript.
 - **Level** (easy, medium or hard) and **length** (45 minutes by default).
 - **Hints:** allowed (they lower the score, as in a real interview) or off.
 
-**Plan.** The interviewer prepares a private brief. When the problem has a folder in `practice/dsa/`, the brief uses its `problem.md` and `tests.json`. Otherwise the interviewer writes one: the problem in its own words with examples, a function signature, 10 to 15 test cases, a reference solution, the expected complexity, two follow-up variants and a rubric. Before the interview starts, the app runs the reference solution against the test cases. If they disagree, it asks for a new brief, so you are never graded against wrong tests.
+**Plan.** The interviewer prepares a private brief. When the problem has a folder in `practice/dsa/`, the brief uses its `problem.md` and `tests.json`. Otherwise the interviewer writes one: the problem in its own words with examples, a function signature, 10 to 15 test cases, a reference solution, the expected complexity, two follow-up variants and a rubric. Before the interview starts, the app runs the reference solution against every test case. If they disagree, it sends the failing cases back and asks for a fixed brief, up to two times, so you are never graded against wrong tests. The page never receives the brief, and the plan page doesn't name the problem: you see it when you start, as in a real interview.
 
 **The interview.** The page has the problem on the left, a code editor in the middle, and the run output and transcript below. A timer shows the phase you are in. The phases follow a real coding interview:
 
@@ -152,11 +152,19 @@ A new mode in the interview app (`make interview`, [F07](F07-interview-practice.
 
 How it behaves:
 
-- **Talk and code at the same time.** The mic can stay on while you type. What you say is transcribed in the background. Each time the interviewer replies, it also gets the current code, the last run result and the time used. Your think-aloud counts towards the communication score even when the interviewer stays quiet.
+- **Talk and code at the same time.** The mic stays on while you type. What you say is transcribed in the background and reaches the interviewer, with your code, the last run and the time used, at each turn:
+  - when you press **Send** (`Ctrl`+`Enter`);
+  - when you pause for about two seconds, outside the Code and Test phases (you can turn this off);
+  - after each **Run**;
+  - on a routine look at your screen every three minutes while you code or test, if something changed;
+  - after 90 seconds with no speech and no typing, so it can check in;
+  - when a phase runs a minute over its time, or the interview runs over.
+
+  Your think-aloud counts towards the communication score even when the interviewer stays quiet.
 - **The interviewer can stay silent.** Besides the F07 actions (follow up, clarify, next, end), it can just *listen*, give a *hint*, or move you to the next *phase*. It speaks up on its own only after a long silence, when you're far off track for several minutes, or for a time check, as real interviewers do.
 - **Hints come in steps:** a question first ("what does the brute force spend its time on?"), then a nudge towards the data structure, then the approach. Each hint is recorded.
-- **Run executes your code locally** through the same `runner.py`, with a time limit (5 seconds), a memory limit, and no network where the system allows it. The interviewer never runs code; the app does.
-- **The editor works like a plain interview pad:** syntax colouring and indentation, but no autocomplete and no AI help, as in most real coding interviews.
+- **Run executes your code locally** through the same `runner.py` (`check`), with a time limit (5 seconds), a memory limit, and no network where the system allows it. **Run examples** (`Ctrl`+`Shift`+`Enter`) checks the problem's examples; **Run my input** runs a JSON list of arguments you type and shows what comes back. The hidden cases run once, on your final code, when the interview ends. The interviewer never runs code; the app does.
+- **The editor works like a plain interview pad:** syntax colouring, line numbers and indentation keys (Enter keeps the indent and adds a level after `:` or an opening bracket, Tab and Shift+Tab indent and dedent the selected lines), but no autocomplete and no AI help, as in most real coding interviews. Your code is saved every few seconds, so a reload keeps it.
 
 **Debrief.** You get the F07 verdict scale and, on top:
 
@@ -168,7 +176,7 @@ How it behaves:
 
 **Explain drill.** A short mode for practising the explanation alone, without coding. You hear a problem, get one minute to think, then two minutes to explain your approach and its complexity out loud. The interviewer asks one or two follow-ups, scores the explanation and reads the "say it like this" version back. Use solved problems to keep them fresh, and unseen ones to practise spotting the pattern.
 
-**Saved sessions** go to `interviews/<yyyy-mm-dd>-coding-<problem>/`, like F07: `inputs.md`, `plan.md` (the brief, written only after the interview so the page never shows it early), `transcript.md`, `solution.py` or `solution.ts` (your final code), `runs.md`, `feedback.md` and `session.json`.
+**Saved sessions** go to `interviews/<yyyy-mm-dd>-coding-<problem>/` (`coding-unseen-<level>` for an unseen problem), like F07: `inputs.md` (the setup and the problem), `plan.md` (the brief, written only after the interview so the page never shows it early), `transcript.md` (with the time and phase of each line), `solution.py` or `solution.ts` (your final code), `runs.md`, `feedback.md` and `session.json`. An unseen problem also keeps the `tests.json` the interviewer wrote.
 
 ## Rules
 
@@ -188,7 +196,7 @@ Each step is one review round.
 1. ~~**Index the track**~~ (done 2026-12-10): `concepts/dsa/README.md` with the 19 sections and 45 planned pages; a section README with its problems table for each (150 problems, 78 core); the DSA row in the root README and in [F01](F01-handbook-structure.md); the `dsa` commit scope, layout row and writing rule in `CLAUDE.md`.
 2. ~~**Build the runner**~~ (done 2026-12-10): `practice/dsa/` with `runner.py`, the harnesses and adapters for both languages, `make dsa`, `make dsa-section` and `make dsa-review`, and the nine section 02 problem folders, their tests checked against reference solutions in both languages that are kept out of the repository.
 3. **Write the pages**, one section per round: 01 Foundations first, then 02 Arrays & Hashing and 03 Two Pointers (all three drafted 2026-12-10), and so on. Problem folders for each section are added with its pages.
-4. **Coding interview mode** in `apps/interview`: the editor, Run through `runner.py`, phases and timer, hints, the four-skill debrief.
+4. ~~**Coding interview mode**~~ (done 2026-12-10): the *Coding interview* tab in `apps/interview` (`coding.py`, `coding_prompts.py`, `dsa.py`, `coding_views.py`): the checked brief, the editor, Run through `runner.py check`, phases and timer, hints, the four-skill debrief with "say it like this".
 5. **Explain drill.**
 6. Later: a diagram of the learn, solve and perform loop for this page; running code in the browser (Pyodide for Python) so problems can be tried on the website.
 

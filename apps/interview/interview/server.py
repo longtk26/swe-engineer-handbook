@@ -6,12 +6,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from . import brains, engine, handbook, sessions, speech
+from . import brains, coding, dsa, engine, handbook, sessions, speech
 from .config import STATIC, Settings
 
 
 class NewSession(BaseModel):
-    mode: str = Field(pattern="^(job|handbook)$")
+    mode: str = Field(pattern="^(job|handbook|coding)$")
     title: str = ""
     company_name: str = ""
     company: str = ""
@@ -23,6 +23,25 @@ class NewSession(BaseModel):
     brain: str = "claude"
     model: str = ""
     voice: str = ""
+    # coding mode (F08)
+    problem_source: str = Field("studied", pattern="^(studied|unseen|specific)$")
+    problem: str = ""
+    lang: str = Field("py", pattern="^(py|ts)$")
+    level: str = Field("medium", pattern="^(easy|medium|hard)$")
+    minutes: int = Field(45, ge=20, le=90)
+    hints: bool = True
+
+
+class Turn(BaseModel):
+    event: str = Field(pattern="^(speech|run|silence|periodic|time|hint)$")
+    said: str = Field("", max_length=20000)
+    code: str | None = Field(None, max_length=100000)
+    quiet: int = Field(0, ge=0)
+
+
+class Code(BaseModel):
+    code: str = Field(max_length=100000)
+    input: str = Field("", max_length=20000)
 
 
 class Answer(BaseModel):
@@ -47,7 +66,13 @@ def create_app(settings: Settings) -> FastAPI:
 
     def get(sid: str) -> dict:
         try:
-            return sessions.load(sid)
+            return coding.public(sessions.load(sid))  # a coding interview's brief stays private until it ends
+        except KeyError:
+            raise HTTPException(404, "no such interview") from None
+
+    def coding_mode(sid: str) -> bool:
+        try:
+            return sessions.load(sid).get("mode") == "coding"
         except KeyError:
             raise HTTPException(404, "no such interview") from None
 
@@ -75,6 +100,10 @@ def create_app(settings: Settings) -> FastAPI:
     @app.get("/api/handbook")
     def handbook_tracks():
         return handbook.tracks()
+
+    @app.get("/api/dsa/problems")
+    def dsa_problems():
+        return dsa.problems()
 
     @app.get("/api/voices")
     def voices():
@@ -115,6 +144,11 @@ def create_app(settings: Settings) -> FastAPI:
             raise HTTPException(400, "type what to be interviewed on, or pick handbook pages")
         if body.brain not in brains.available():
             raise HTTPException(400, f"{body.brain} is not installed")
+        if body.mode == "coding":
+            fields, slug = run(coding.choose, body.model_dump())
+            s = sessions.create(fields, slug)
+            engine._background(coding.plan, s["id"], settings)
+            return coding.public(s)
         s = sessions.create(body.model_dump())
         engine._background(engine.plan, s["id"], settings)
         return s
@@ -125,7 +159,7 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.post("/api/sessions/{sid}/replan")
     def replan(sid: str):
-        run(engine.replan, sid, settings)
+        run(coding.replan if coding_mode(sid) else engine.replan, sid, settings)
         return get(sid)
 
     @app.post("/api/sessions/{sid}/gaps/{i}/draft")
@@ -140,7 +174,7 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.post("/api/sessions/{sid}/start")
     def start(sid: str):
-        return run(engine.start, sid, settings)
+        return run(coding.start if coding_mode(sid) else engine.start, sid, settings)
 
     @app.post("/api/sessions/{sid}/answer")
     def answer(sid: str, body: Answer):
@@ -148,8 +182,21 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.post("/api/sessions/{sid}/finish")
     def finish(sid: str):
-        run(engine.finish, sid, settings)
+        run(coding.finish if coding_mode(sid) else engine.finish, sid, settings)
         return get(sid)
+
+    @app.post("/api/sessions/{sid}/turn")
+    def coding_turn(sid: str, body: Turn):
+        return run(coding.turn, sid, body.event, body.said, body.code, body.quiet, settings)
+
+    @app.post("/api/sessions/{sid}/run")
+    def coding_run(sid: str, body: Code):
+        return run(coding.run, sid, body.code, body.input)
+
+    @app.put("/api/sessions/{sid}/code")
+    def coding_code(sid: str, body: Code):
+        run(coding.save_code, sid, body.code)
+        return {"ok": True}
 
     @app.get("/health")
     def health():

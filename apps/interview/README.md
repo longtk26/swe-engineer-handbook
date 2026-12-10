@@ -20,12 +20,16 @@ Needs `uv`, `ffmpeg`, and `claude` or `agy` logged in. Use headphones, so the mi
 |---|---|
 | `interview/server.py` | FastAPI: JSON API under `/api`, the page under `/` |
 | `interview/engine.py` | The flow: import a posting → plan → draft missing pages → question turns → feedback |
+| `interview/coding.py` | The coding interview ([F08](../../docs/features/F08-dsa-and-coding-interviews.md)): a brief checked against the tests → phased turns with Run → the four-skill debrief |
+| `interview/coding_prompts.py` | The coding interview's prompts and JSON schemas |
+| `interview/dsa.py` | The DSA problem catalogue, problem folders, stubs, the phase plan, and runs through `practice/dsa/runner.py check` |
+| `interview/coding_views.py` | A coding interview's files: `solution.py` or `.ts`, `runs.md`, and `plan.md` once it's over |
 | `interview/prompts.py` | Every prompt and the JSON schema each reply must match |
 | `interview/brains.py` | Runs `claude -p` or `agy -p` headless and continues the conversation (`--resume` / `-r`) |
 | `interview/speech.py` | Kokoro TTS and Parakeet STT, loaded on first use |
 | `interview/handbook.py` | Reads `concepts/`: written pages, TL;DRs, and what each track README plans |
 | `interview/sessions.py` | Saves each interview under `interviews/<date>-<slug>/` |
-| `static/` | The page: plain HTML, CSS and JavaScript, no build step. Live captions: `LiveTranscript` in `app.js` cuts the mic audio into phrases at 600 ms pauses and transcribes each one while you talk |
+| `static/` | The page: plain HTML, CSS and JavaScript, no build step. The coding room's editor is a textarea over a highlighted copy of its text (`CodeEditor` in `app.js`): indentation keys, no autocomplete. Live captions: `LiveTranscript` in `app.js` cuts the mic audio into phrases at 600 ms pauses and transcribes each one while you talk |
 
 ## Settings (`.env`)
 

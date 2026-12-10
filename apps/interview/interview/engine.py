@@ -148,9 +148,13 @@ def _draft(sid: str, i: int, settings: Settings) -> None:
 
 
 def recover_interrupted() -> None:
-    """At startup: drafts that were queued or running when the server stopped will never finish."""
+    """At startup: plans, feedback and drafts that were running when the server stopped will never finish."""
     for item in sessions.list_all():
         s = sessions.load(item["id"])
+        if s.get("state") in ("planning", "feedback"):
+            with sessions.update(s["id"]) as s:
+                failed = "plan_failed" if s["state"] == "planning" else "feedback_failed"
+                s["state"], s["error"] = failed, "interrupted: the server stopped; try again"
         gaps = (s.get("plan") or {}).get("gaps", [])
         if any(g.get("status") in ("queued", "drafting") for g in gaps):
             with sessions.update(s["id"]) as s:

@@ -34,7 +34,7 @@ What your code prints shows above the results. Errors point to the line of your 
 
 ## Limits
 
-Each run is a child process with 10 s for all cases, 10 s of CPU, 1 GB of memory for Python (a 512 MB heap for Node) and, where the system allows user namespaces (`unshare -rn`), no network. TypeScript runs on Node 22 or later, which strips the types and runs the `.ts` file directly: there's no build step, and also no type check.
+Each run is a child process with 10 s for all cases (5 s in a coding interview), 10 s of CPU, 1 GB of memory for Python (a 512 MB heap for Node) and, where the system allows user namespaces (`unshare -rn`), no network. TypeScript runs on Node 22 or later, which strips the types and runs the `.ts` file directly: there's no build step, and also no type check.
 
 ## Layout
 
@@ -84,4 +84,4 @@ Problem folders are added with each section's pages.
 4. Write 6 to 10 cases: the examples, edge cases (empty, one item, duplicates, negatives, limits), and one or two large cases at the top of the constraints, last.
 5. Check the cases with a reference solution in each language kept outside the repository: `python3 -I practice/dsa/runner.py run <slug> --lang py --solution /path/to/ref.py --no-mark`. Never commit a reference solution: `solution.py` and `solution.ts` are only ever the owner's.
 
-The interview app calls `runner.py run <slug> --lang <py|ts> --solution <file> --json --no-mark`, which prints the result as JSON and never changes the READMEs.
+The coding interview ([F08](../../docs/features/F08-dsa-and-coding-interviews.md)) calls `runner.py check --tests <tests.json> --solution <file> --lang <py|ts> --seconds 5 [--cases 0,1]`. It runs any code against any tests file, a problem's own or one the interviewer wrote for an unseen problem, prints the result as JSON and never changes the READMEs. A case without `expected` is the candidate's own input: the result shows what came back, unjudged.

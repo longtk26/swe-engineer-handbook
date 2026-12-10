@@ -37,9 +37,12 @@ def now() -> str:
     return datetime.now().isoformat(timespec="seconds")
 
 
-def create(fields: dict) -> dict:
+def create(fields: dict, slug: str = "") -> dict:
     INTERVIEWS.mkdir(exist_ok=True)
-    base = f"{datetime.now():%Y-%m-%d}-{_slug(fields.get('company_name') or fields.get('title') or fields['mode'])}"
+    # slug: a folder name chosen by the caller (coding-two-sum); otherwise one from the company or the role
+    name = re.sub(r"[^a-z0-9-]+", "-", slug.lower()).strip("-") if slug else ""
+    name = name or _slug(fields.get("company_name") or fields.get("title") or fields["mode"])
+    base = f"{datetime.now():%Y-%m-%d}-{name}"
     sid, n = base, 2
     while (INTERVIEWS / sid).exists():
         sid, n = f"{base}-{n}", n + 1
@@ -83,6 +86,11 @@ def save(s: dict) -> None:
     s["updated"] = now()
     d = _dir(s["id"])
     (d / "session.json").write_text(json.dumps(s, indent=2, ensure_ascii=False) + "\n")
+    if s.get("mode") == "coding":
+        from . import coding_views  # the coding interview's own files (F08)
+
+        coding_views.write(d, s)
+        return
     (d / "inputs.md").write_text(_inputs_md(s))
     if s.get("plan"):
         (d / "plan.md").write_text(_plan_md(s))

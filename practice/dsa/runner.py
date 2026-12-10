@@ -8,8 +8,11 @@ Each run starts a child process (harness.py or harness.ts) with a time limit, a 
 and, where the system allows it, no network. When every case passes, the problem is marked
 "✅ solved (date)" in its section README and the track's Problems line is counted again.
 
-For the interview app: `run <slug> --solution <file> --json --no-mark` runs other code against the
-same tests and prints the result as JSON, without touching the READMEs.
+    python3 -I runner.py check --tests <tests.json> --solution <file> [--lang ts] [--seconds 5] [--cases 0,1]
+
+`check` is for the interview app: it runs any code against any tests file (a problem's, or one the
+interviewer wrote for an unseen problem) and prints the result as JSON. It never touches the READMEs.
+A case without "expected" is the candidate's own input: the result shows what came back, unjudged.
 """
 
 from __future__ import annotations
@@ -98,17 +101,18 @@ def _network_isolation() -> list[str]:
     return ["unshare", "-rn"] if ok else []
 
 
-def _limits(lang: str):
+def _limits(lang: str, cpu: int = CPU_SECONDS):
     def apply():
-        resource.setrlimit(resource.RLIMIT_CPU, (CPU_SECONDS, CPU_SECONDS + 1))
+        resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu + 1))
         if lang == "py":
             resource.setrlimit(resource.RLIMIT_AS, (PY_MEMORY, PY_MEMORY))
 
     return apply
 
 
-def execute(tests: Path, solution: Path, lang: str) -> dict:
-    """Runs the harness; returns {"results": [...]} or {"load_error"} / {"crash"}, plus "stdout"."""
+def execute(tests: Path, solution: Path, lang: str, seconds: int = WALL_SECONDS) -> dict:
+    """Runs the harness; returns {"results": [...]} or {"load_error"} / {"crash"}, plus "stdout".
+    seconds limits both the wall time and the CPU time of the whole run."""
     with tempfile.TemporaryDirectory(prefix="dsa-") as tmp:
         out = Path(tmp) / "results.json"
         if lang == "py":
@@ -120,17 +124,17 @@ def execute(tests: Path, solution: Path, lang: str) -> dict:
                    "--stack-size=4000", str(ROOT / "harness.ts")]
         cmd = _network_isolation() + cmd + [str(tests), str(solution), str(out)]
         try:
-            proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=WALL_SECONDS,
-                                  preexec_fn=_limits(lang))
+            proc = subprocess.run(cmd, cwd=tmp, capture_output=True, text=True, timeout=seconds,
+                                  preexec_fn=_limits(lang, seconds))
         except subprocess.TimeoutExpired as e:
             return {**_read_results(out), "stdout": _text(e.stdout),
-                    "crash": f"time limit: the run took more than {WALL_SECONDS} s (an endless loop, or too slow)"}
+                    "crash": f"time limit: the run took more than {seconds} s (an endless loop, or too slow)"}
         report = _read_results(out)
         report["stdout"] = proc.stdout
         if "load_error" not in report and len(report["results"]) < len(json.loads(tests.read_text())["cases"]):
             reason = proc.stderr.strip().splitlines()[-1:] or [f"exit code {proc.returncode}"]
             if proc.returncode in (-9, -24, 137, 152):  # killed by the CPU limit
-                reason = [f"CPU limit: more than {CPU_SECONDS} s of computing"]
+                reason = [f"CPU limit: more than {seconds} s of computing"]
             elif "MemoryError" in proc.stderr or "heap out of memory" in proc.stderr:
                 reason = ["memory limit: the solution used too much memory"]
             report["crash"] = reason[0]
@@ -295,6 +299,39 @@ def run_one(slug: str, lang: str, fresh: bool = False, solution: Path | None = N
     return passed
 
 
+def check(tests: Path, solution: Path, lang: str, seconds: int, only: list[int] | None) -> bool:
+    """Runs a solution against a tests file (all cases, or the ones listed) and prints JSON."""
+    spec = json.loads(tests.read_text())
+    if only is not None:
+        spec["cases"] = [spec["cases"][i] for i in only if 0 <= i < len(spec["cases"])]
+    with tempfile.TemporaryDirectory(prefix="dsa-check-") as tmp:
+        subset = Path(tmp) / "tests.json"
+        subset.write_text(json.dumps(spec))
+        report = execute(subset, solution, lang, seconds)
+    rows = grade(spec, report)
+    judged = [r for r in rows if "expected" in r["case"] or "expected_any" in r["case"]]
+    total = sum("expected" in c or "expected_any" in c for c in spec["cases"])
+    passed = len(judged) == total and all(r["ok"] for r in judged) and "load_error" not in report and "crash" not in report
+    cases = []
+    for r in rows:
+        c = r["case"]
+        row = {"args": c.get("args"), "ms": r.get("ms")}  # large inputs stay in their short $range form
+        if "ops" in c:
+            row["ops"] = c["ops"]
+        if "error" in r:
+            row["error"] = r["error"]
+        else:
+            row["actual"] = r.get("actual")
+        if "expected" in c or "expected_any" in c:
+            row["ok"] = r["ok"]
+            row["expected"] = c.get("expected_any") or c.get("expected")
+        cases.append(row)
+    print(json.dumps({"passed": passed, "judged": total, "ok": sum(r["ok"] for r in judged), "cases": cases,
+                      "stdout": report.get("stdout", "")[-4000:], "load_error": report.get("load_error"),
+                      "crash": report.get("crash"), "not_run": len(spec["cases"]) - len(rows)}))
+    return passed
+
+
 def run_section(number: str, lang: str) -> None:
     folders = sorted(ROOT.glob(f"{number}-*/*/tests.json"))
     if not folders:
@@ -329,6 +366,12 @@ def main() -> None:
     r.add_argument("--solution", type=Path, help="run this file instead of the problem's solution (never marks)")
     r.add_argument("--json", action="store_true")
     r.add_argument("--no-mark", action="store_true")
+    c = sub.add_parser("check", help="run any code against any tests file and print JSON (the interview app)")
+    c.add_argument("--tests", type=Path, required=True)
+    c.add_argument("--solution", type=Path, required=True)
+    c.add_argument("--lang", choices=EXT, default="py")
+    c.add_argument("--seconds", type=int, default=WALL_SECONDS)
+    c.add_argument("--cases", help="comma-separated case indexes, counted from 0")
     s = sub.add_parser("section")
     s.add_argument("number")
     s.add_argument("--lang", choices=EXT, default="py")
@@ -338,6 +381,9 @@ def main() -> None:
     if a.cmd == "run":
         ok = run_one(a.slug, a.lang, a.fresh, a.solution.resolve() if a.solution else None, a.json, a.no_mark)
         sys.exit(0 if ok or not a.json else 1)
+    if a.cmd == "check":
+        only = [int(x) for x in a.cases.split(",") if x.strip()] if a.cases else None
+        sys.exit(0 if check(a.tests.resolve(), a.solution.resolve(), a.lang, a.seconds, only) else 1)
     if a.cmd == "section":
         run_section(a.number.zfill(2), a.lang)
     else:
