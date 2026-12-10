@@ -16,7 +16,7 @@ Grouped as on the roadmap.
 
 | Concept | Status | In one line |
 |---|---|---|
-| [Authentication basics: passwords, sessions and tokens](authentication-basics.md) | 📝 draft | How a server knows who sent a request: basic auth, session cookies and bearer tokens |
+| [Authentication basics: passwords, sessions and tokens](authentication-basics.md) | ✅ approved | How a server knows who sent a request: basic auth, session cookies and bearer tokens |
 | JWT | ⬜ not-started | A signed token that carries claims an API can check without a database lookup |
 | [OAuth and OpenID Connect](oauth-and-openid-connect.md) | ✅ approved | Delegated, scoped, short-lived access tokens, plus ID tokens for login |
 | SAML | ⬜ not-started | XML-based single sign-on between a company's identity provider and its apps |

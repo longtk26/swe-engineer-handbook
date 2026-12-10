@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 6 approved · 12 draft · 0 needs-rewrite · 33 not-started (51 pages)
+**Progress:** 7 approved · 11 draft · 0 needs-rewrite · 33 not-started (51 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -60,7 +60,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [Authentication basics: passwords, sessions and tokens](03-authentication/authentication-basics.md) | Authentication | Authentication, Basic Authentication, Token Authentication, Cookie Based Auth | 📝 draft |
+| [Authentication basics: passwords, sessions and tokens](03-authentication/authentication-basics.md) | Authentication | Authentication, Basic Authentication, Token Authentication, Cookie Based Auth | ✅ approved |
 | JWT | Authentication | | ⬜ not-started |
 | [OAuth and OpenID Connect](03-authentication/oauth-and-openid-connect.md) | Authentication | OAuth, OpenID | ✅ approved |
 | SAML | Authentication | | ⬜ not-started |

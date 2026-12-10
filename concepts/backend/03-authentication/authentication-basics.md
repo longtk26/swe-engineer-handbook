@@ -4,8 +4,8 @@ track: backend
 section: 03-authentication
 group: Authentication
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-10
 ---
 
 # Authentication basics: passwords, sessions and tokens
