@@ -18,6 +18,18 @@ How the handbook works. Each feature has its own page, written in plain language
 
 **Status:** *Planned* = agreed, not built yet. *In progress* = partly built, or may still change. *Done* = working as described.
 
+## Where we are
+
+Updated 2026-12-10. Picking up the coding and design interview work (F08, F09):
+
+- **Done:** DSA track index and runner; DSA sections 01–03 drafted (pages to review); coding interview mode; system design interview mode with the Excalidraw whiteboard. Run `make interview-setup` once more to download the whiteboard.
+- **Not tried yet:** both new modes with a real voice through the mic, and a full 45-minute round.
+- **Next, pick one:**
+  - F09 step 1: the design page template and the System Design track index, then steps 2–3 (Foundations, Building blocks, Case studies). Until the case pages exist, design briefs come from the interviewer's own knowledge.
+  - F08 step 3: DSA sections 04–19, one per round, with their problem folders.
+  - F08 step 5: the explain drill.
+  - To decide before F09 step 1: whether building blocks such as the rate limiter get their own design pages next to the Backend pages ([F09](F09-system-design-and-design-interviews.md), "To confirm").
+
 ## How the features fit together
 
 - **Writing a page** uses F01 (where it goes), F02 (what's in it) and F04 (its diagrams).
