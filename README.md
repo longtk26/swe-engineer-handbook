@@ -50,7 +50,7 @@ swe-engineer-handbook/
 
 ## Website
 
-The handbook is also a website (`apps/web` reads it through the API in `apps/api`). To run it locally, start `make be` in one terminal and `make fe` in another, then open http://localhost:3000. Details in [F06 Handbook website](docs/features/F06-handbook-website.md#run-it-locally).
+The handbook is also a website (`apps/web` reads it through the API in `apps/api`). To run it locally, start `make be` in one terminal and `make fe` in another, then open http://localhost:3100. Details in [F06 Handbook website](docs/features/F06-handbook-website.md#run-it-locally).
 
 ## Features
 

@@ -7,7 +7,7 @@ The public reader for the handbook: Next.js 16 (App Router, Cache Components), T
 From the repository root, with the API running (`make be`):
 
 ```bash
-make fe          # dev server on http://localhost:3000
+make fe          # dev server on http://localhost:3100
 make build       # production build (prerenders every page from the API)
 make check       # typecheck + lint
 ```

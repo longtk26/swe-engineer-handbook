@@ -64,7 +64,7 @@ Needs Docker, Go, [golang-migrate](https://github.com/golang-migrate/migrate) (`
 
 ```bash
 make be   # Postgres in Docker (port 5433), migrations, then the API on http://127.0.0.1:8090
-make fe   # the website on http://localhost:3000, reading from that API
+make fe   # the website on http://localhost:3100, reading from that API
 ```
 
 The API reads the Markdown once when it starts, so restart `make be` after editing a page. `make help` lists the other targets (`db-stop`, `check`, `test`, `build`).

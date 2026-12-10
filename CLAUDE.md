@@ -19,7 +19,7 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | `apps/web/` | Next.js website that renders the handbook (F06) |
 | `apps/interview/` | Local mock-interview app: Python, Kokoro TTS, Parakeet STT, `claude`/`agy` as the interviewer; never deployed ([F07](docs/features/F07-interview-practice.md)) |
 | `interviews/` | Saved interview sessions (plan, transcript, feedback), one folder each (F07) |
-| `Makefile` | `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3000) run the website locally; `make check`, `make test`; `make interview-setup` and `make interview` run interview practice on :8765 (off unless `INTERVIEW_ENABLED=true`) |
+| `Makefile` | `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3100) run the website locally; `make check`, `make test`; `make interview-setup` and `make interview` run interview practice on :8765 (off unless `INTERVIEW_ENABLED=true`) |
 | `render.yaml`, `apps/web/vercel.json`, `.github/workflows/ci.yml` | Deploy (API on Render, web on Vercel) and CI; steps in F06 "Deploy" |
 | `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json` |
 

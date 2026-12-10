@@ -1,6 +1,6 @@
 # Run the handbook website on this machine.
 #   make be   Postgres (Docker) + migrations + the Go API on http://127.0.0.1:8090
-#   make fe   the Next.js reader on http://localhost:3000, using the API from make be
+#   make fe   the Next.js reader on http://localhost:3100, using the API from make be
 # Run them in two terminals: be first, then fe.
 #   make interview   local mock interviews on http://localhost:8765 (F07; off unless INTERVIEW_ENABLED=true)
 
@@ -8,7 +8,7 @@ API_DIR := apps/api
 WEB_DIR := apps/web
 INTERVIEW_DIR := apps/interview
 API_PORT ?= 8090
-FE_PORT ?= 3000
+FE_PORT ?= 3100
 API_URL := http://127.0.0.1:$(API_PORT)
 
 .DEFAULT_GOAL := help
@@ -20,7 +20,7 @@ be: db migrate ## Postgres + migrations + the API on :8090 (Ctrl+C stops the API
 	@test -f $(API_DIR)/.env || cp $(API_DIR)/.env.example $(API_DIR)/.env
 	cd $(API_DIR) && PORT=$(API_PORT) go run cmd/main.go
 
-fe: ## The reader on :3000, reading from the API of make be
+fe: ## The reader on :3100, reading from the API of make be
 	@test -d $(WEB_DIR)/node_modules || (cd $(WEB_DIR) && pnpm install)
 	@curl -fsS -o /dev/null $(API_URL)/health || echo "warning: no API on $(API_URL); start it with make be in another terminal"
 	cd $(WEB_DIR) && HANDBOOK_API_URL=$(API_URL) pnpm dev --port $(FE_PORT)
