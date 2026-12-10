@@ -14,3 +14,6 @@
 .env
 .env.*
 !.env.example
+
+# Books kept locally: purchased copies, never committed (F09)
+System Design Interview VOL 1 BUY.pdf

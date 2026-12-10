@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| Done | [F02 Concept page template](F02-concept-template.md), [F05 Progress tracking](F05-progress-tracking.md), [F07 Interview practice](F07-interview-practice.md) |
+| Done | [F02 Concept page template](F02-concept-template.md), [F05 Progress tracking](F05-progress-tracking.md), [F07 Interview practice](F07-interview-practice.md), [F08 DSA and coding interviews](F08-dsa-and-coding-interviews.md), [F09 System design and design interviews](F09-system-design-and-design-interviews.md) |
 
 ## In short
 

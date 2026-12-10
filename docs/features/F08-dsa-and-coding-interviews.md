@@ -1,0 +1,193 @@
+# F08 DSA and coding interviews
+
+| Status | Related features |
+|---|---|
+| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F02 Concept page template](F02-concept-template.md), [F03 Review workflow](F03-review-workflow.md), [F06 Handbook website](F06-handbook-website.md), [F07 Interview practice](F07-interview-practice.md), [F09 System design and design interviews](F09-system-design-and-design-interviews.md) |
+
+## In short
+
+Data structures and algorithms (DSA) in three layers. First you **learn** the idea behind each topic from a handbook page. Then you **solve** problems on that topic and run your code against tests on your own machine. Then you **perform**: a mock coding interview where an AI interviewer gives you a problem, you talk through your approach out loud, code it in an editor, run it, and get a scored debrief.
+
+The topics and their order follow the [NeetCode roadmap](https://neetcode.io/roadmap): 18 topics and the 150 problems of the NeetCode 150.
+
+## Why
+
+Coding interviews test three different skills, and each one needs its own practice:
+
+| Skill | What it looks like | Practised with |
+|---|---|---|
+| Know the patterns | "Sorted input and a pair to find: two pointers." | The DSA track pages |
+| Turn an idea into working code | Correct code with the edge cases handled, written in 20 to 25 minutes | The problems and the local runner |
+| Think out loud under time pressure | Clarify, propose a brute force, improve it, code while explaining, test, give the complexity | The coding interview mode |
+
+Most people only grind problems, so they can solve a problem alone but freeze when they have to explain it live. Here, each layer feeds the next: an interview problem comes from a topic you have studied, and the debrief points back to the pages and problems to review.
+
+## How it works
+
+### 1. Learn: the DSA track
+
+A new track, `concepts/dsa/`, built like the others ([F01](F01-handbook-structure.md)). Section 01 is added by the owner; sections 02 to 19 follow the NeetCode roadmap in NeetCode's list order:
+
+| # | Section | Problems | Core set |
+|---|---|---|---|
+| 01 | Foundations (owner's addition) | – | – |
+| 02 | Arrays & Hashing | 9 | 8 |
+| 03 | Two Pointers | 5 | 3 |
+| 04 | Sliding Window | 6 | 4 |
+| 05 | Stack | 7 | 2 |
+| 06 | Binary Search | 7 | 2 |
+| 07 | Linked List | 11 | 6 |
+| 08 | Trees | 15 | 11 |
+| 09 | Tries | 3 | 3 |
+| 10 | Heap / Priority Queue | 7 | 2 |
+| 11 | Backtracking | 9 | 2 |
+| 12 | Graphs | 13 | 6 |
+| 13 | Advanced Graphs | 6 | 2 |
+| 14 | 1-D Dynamic Programming | 12 | 10 |
+| 15 | 2-D Dynamic Programming | 11 | 2 |
+| 16 | Greedy | 8 | 2 |
+| 17 | Intervals | 6 | 5 |
+| 18 | Math & Geometry | 8 | 3 |
+| 19 | Bit Manipulation | 7 | 5 |
+| | **Total** | **150** | **78** |
+
+The problem counts come from NeetCode's own problem list (`.problemSiteData.json` in the `neetcode-gh/leetcode` repository, which marks the `neetcode150` and `blind75` problems). The **core set** is the minimum to solve before moving on. It holds every Blind 75 problem in the section; when a section has fewer than two of those, its easiest remaining NeetCode problem tops it up (on a tie, the first in NeetCode's order): Min Stack, Kth Largest Element in a Stream, and Min Cost to Connect All Points. The rest are extra practice.
+
+**Section 01 Foundations** holds what every later section uses:
+
+- Big-O: time and space complexity, and how to work it out from code
+- Recursion and the call stack
+- Python and TypeScript for coding interviews: the built-ins that save time in each (`dict`, `set`, `deque`, `Counter`, `heapq`, `bisect`; `Map`, `Set`, sorting with a comparator), and what TypeScript lacks (no heap or deque in the standard library)
+- Sorting algorithms: merge sort, quicksort, counting sort, and when sorting first makes a problem easy
+- Solving a problem out loud: the steps a candidate talks through, and what to say at each one (restate, clarify, examples, brute force, improve, code, test, complexity)
+
+**Pages in sections 02 to 19.** Each section has two kinds of concept page, both written from the concept template ([F02](F02-concept-template.md)):
+
+- **Data structure pages** (hash tables, linked lists, heaps, tries…): how it is laid out in memory, what each operation costs, and when to use it.
+- **Pattern pages** (prefix sums, monotonic stack, fast and slow pointers, BFS on a grid, top-down vs bottom-up DP…): the idea, how to spot it from the wording of a problem, a short code template in Python and in TypeScript, and the problems in the section that use it.
+
+For example, section 02 Arrays & Hashing has *Arrays and strings*, *Hash maps and sets*, *Frequency counting and bucket sort* and *Prefix sums and products*. The track README ([concepts/dsa/README.md](../../concepts/dsa/README.md)) lists the 45 planned pages; its **Group** column says whether each one explains a data structure, an algorithm or a pattern.
+
+**Problems table.** Each section README ends with a table of its problems. The website shows it with the section, so the key ideas are there to review:
+
+| # | Problem | Level | Core | Pattern | Key idea | Status |
+|---|---|---|---|---|---|---|
+| 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | ● | Hash map | Store each value's index; look up `target - x` before inserting `x` | ⬜ todo |
+
+The **Key idea** column is the one line to remember, so reviewing a section takes minutes. Problem status: ⬜ todo · 🟡 attempted · ✅ solved. The track README's progress line also counts problems: `Problems: 12/150 solved (core 10/78)`.
+
+### 2. Solve: problems you run locally
+
+Every problem gets a folder in `practice/dsa/`, outside `concepts/`, so the website never reads it:
+
+```
+practice/dsa/
+├── pyproject.toml              the Python side, run with uv
+├── runner.py                   runs one problem, or all of them, in either language
+├── adapters.py, adapters.ts    build linked lists and trees from lists, replay design-class calls
+└── 02-arrays-and-hashing/
+    └── two-sum/
+        ├── problem.md          the problem in our own words, LeetCode link, examples, constraints, your notes
+        ├── solution.py         yours, in Python: starts as a stub with the function signature
+        ├── solution.ts         yours, in TypeScript: the same, when you solve it in TypeScript
+        └── tests.json          test cases: arguments, expected result, how to compare
+```
+
+The study loop for one topic:
+
+1. Read the section's pages.
+2. Run `make dsa p=two-sum` (Python) or `make dsa p=two-sum lang=ts` (TypeScript). With no solution file yet, it creates the stub. Write your solution.
+3. Run the same command again. It runs your code against `tests.json` and shows which cases fail and how long each took. When every case passes, it marks the problem ✅ solved in the section README, with the date.
+4. Submit the same code on LeetCode to pass its hidden tests. Do this at least for the core set.
+5. Write the problem's key idea in the table, or check the one already there, and add notes in `problem.md` if you made a mistake worth remembering.
+
+Other commands:
+
+- `make dsa-section s=02` runs every problem you have solved in a section.
+- `make dsa-review` picks a few problems you solved longest ago, to solve again from a blank stub. It runs only when you ask, with no streaks and no reminders.
+
+**Test format.** One `tests.json` serves both languages. It names the function in Python style (`two_sum`); the TypeScript stub uses the camelCase form (`twoSum`). TypeScript runs on Node 22 or later, which runs a `.ts` file directly, so there is no build step. `compare` handles problems where several answers are right (`exact`, `unordered`, `float`). An `adapter` turns plain lists into a linked list or a tree. Design problems (Min Stack, LRU Cache) use a list of calls and expected results, the way LeetCode writes them:
+
+```json
+{
+  "function": "two_sum",
+  "compare": "unordered",
+  "cases": [
+    { "args": [[2, 7, 11, 15], 9], "expected": [0, 1] },
+    { "args": [[3, 3], 6], "expected": [0, 1] }
+  ]
+}
+```
+
+**HackerRank and LeetCode.** The handbook only links to problems. It never logs in, scrapes or submits for you; both sites forbid automated access and need your account. HackerRank fits as extra practice when a topic needs more problems than the NeetCode 150 has: add them to the section's table with their link.
+
+### 3. Perform: the coding interview mode
+
+A new mode in the interview app (`make interview`, [F07](F07-interview-practice.md)), next to *Job interview* and *From my handbook*. Its voice, speech-to-text, CLI interviewer, saving and debrief are all reused.
+
+**Set up.** Choose:
+
+- **Problem source:** *A topic I've studied* (an unsolved problem from sections with at least one solved problem), *Unseen* (a problem outside the NeetCode 150 at the same level, closest to a real interview), or *A specific problem*.
+- **Language:** Python or TypeScript.
+- **Level** (easy, medium or hard) and **length** (45 minutes by default).
+- **Hints:** allowed (they lower the score, as in a real interview) or off.
+
+**Plan.** The interviewer prepares a private brief. When the problem has a folder in `practice/dsa/`, the brief uses its `problem.md` and `tests.json`. Otherwise the interviewer writes one: the problem in its own words with examples, a function signature, 10 to 15 test cases, a reference solution, the expected complexity, two follow-up variants and a rubric. Before the interview starts, the app runs the reference solution against the test cases. If they disagree, it asks for a new brief, so you are never graded against wrong tests.
+
+**The interview.** The page has the problem on the left, a code editor in the middle, and the run output and transcript below. A timer shows the phase you are in. The phases follow a real coding interview:
+
+| Phase | Time (of 45 min) | What you do | What the interviewer does |
+|---|---|---|---|
+| Problem and clarify | 3–5 min | Restate it, ask about input size, edge cases and duplicates | Answers from the brief; leaves some details open on purpose and notes whether you asked |
+| Approach | 5–10 min | Give a brute force, then improve it, with complexity | Pushes back ("can you do better than O(n²)?"), then agrees before you code |
+| Code | 15–20 min | Write the code while saying what you're doing | Mostly listens; checks in after a long silence or when you're far off track |
+| Test | 5 min | Walk through an example by hand, then press **Run** | Asks for an edge case you missed; reads the run results |
+| Follow-up | 3–5 min | Answer a variant ("what if the input is a stream?") | Asks one or two variants from the brief |
+| Wrap-up | 1–2 min | Ask your own question | Closes the interview |
+
+How it behaves:
+
+- **Talk and code at the same time.** The mic can stay on while you type. What you say is transcribed in the background. Each time the interviewer replies, it also gets the current code, the last run result and the time used. Your think-aloud counts towards the communication score even when the interviewer stays quiet.
+- **The interviewer can stay silent.** Besides the F07 actions (follow up, clarify, next, end), it can just *listen*, give a *hint*, or move you to the next *phase*. It speaks up on its own only after a long silence, when you're far off track for several minutes, or for a time check, as real interviewers do.
+- **Hints come in steps:** a question first ("what does the brute force spend its time on?"), then a nudge towards the data structure, then the approach. Each hint is recorded.
+- **Run executes your code locally** through the same `runner.py`, with a time limit (5 seconds), a memory limit, and no network where the system allows it. The interviewer never runs code; the app does.
+- **The editor works like a plain interview pad:** syntax colouring and indentation, but no autocomplete and no AI help, as in most real coding interviews.
+
+**Debrief.** You get the F07 verdict scale and, on top:
+
+- A score from 1 to 4 for each of the four skills interviewers usually grade: **communication**, **problem solving**, **coding**, **verification** (testing and complexity), each with what you did and what was missing.
+- Time spent per phase compared with the plan, hints used, and how many hidden tests your final code passes.
+- A model solution in your language with the reasoning in comments, next to your final code.
+- **"Say it like this":** a short script of how a strong candidate would explain this problem, phase by phase. The app can read it aloud, so you hear what a clear explanation sounds like.
+- The DSA pages to review, and two or three problems with the same pattern to try next.
+
+**Explain drill.** A short mode for practising the explanation alone, without coding. You hear a problem, get one minute to think, then two minutes to explain your approach and its complexity out loud. The interviewer asks one or two follow-ups, scores the explanation and reads the "say it like this" version back. Use solved problems to keep them fresh, and unseen ones to practise spotting the pattern.
+
+**Saved sessions** go to `interviews/<yyyy-mm-dd>-coding-<problem>/`, like F07: `inputs.md`, `plan.md` (the brief, written only after the interview so the page never shows it early), `transcript.md`, `solution.py` or `solution.ts` (your final code), `runs.md`, `feedback.md` and `session.json`.
+
+## Rules
+
+- **Your code is yours.** Claude never writes `solution.py` or `solution.ts`. When you ask after an attempt, it adds `reference.py` or `reference.ts` next to it, with the reasoning in comments.
+- **Only a passing run marks a problem solved.** The runner sets ✅ when every test passes. Claude never sets it by hand, the same way only the owner approves a page ([F03](F03-review-workflow.md)).
+- **Problem text is written new.** `problem.md` restates the problem in our own words and links to LeetCode. Never copy LeetCode's statement, examples or editorial, or NeetCode's solutions. Test cases are written new too.
+- **DSA pages follow the handbook's writing rules** ([CLAUDE.md](../../CLAUDE.md)): the NeetCode roadmap sets the order and the problem list; the explanations are written new and link to it under References. Code on the pages is in Python and TypeScript, Python first.
+- **No gamification.** No streaks, badges or reminders ([PRODUCT.md](../../PRODUCT.md) section 7). `make dsa-review` runs only when you ask.
+- **Code runs only on your machine.** The website shows pages and problem tables and never runs code. The runner and the interview app run your code with limits, as the user who started them, and never deploy.
+- **The track joins the website when it is indexed.** The API builds its track list from the root README's Tracks table, so the DSA row goes there in the same commit as `concepts/dsa/README.md`.
+
+## Next steps
+
+Each step is one review round.
+
+1. ~~**Index the track**~~ (done 2026-12-10): `concepts/dsa/README.md` with the 19 sections and 45 planned pages; a section README with its problems table for each (150 problems, 78 core); the DSA row in the root README and in [F01](F01-handbook-structure.md); the `dsa` commit scope, layout row and writing rule in `CLAUDE.md`.
+2. **Build the runner:** `practice/dsa/` with `runner.py`, the adapters and `make dsa`, `make dsa-section` and `make dsa-review`, and folders for the section 02 problems.
+3. **Write the pages**, one section per round: 01 Foundations first, then 02 Arrays & Hashing, and so on. Problem folders for each section are added with its pages.
+4. **Coding interview mode** in `apps/interview`: the editor, Run through `runner.py`, phases and timer, hints, the four-skill debrief.
+5. **Explain drill.**
+6. Later: a diagram of the learn, solve and perform loop for this page; running code in the browser (Pyodide for Python) so problems can be tried on the website.
+
+**Decisions** (owner, 2026-12-10):
+
+- **Languages:** Python and TypeScript. Pages show both, Python first; you pick one per problem and per interview.
+- **Core set:** Blind 75 plus a top-up to at least two per section (78 problems).
+- **Unseen pool:** yes. The coding interview can use problems outside the NeetCode 150, written by the interviewer at plan time.

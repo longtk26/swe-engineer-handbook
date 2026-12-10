@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F02 Concept page template](F02-concept-template.md), [F04 Diagrams](F04-diagrams.md), [F05 Progress tracking](F05-progress-tracking.md) |
+| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F02 Concept page template](F02-concept-template.md), [F04 Diagrams](F04-diagrams.md), [F05 Progress tracking](F05-progress-tracking.md), [F08 DSA and coding interviews](F08-dsa-and-coding-interviews.md) |
 
 ## In short
 
