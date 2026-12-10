@@ -1,0 +1,15 @@
+{
+  "function": "max_area",
+  "signature": {"py": "def max_area(height: list[int]) -> int", "ts": "function maxArea(height: number[]): number"},
+  "cases": [
+    {"args": [[2, 5, 4, 3, 6, 1]], "expected": 15},
+    {"args": [[1, 1]], "expected": 1},
+    {"args": [[1, 2, 1]], "expected": 2},
+    {"args": [[3, 9, 3, 4, 7, 2, 12, 6]], "expected": 45},
+    {"args": [[0, 0, 0]], "expected": 0},
+    {"args": [[10, 1, 1, 1, 10]], "expected": 40},
+    {"args": [[1, 2, 3, 4, 5]], "expected": 6},
+    {"args": [[5, 4, 3, 2, 1]], "expected": 6},
+    {"args": [{"$repeat": [10000, 100000]}], "expected": 999990000}
+  ]
+}

@@ -121,6 +121,7 @@ print("-".join(parts))  # ARRAY-AND-STRING
 - [Prefix sums and products](prefix-sums-and-products.md): precomputing over an array to answer range questions in O(1).
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): amortised cost and hidden loops.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): list and array operations in both languages.
+- [Two pointers](../03-two-pointers/two-pointers.md): two indexes into one array, changing it in place.
 
 ## References
 

@@ -149,6 +149,7 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Arrays and strings](../02-arrays-and-hashing/arrays-and-strings.md): the cost of each array operation, and amortised appends.
 - [Hash maps and sets](../02-arrays-and-hashing/hash-maps-and-sets.md): O(1) on average, O(n) in the worst case.
 - [Prefix sums and products](../02-arrays-and-hashing/prefix-sums-and-products.md): O(n) setup for O(1) range questions.
+- [Two pointers](../03-two-pointers/two-pointers.md): an O(n²) pair search turned into an O(n) scan.
 
 ## References
 

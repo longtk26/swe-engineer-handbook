@@ -128,6 +128,7 @@ console.log(countPairs([1, 5, 3, 3, 1], 4)); // 4: (1,3) four ways
 - [Prefix sums and products](prefix-sums-and-products.md): a hash map of running sums counts subarrays in O(n).
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): average versus worst case.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `dict`, `set`, `Map` and `Set` side by side.
+- [Two pointers](../03-two-pointers/two-pointers.md): finding pairs in sorted data with O(1) extra space instead of a hash map.
 
 ## References
 

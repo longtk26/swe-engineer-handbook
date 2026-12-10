@@ -1,0 +1,17 @@
+{
+  "function": "is_palindrome",
+  "signature": {"py": "def is_palindrome(s: str) -> bool", "ts": "function isPalindrome(s: string): boolean"},
+  "cases": [
+    {"args": ["Never odd or even"], "expected": true},
+    {"args": ["ab2a"], "expected": false},
+    {"args": ["Was it a car or a cat I saw?"], "expected": true},
+    {"args": ["hello"], "expected": false},
+    {"args": [" "], "expected": true},
+    {"args": ["a."], "expected": true},
+    {"args": ["1b"], "expected": false},
+    {"args": ["No 'x' in Nixon"], "expected": true},
+    {"args": ["12321"], "expected": true},
+    {"args": [".,!?"], "expected": true},
+    {"args": ["Ab,bA"], "expected": true}
+  ]
+}

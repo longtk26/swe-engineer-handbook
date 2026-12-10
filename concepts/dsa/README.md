@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 9 draft · 0 needs-rewrite · 36 not-started (45 pages)
+**Progress:** 0 approved · 10 draft · 0 needs-rewrite · 35 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -65,7 +65,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Two pointers | Pattern | Opposite ends, same direction, sort then two pointers | ⬜ not-started |
+| [Two pointers](03-two-pointers/two-pointers.md) | Pattern | Opposite ends, same direction, sort then two pointers | 📝 draft |
 
 ### 04 Sliding Window
 
