@@ -7,7 +7,7 @@ Runs only on your machine. No API key: the interviewer is your logged-in `claude
 ## Run it
 
 ```bash
-make interview-setup   # once: Python env (uv), Kokoro voice (~120 MB), Parakeet speech model (~650 MB)
+make interview-setup   # once: Python env (uv), Kokoro voice (~120 MB), Parakeet speech model (~650 MB), Excalidraw (~6 MB)
 # set INTERVIEW_ENABLED=true in apps/interview/.env
 make interview         # then open http://localhost:8765 (from Windows too, under WSL2)
 ```
@@ -24,11 +24,17 @@ Needs `uv`, `ffmpeg`, and `claude` or `agy` logged in. Use headphones, so the mi
 | `interview/coding_prompts.py` | The coding interview's prompts and JSON schemas |
 | `interview/dsa.py` | The DSA problem catalogue, problem folders, stubs, the phase plan, and runs through `practice/dsa/runner.py check` |
 | `interview/coding_views.py` | A coding interview's files: `solution.py` or `.ts`, `runs.md`, and `plan.md` once it's over |
+| `interview/design.py` | The system design interview ([F09](../../docs/features/F09-system-design-and-design-interviews.md)): cases, the brief → timed steps with the whiteboard → the six-area debrief |
+| `interview/design_prompts.py` | The system design interview's prompts and JSON schemas |
+| `interview/design_views.py` | A design interview's files: `whiteboard.excalidraw`, the notes and board in `transcript.md`, and `plan.md` once it's over |
+| `interview/whiteboard.py` | Reads an Excalidraw scene as text for the interviewer: shapes, labelled arrows, free text, and what changed |
+| `interview/rounds.py` | What the timed rounds (coding, design) share: phase times, the clock line, the per-session turn lock |
 | `interview/prompts.py` | Every prompt and the JSON schema each reply must match |
 | `interview/brains.py` | Runs `claude -p` or `agy -p` headless and continues the conversation (`--resume` / `-r`) |
 | `interview/speech.py` | Kokoro TTS and Parakeet STT, loaded on first use |
 | `interview/handbook.py` | Reads `concepts/`: written pages, TL;DRs, and what each track README plans |
 | `interview/sessions.py` | Saves each interview under `interviews/<date>-<slug>/` |
+| `scripts/vendor.py` | Downloads Excalidraw and React (pinned, sha512-checked) into `static/vendor/`, which git ignores; run by `make interview-setup` |
 | `static/` | The page: plain HTML, CSS and JavaScript, no build step. The coding room's editor is a textarea over a highlighted copy of its text (`CodeEditor` in `app.js`): indentation keys, no autocomplete. Live captions: `LiveTranscript` in `app.js` cuts the mic audio into phrases at 600 ms pauses and transcribes each one while you talk |
 
 ## Settings (`.env`)

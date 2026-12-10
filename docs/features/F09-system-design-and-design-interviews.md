@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| Planned | [F01 Handbook structure](F01-handbook-structure.md), [F02 Concept page template](F02-concept-template.md), [F03 Review workflow](F03-review-workflow.md), [F04 Diagrams](F04-diagrams.md), [F07 Interview practice](F07-interview-practice.md), [F08 DSA and coding interviews](F08-dsa-and-coding-interviews.md) |
+| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F02 Concept page template](F02-concept-template.md), [F03 Review workflow](F03-review-workflow.md), [F04 Diagrams](F04-diagrams.md), [F07 Interview practice](F07-interview-practice.md), [F08 DSA and coding interviews](F08-dsa-and-coding-interviews.md) |
 
 ## In short
 
@@ -75,7 +75,7 @@ A new mode in the interview app ([F07](F07-interview-practice.md)). It reuses th
 - one or two curveballs: a region outage, ten times the traffic, a hot key;
 - a rubric for your level, and a short reference design for the debrief.
 
-For a case from the track, the brief comes from its design page, so the interview tests what you studied. For an unseen case, the interviewer writes it from general knowledge.
+For a case from the track, the brief comes from its design page, so the interview tests what you studied. Until that page is written, and for an unseen case, the interviewer writes it from general knowledge; the setup says which. The page never receives the brief, and for an unseen case the plan page doesn't name the prompt: you hear it when the interview starts.
 
 **The interview.** The page has a whiteboard in the middle, a notes panel for estimates on the side, the transcript below and a timer above. The timer follows the book's time budget for a 45-minute round (scaled up for 60 minutes):
 
@@ -90,9 +90,16 @@ How it behaves:
 
 - **You drive.** The interviewer doesn't lead you through the steps. It answers, questions and sometimes pushes, like a real one. When a step runs well over its time, it moves you on ("Let's assume that works; I'd like to dig into…"), and the debrief records it.
 - **It reads your whiteboard.** Each time it replies, the app turns the whiteboard into text: the boxes and their labels, the arrows with what they carry, the notes, and what changed since the last turn. So the interviewer can ask "what happens when this cache misses?" about your actual drawing.
-- **Talking is the main input.** Voice and typing work as in F07; the whiteboard and the notes go along with every turn.
+- **Talking is the main input.** The mic stays on while you draw (Alt+M turns it off; you can also type). What you said reaches the interviewer, with the whiteboard and the notes, at each turn:
+  - when you press **Send** (`Ctrl`+`Enter`);
+  - when you pause, during the scoping step, or after a question in the later steps (you can turn this off);
+  - on a routine look at your board every three minutes after the scoping step, if something changed;
+  - after 90 seconds with no speech, typing or drawing, so it can check in;
+  - when a step runs a minute over its time, or the interview runs over.
+- **The whiteboard as text** lists each shape with its label (and the shape it sits inside), each arrow as `"A" → "B": "label"` (from Excalidraw's bindings, or the nearest shape within 40 px of each end), free text, and a count of freehand strokes and images. The full board goes with a turn only when it changed, with a list of what changed; the notes only when they changed.
+- **The opening prompt stays pinned** above the conversation, and the board and notes are saved every few seconds, so a reload keeps them.
 
-**The whiteboard** is Excalidraw, the open-source sketching tool many remote interviews use, bundled with the app so it works offline. A Mermaid text box was the other option (owner's choice: Excalidraw, 2026-12-10); the AI reads it exactly, but typing diagram syntax under time pressure is nothing like a whiteboard.
+**The whiteboard** is Excalidraw, the open-source sketching tool many remote interviews use, bundled with the app so it works offline. `make interview-setup` downloads Excalidraw 0.17.6 and React 18.3.1 from the npm registry (about 6 MB), checks each package against its published sha512, and unpacks only the files the page needs into `apps/interview/static/vendor/`, which git ignores (`scripts/vendor.py`). Without it the round still runs with the notes panel only. A Mermaid text box was the other option (owner's choice: Excalidraw, 2026-12-10); the AI reads it exactly, but typing diagram syntax under time pressure is nothing like a whiteboard.
 
 **Debrief.** The F07 verdict scale, plus:
 
@@ -101,7 +108,7 @@ How it behaves:
 - **What a strong design had that yours didn't:** missing parts, unhandled failures, questions you didn't ask. Compared with the reference design.
 - The design and Backend pages to review.
 
-**Saved sessions** go to `interviews/<yyyy-mm-dd>-system-design-<case>/`, like F07, with two extra files: `whiteboard.excalidraw` (opens again in Excalidraw) and `whiteboard.svg` (an image of your final drawing).
+**Saved sessions** go to `interviews/<yyyy-mm-dd>-system-design-<case>/` (`system-design-unseen` for an unseen prompt), like F07: `inputs.md` (the setup and the opening prompt), `plan.md` (the brief, written only after the interview), `transcript.md` (each line with its time and step, then your notes and the final whiteboard read as text), `feedback.md` (with the drawing embedded), `session.json`, and two extra files: `whiteboard.excalidraw` (opens again in Excalidraw) and `whiteboard.svg` (an image of your final drawing, exported by the page when the interview ends).
 
 ### 3. How the app grows
 
@@ -131,8 +138,8 @@ Each step is one review round.
 1. **Template and index:** `templates/design.md`; `concepts/system-design/README.md` with the three sections and the `↪` rows; the track row in the root README and in F01; the `system-design` commit scope and layout row in `CLAUDE.md`.
 2. **01 Foundations.**
 3. **02 Building blocks**, then **03 Case studies**, two case studies per round (each one is long and has several diagrams).
-4. **The whiteboard:** Excalidraw bundled in the app, turned into text for the interviewer, and saved as `.excalidraw` and `.svg`.
-5. **The system design interview mode:** the brief, the steps and timer, the debrief.
+4. ~~**The whiteboard**~~ (done 2026-12-10): Excalidraw bundled in the app (`scripts/vendor.py`), turned into text for the interviewer (`whiteboard.py`), and saved as `.excalidraw` and `.svg`.
+5. ~~**The system design interview mode**~~ (done 2026-12-10): the *System design* tab in `apps/interview` (`design.py`, `design_prompts.py`, `design_views.py`, with the timer and turn lock shared with the coding round in `rounds.py`): 12 cases from the book and 14 unseen prompts, the brief, the steps and timer, the six-area debrief. Until steps 1–3 are written, every brief comes from the interviewer's own knowledge.
 6. Later: a diagram of the interview flow for this page; volume 2 of the book as a fourth section if the owner gets it; a *full loop* mode that runs a coding round, a design round and a concept round back to back like an onsite.
 
 **Decided** (owner, 2026-12-10): the whiteboard is Excalidraw.

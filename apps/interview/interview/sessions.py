@@ -91,6 +91,11 @@ def save(s: dict) -> None:
 
         coding_views.write(d, s)
         return
+    if s.get("mode") == "design":
+        from . import design_views  # the system design interview's own files (F09)
+
+        design_views.write(d, s)
+        return
     (d / "inputs.md").write_text(_inputs_md(s))
     if s.get("plan"):
         (d / "plan.md").write_text(_plan_md(s))

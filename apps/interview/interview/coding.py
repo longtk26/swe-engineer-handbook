@@ -7,38 +7,21 @@ gets until the interview is over, and plan.md is written only then. Code runs th
 import hashlib
 import json
 import re
-import threading
-from datetime import datetime
 from pathlib import Path
 
 from . import brains, dsa, sessions
 from . import coding_prompts as cp
 from .config import CLI_HOME, INTERVIEWS, REPO, Settings
+from .rounds import ENDED, clock, mmss, phase_times
+from .rounds import background as _background
+from .rounds import elapsed as _elapsed
+from .rounds import model_for as _model
+from .rounds import turn_lock as _turn_lock
 
 PLAN_TIMEOUT = 600
 TURN_TIMEOUT = 240
 BRIEF_ATTEMPTS = 3  # the first brief, then up to two fixes when the reference and the tests disagree
 MAX_CODE = 12_000  # characters of code sent to the interviewer
-ENDED = ("feedback", "feedback_failed", "done")
-
-
-def _model(s: dict, settings: Settings) -> str:
-    return settings.claude_model if s["brain"] == "claude" else (s.get("model") or settings.agy_model)
-
-
-def _background(target, *args) -> None:
-    threading.Thread(target=target, args=args, daemon=True).start()
-
-
-def _elapsed(s: dict) -> int:
-    if not s.get("started_at"):
-        return 0
-    end = datetime.fromisoformat(s["ended_at"]) if s.get("ended_at") else datetime.now()
-    return max(0, int((end - datetime.fromisoformat(s["started_at"])).total_seconds()))
-
-
-def mmss(seconds: int) -> str:
-    return f"{seconds // 60}:{seconds % 60:02d}"
 
 
 # ---- Setting up ----------------------------------------------------------------------------------
@@ -210,15 +193,6 @@ def replan(sid: str, settings: Settings) -> None:
 
 # ---- The interview -------------------------------------------------------------------------------
 
-_busy: dict[str, threading.Lock] = {}
-_busy_guard = threading.Lock()
-
-
-def _turn_lock(sid: str) -> threading.Lock:
-    with _busy_guard:
-        return _busy.setdefault(sid, threading.Lock())
-
-
 def _numbered(code: str) -> str:
     code = code if len(code) <= MAX_CODE else code[:MAX_CODE] + "\n… (cut)"
     return "\n".join(f"{i:>3} | {line}" for i, line in enumerate(code.splitlines(), 1)) or "(empty)"
@@ -226,18 +200,6 @@ def _numbered(code: str) -> str:
 
 def _digest(code: str) -> str:
     return hashlib.sha1(code.encode()).hexdigest()
-
-
-def _phase(s: dict) -> dict:
-    return next(p for p in s["plan"]["phases"] if p["id"] == s["phase"])
-
-
-def _clock(s: dict) -> str:
-    used = _elapsed(s)
-    since = next((e["at"] for e in reversed(s["phase_log"]) if e["phase"] == s["phase"]), 0)
-    ph = _phase(s)
-    return (f"Time: {mmss(used)} of {s['minutes']}:00 used. Phase: {ph['id']} ({ph['label']}), planned {ph['minutes']} "
-            f"min, {mmss(used - since)} so far.")
 
 
 def _ask(s: dict, settings: Settings, prompt: str) -> dict:
@@ -310,7 +272,7 @@ def turn(sid: str, event: str, said: str, code: str | None, quiet: int, settings
         runs = [r for r in s["runs"] if r.get("new", True)]
         run_text = "; ".join(f"{r['kind']} run at {mmss(r['at'])}: {r['summary']}" + (f"\n{r['details']}" if r.get("details") else "")
                              for r in runs[-2:])
-        prompt = cp.turn(event, said, new_code, run_text, _clock(s), _phase(s), len(s["hints_given"]),
+        prompt = cp.turn(event, said, new_code, run_text, clock(s), len(s["hints_given"]),
                          bool(s.get("hints")), quiet)
         data = _ask(s, settings, prompt)
         action, say = data.get("action", "listen"), str(data.get("say", "")).strip()
@@ -387,18 +349,6 @@ def finish(sid: str, settings: Settings) -> None:
 
 
 # ---- The debrief ---------------------------------------------------------------------------------
-
-
-def phase_times(s: dict) -> list[dict]:
-    log, end = s.get("phase_log", []), _elapsed(s)
-    out = []
-    for p in s["plan"]["phases"]:
-        spent = 0
-        for i, e in enumerate(log):
-            if e["phase"] == p["id"]:
-                spent += (log[i + 1]["at"] if i + 1 < len(log) else end) - e["at"]
-        out.append({"id": p["id"], "label": p["label"], "planned": p["minutes"] * 60, "spent": spent})
-    return out
 
 
 def _next_options(s: dict) -> str:

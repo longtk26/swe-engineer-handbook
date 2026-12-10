@@ -14,7 +14,7 @@ How the handbook works. Each feature has its own page, written in plain language
 | [F06](F06-handbook-website.md) | Handbook website | In progress | F01, F02, F04, F05, F08 | A public website for reading the handbook: Next.js on Vercel, a Go API, Markdown as the source of truth |
 | [F07](F07-interview-practice.md) | Interview practice | In progress | F01, F02, F03, F08, F09 | A local, spoken mock interview from the handbook or a job posting, with feedback and drafts of missing pages |
 | [F08](F08-dsa-and-coding-interviews.md) | DSA and coding interviews | In progress | F01, F02, F03, F06, F07, F09 | A DSA track on the NeetCode roadmap, problems you run locally against tests, and a mock coding interview |
-| [F09](F09-system-design-and-design-interviews.md) | System design and design interviews | Planned | F01, F02, F03, F04, F07, F08 | A system design track ordered like the System Design Interview book, and a timed design interview on a whiteboard |
+| [F09](F09-system-design-and-design-interviews.md) | System design and design interviews | In progress | F01, F02, F03, F04, F07, F08 | A system design track ordered like the System Design Interview book, and a timed design interview on a whiteboard |
 
 **Status:** *Planned* = agreed, not built yet. *In progress* = partly built, or may still change. *Done* = working as described.
 

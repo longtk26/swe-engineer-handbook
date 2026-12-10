@@ -298,7 +298,7 @@ EVENTS = {
 }
 
 
-def turn(event: str, said: str, code: str | None, run: str, clock: str, phase: dict, hints_used: int, hints: bool,
+def turn(event: str, said: str, code: str | None, run: str, clock: str, hints_used: int, hints: bool,
          quiet: int) -> str:
     code_part = f"Code now:\n{code}" if code is not None else "Code: unchanged since your last turn."
     return f"""[{EVENTS[event].format(quiet=quiet)}]

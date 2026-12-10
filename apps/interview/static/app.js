@@ -238,7 +238,7 @@ async function homeView() {
 }
 
 async function newView() {
-  const [tracks, voices, problems] = await Promise.all([api("/api/handbook"), api("/api/voices").catch(() => [status.voice]), api("/api/dsa/problems").catch(() => [])]);
+  const [tracks, voices, problems, cases] = await Promise.all([api("/api/handbook"), api("/api/voices").catch(() => [status.voice]), api("/api/dsa/problems").catch(() => []), api("/api/design/cases").catch(() => [])]);
   let mode = "job";
   const f = {
     title: h("input", { type: "text", placeholder: "Backend Engineer (Go)" }),
@@ -290,10 +290,12 @@ async function newView() {
       h("p", { class: "small muted" }, "Type what you want to be interviewed on: the interviewer reads your whole handbook, picks the pages that fit, and suggests pages for what's missing. Or tick pages below to be tested on those only.")),
     h("div", {}, h("label", {}, "Pages to be tested on (optional)"), tree));
   const code = codingSetup(problems);
+  const design = designSetup(cases);
   const tabs = h("div", { class: "tabs" },
     h("button", { class: "on", onclick: (e) => setMode("job", e) }, "Job interview"),
     h("button", { onclick: (e) => setMode("handbook", e) }, "From my handbook"),
-    h("button", { onclick: (e) => setMode("coding", e) }, "Coding interview"));
+    h("button", { onclick: (e) => setMode("coding", e) }, "Coding interview"),
+    h("button", { onclick: (e) => setMode("design", e) }, "System design"));
   const spokenOnly = [];
   function setMode(m, e) {
     mode = m;
@@ -301,8 +303,9 @@ async function newView() {
     jobPane.hidden = m !== "job";
     bookPane.hidden = m !== "handbook";
     code.pane.hidden = m !== "coding";
-    spokenOnly.forEach((el) => (el.hidden = m === "coding"));
-    go.textContent = m === "coding" ? "Prepare the problem" : "Plan the interview";
+    design.pane.hidden = m !== "design";
+    spokenOnly.forEach((el) => (el.hidden = m === "coding" || m === "design"));
+    go.textContent = m === "coding" ? "Prepare the problem" : m === "design" ? "Prepare the design round" : "Plan the interview";
   }
   const err = h("p", { class: "error" });
   const go = h("button", { class: "primary", onclick: submit }, "Plan the interview");
@@ -311,8 +314,8 @@ async function newView() {
     go.disabled = true;
     localStorage.voice = f.voice.value;
     try {
-      if (mode === "coding") {
-        const s = await post("/api/sessions", { mode, ...code.values(), brain: f.brain.value, model: f.model.value, voice: f.voice.value });
+      if (mode === "coding" || mode === "design") {
+        const s = await post("/api/sessions", { mode, ...(mode === "coding" ? code.values() : design.values()), brain: f.brain.value, model: f.model.value, voice: f.voice.value });
         location.hash = `#/s/${s.id}`;
         return;
       }
@@ -328,7 +331,7 @@ async function newView() {
   const qBox = h("div", {}, h("label", {}, "Questions"), f.n), fuBox = h("div", {}, h("label", {}, "Follow-ups"), f.fu);
   spokenOnly.push(qBox, fuBox);
   render(
-    h("h1", {}, "New interview"), tabs, jobPane, bookPane, code.pane,
+    h("h1", {}, "New interview"), tabs, jobPane, bookPane, code.pane, design.pane,
     h("h2", {}, "Settings"),
     h("div", { class: "row" },
       qBox, fuBox,
@@ -342,13 +345,19 @@ async function sessionView(id) {
   const s = await api(`/api/sessions/${id}`);
   const views = s.mode === "coding"
     ? { planning: waitView, feedback: waitView, ready: codingPlanView, plan_failed: failView, feedback_failed: failView, interviewing: codingRoomView, done: codingReportView }
-    : { planning: waitView, feedback: waitView, ready: planView, plan_failed: failView, feedback_failed: failView, interviewing: roomView, done: reportView };
+    : s.mode === "design"
+      ? { planning: waitView, feedback: waitView, ready: designPlanView, plan_failed: failView, feedback_failed: failView, interviewing: designRoomView, done: designReportView }
+      : { planning: waitView, feedback: waitView, ready: planView, plan_failed: failView, feedback_failed: failView, interviewing: roomView, done: reportView };
   (views[s.state] || planView)(s);
 }
 
 function waitView(s) {
   const coding = s.mode === "coding";
-  const what = s.state === "planning"
+  const what = s.mode === "design"
+    ? (s.state === "planning"
+      ? `Preparing the design round with ${s.brain}: writing the interviewer's brief, its numbers, deep dives and a reference design… (usually 1–2 min)`
+      : `Reading your whiteboard, notes and transcript, then writing your debrief with ${s.brain}… (usually under a minute)`)
+    : s.state === "planning"
     ? (coding ? `Preparing the problem with ${s.brain}: writing the interviewer's brief and checking its solution against the tests… (usually 1–3 min)`
       : `Planning the interview with ${s.brain}: reading the job description and your handbook… (usually 30–90 s)`)
     : (coding ? `Running your final code against every test case, then writing your debrief with ${s.brain}… (usually under a minute)`
@@ -407,7 +416,7 @@ async function startInterview(s, btn) {
   try {
     await navigator.mediaDevices.getUserMedia({ audio: true }).then((st) => (mic.stream = st)).catch(() => null);
     const r = await post(`/api/sessions/${s.id}/start`);
-    (s.mode === "coding" ? codingRoomView : roomView)(await api(`/api/sessions/${s.id}`), r.say);
+    ({ coding: codingRoomView, design: designRoomView }[s.mode] || roomView)(await api(`/api/sessions/${s.id}`), r.say);
   } catch (e) { alert(e.message); btn.disabled = false; btn.textContent = "Start the interview"; }
 }
 
@@ -1076,3 +1085,342 @@ function codingReportView(s) {
   } catch { /* the server is down: the route will show the error */ }
   route();
 })();
+
+// ---- system design interview (F09) ------------------------------------------------------------------
+// A whiteboard (Excalidraw, from static/vendor/) in the middle, the conversation and a notes panel beside it.
+// The whiteboard and the notes go to the interviewer, read as text, with every turn.
+
+const DESIGN_LEVEL = { mid: "Mid-level", senior: "Senior" };
+const AREA_NAME = { scoping: "Scoping", estimation: "Estimation", high_level_design: "High-level design", deep_dive: "Deep dive and trade-offs", communication: "Communication and driving", time_management: "Time management" };
+
+function loadScript(src) {
+  return new Promise((resolve, reject) => {
+    const el = document.createElement("script");
+    el.src = src;
+    el.onload = resolve;
+    el.onerror = () => reject(new Error(`couldn't load ${src}`));
+    document.head.append(el);
+  });
+}
+async function loadExcalidraw() {
+  if (window.ExcalidrawLib) return window.ExcalidrawLib;
+  window.EXCALIDRAW_ASSET_PATH = "/static/vendor/excalidraw/";
+  await loadScript("/static/vendor/react.production.min.js");
+  await loadScript("/static/vendor/react-dom.production.min.js");
+  await loadScript("/static/vendor/excalidraw/excalidraw.production.min.js");
+  return window.ExcalidrawLib;
+}
+
+function designSetup(cases) {
+  const groups = { "02-building-blocks": "Building blocks", "03-case-studies": "Case studies" };
+  const caseSel = h("select", {},
+    h("option", { value: "unseen" }, "Unseen: a common prompt the book doesn't cover"),
+    Object.entries(groups).map(([sec, label]) => h("optgroup", { label }, cases.filter((c) => c.section === sec).map((c) =>
+      h("option", { value: c.slug }, `${c.title}${c.written ? "" : " · no page yet"}`)))));
+  const level = h("select", {}, Object.entries(DESIGN_LEVEL).map(([v, n]) => h("option", { value: v, selected: v === (localStorage.designLevel || "mid") }, n)));
+  const minutes = h("select", {}, [45, 60].map((v) => h("option", { value: v }, `${v} minutes`)));
+  const about = h("p", { class: "small muted" });
+  const explain = () => {
+    const c = cases.find((x) => x.slug === caseSel.value);
+    about.textContent = !c
+      ? "The interviewer picks a common design prompt the book doesn't cover, so you test whether the method carries over to a new problem. You hear it when the interview starts."
+      : c.written ? `The brief comes from your page for this design (${c.page}), so the interview tests what you studied.`
+        : "There's no handbook page for this design yet, so the interviewer writes its brief from its own knowledge.";
+  };
+  caseSel.addEventListener("change", explain);
+  explain();
+  const warn = status.whiteboard ? null : h("p", { class: "error small" }, "The whiteboard isn't installed yet: run make interview-setup (it downloads Excalidraw, about 6 MB). Until then you can use the notes panel only.");
+  const pane = h("div", { class: "stack", hidden: true },
+    h("p", { class: "muted" }, "A mock system design round: scope a vague prompt, estimate, draw a high-level design on the whiteboard, go deep on the hard parts and defend your choices, within the time of a real round. You drive; the interviewer answers, pushes and keeps time."),
+    h("div", { class: "row" }, h("div", { class: "grow" }, h("label", {}, "Design"), caseSel), h("div", {}, h("label", {}, "Level"), level), h("div", {}, h("label", {}, "Length"), minutes)),
+    about, warn);
+  return {
+    pane,
+    values() {
+      localStorage.designLevel = level.value;
+      return { case: caseSel.value, level: level.value, minutes: +minutes.value };
+    },
+  };
+}
+
+const STEP_HELP = {
+  scope: "Ask about features, users, scale and constraints; agree on the scope; estimate the load and storage.",
+  high_level: "Draw the main parts and walk through the main flows; check the design fits the numbers.",
+  deep_dive: "Go deep on the hard parts: compare options, choose, and say why. Handle what the interviewer throws in.",
+  wrap_up: "Recap; name the bottlenecks, failure handling, monitoring, and what changes at ten times the scale.",
+};
+
+function designPlanView(s) {
+  const startBtn = h("button", { class: "primary", onclick: () => startInterview(s, startBtn) }, "Start the interview");
+  render(
+    h("h1", {}, "System design interview"),
+    h("p", {}, `${DESIGN_LEVEL[s.level]} · ${s.minutes} minutes · ${s.case_title || "unseen prompt"}`),
+    h("p", { class: "muted" }, `The interviewer's brief is ready (${s.case_note}). It holds the numbers it gives only when you ask, the areas it will dig into, and a reference design for the debrief.`),
+    h("h2", {}, "How it goes"),
+    h("table", {}, h("tr", {}, h("th", {}, "Step"), h("th", {}, "Time"), h("th", {}, "What you do")),
+      s.plan.phases.map((ph) => h("tr", {}, h("td", {}, ph.label), h("td", { style: "white-space:nowrap" }, `${ph.minutes} min`), h("td", { class: "small" }, STEP_HELP[ph.id])))),
+    h("div", { class: "card stack" },
+      h("p", { class: "small muted" }, "Use headphones. The mic stays on: talk through your thinking as you draw. Questions are sent when you pause; otherwise ",
+        h("kbd", {}, "Ctrl"), "+", h("kbd", {}, "Enter"), " sends what you said, ", h("kbd", {}, "Alt"), "+", h("kbd", {}, "M"),
+        " turns the mic on or off. The interviewer sees your whiteboard and notes as you go."),
+      status.whiteboard ? null : h("p", { class: "error small" }, "The whiteboard isn't installed: run make interview-setup first, or use the notes panel only."),
+      startBtn),
+  );
+}
+
+function designRoomView(s, sayNow) {
+  document.body.classList.add("wide");
+  const phases = s.plan.phases;
+  const startedAt = new Date(s.started_at).getTime();
+  const elapsed = () => (Date.now() - startedAt) / 1000;
+  const lastLog = (s.phase_log || []).filter((e) => e.phase === s.phase).pop();
+  const st = {
+    busy: false, phase: s.phase, phaseAt: lastLog ? lastLog.at : 0, timeFired: new Set(), totalFired: false,
+    lastActivity: Date.now(), lastTurn: Date.now(), quietFired: false, changedSinceTurn: false, lastSpeech: 0,
+    speaking: false, typed: "", boardVersion: -1, api: null, root: null, saved: "",
+  };
+  const lastSay = sayNow || [...s.turns].reverse().find((t) => t.role === "interviewer")?.text || "";
+
+  const chips = h("div", { class: "phases" });
+  const clock = h("span", { class: "clock" });
+  function paintPhases() {
+    const i = phases.findIndex((x) => x.id === st.phase);
+    chips.replaceChildren(...phases.map((x, j) => h("span", { class: `phase ${j < i ? "past" : j === i ? "now" : ""}`, title: STEP_HELP[x.id] }, x.label)));
+  }
+  const activity = () => { st.lastActivity = Date.now(); st.quietFired = false; st.changedSinceTurn = true; };
+
+  // conversation
+  const opening = h("blockquote", { class: "small" }, s.opening || lastSay);
+  const sayEl = h("div", { class: "say small-say" }, lastSay);
+  const who = h("div", { class: "small muted" });
+  const log = h("div", { class: "log" });
+  function addLog(role, text) { log.append(h("p", { class: role === "candidate" ? "you" : "" }, h("strong", {}, role === "candidate" ? "You: " : "Interviewer: "), text)); log.scrollTop = log.scrollHeight; }
+  function speak(text) {
+    voice.speak(text, (on) => { st.speaking = on; who.textContent = on ? "Interviewer is speaking…" : ""; who.classList.toggle("speaking", on); if (!on) st.lastActivity = Date.now(); });
+  }
+  const said = h("textarea", { rows: 3, placeholder: "What you say appears here while the mic is on. You can also type." });
+  const micBtn = h("button", { class: "mic small-mic", title: "Alt+M", onclick: toggleMic }, "🎤");
+  const sendBtn = h("button", { class: "primary", title: "Ctrl+Enter", onclick: () => talk("speech") }, "Send");
+  const autoSend = h("input", { type: "checkbox", checked: localStorage.designAuto !== "0", onchange: (e) => (localStorage.designAuto = e.target.checked ? "1" : "0") });
+  const micState = h("span", { class: "small muted" });
+  const err = h("p", { class: "error small" });
+  const notes = h("textarea", { class: "mono notes", rows: 8, placeholder: "Estimates and notes, e.g.\n100M DAU × 10 reads = 1B/day ≈ 12k QPS, peak ×2\n…", oninput: () => { activity(); scheduleSave(); } });
+  notes.value = s.scratch || "";
+
+  async function toggleMic() {
+    err.textContent = "";
+    try {
+      if (mic.on) {
+        const rest = await mic.stop();
+        said.value = [said.value.trim(), rest].filter(Boolean).join(" ").trim();
+        said.readOnly = false;
+        micBtn.classList.remove("rec");
+        micState.textContent = "Mic off: type, or press Alt+M to talk.";
+        return;
+      }
+      st.typed = said.value.trim();
+      await mic.start((text) => {
+        said.value = [st.typed, text].filter(Boolean).join(" ");
+        if (text) { st.lastSpeech = Date.now(); activity(); }
+      });
+      said.readOnly = true;
+      micBtn.classList.add("rec");
+      micState.textContent = "Listening: think out loud.";
+    } catch (e) {
+      mic.on = false;
+      said.readOnly = false;
+      micBtn.classList.remove("rec");
+      micState.textContent = "";
+      err.textContent = `The microphone isn't available (${e.message}): type what you would say instead.`;
+    }
+  }
+  async function takeSaid() {
+    if (!mic.on) { const t = said.value.trim(); said.value = ""; return t; }
+    const typed = st.typed;
+    st.typed = "";
+    return [typed, await mic.take()].filter(Boolean).join(" ").trim();
+  }
+
+  // whiteboard
+  const boardEl = h("div", { class: "board" });
+  const elements = () => (st.api ? st.api.getSceneElements() : s.board || []);
+  function boardSig(els) { let v = 0; for (const e of els) v += (e.version || 0) + (e.isDeleted ? 1 : 0); return `${els.length}:${v}`; }
+  function scheduleSave() { clearTimeout(st.saveTimer); st.saveTimer = setTimeout(saveBoard, 4000); }
+  function saveBoard() {
+    const body = { elements: elements(), scratch: notes.value };
+    const sig = boardSig(body.elements) + body.scratch;
+    if (sig === st.saved) return Promise.resolve();
+    return api(`/api/sessions/${s.id}/board`, { method: "PUT", body: JSON.stringify(body) }).then(() => (st.saved = sig)).catch(() => {});
+  }
+  async function exportSvg() {
+    if (!st.api || !window.ExcalidrawLib?.exportToSvg) return "";
+    try {
+      const svg = await ExcalidrawLib.exportToSvg({ elements: st.api.getSceneElements(), appState: { ...st.api.getAppState(), exportBackground: true, exportWithDarkMode: false, viewBackgroundColor: "#ffffff" }, files: st.api.getFiles() });
+      return svg.outerHTML;
+    } catch { return ""; }
+  }
+  async function mountBoard() {
+    if (!status.whiteboard) {
+      boardEl.replaceChildren(h("div", { class: "board-missing" }, h("p", {}, "The whiteboard isn't installed: run ", h("code", {}, "make interview-setup"), ", then reload this page. Your interview keeps going: write your design in the notes panel.")));
+      return;
+    }
+    try {
+      const Lib = await loadExcalidraw();
+      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+      st.root = ReactDOM.createRoot(boardEl);
+      st.root.render(React.createElement(Lib.Excalidraw, {
+        initialData: { elements: s.board || [], appState: { viewBackgroundColor: dark ? "#191D23" : "#ffffff" }, scrollToContent: true },
+        theme: dark ? "dark" : "light",
+        excalidrawAPI: (a) => { st.api = a; },
+        UIOptions: { canvasActions: { loadScene: false, saveToActiveFile: false, saveAsImage: false } },
+        onChange: (els) => {
+          const sig = boardSig(els);
+          if (st.boardVersion === -1) { st.boardVersion = sig; return; }
+          if (sig !== st.boardVersion) { st.boardVersion = sig; activity(); scheduleSave(); }
+        },
+      }));
+    } catch (e) {
+      boardEl.replaceChildren(h("p", { class: "error" }, `The whiteboard didn't load (${e.message}). Use the notes panel.`));
+    }
+  }
+
+  // turns
+  async function talk(event) {
+    if (st.busy) return;
+    st.busy = true;
+    sendBtn.disabled = true;
+    const text = await takeSaid();
+    if (event === "speech" && !text) { st.busy = false; sendBtn.disabled = false; return; }
+    const quiet = Math.round((Date.now() - st.lastActivity) / 1000);
+    who.textContent = event === "speech" ? `${s.brain} is thinking…` : "";
+    err.textContent = "";
+    try {
+      const r = await post(`/api/sessions/${s.id}/turn`, { event, said: text, elements: elements(), scratch: notes.value, quiet });
+      if (text) addLog("candidate", text);
+      if (r.say) { addLog("interviewer", r.say); sayEl.textContent = r.say; speak(r.say); }
+      else if (who.textContent.endsWith("thinking…")) who.textContent = "";
+      if (r.phase !== st.phase) { st.phase = r.phase; st.phaseAt = elapsed(); paintPhases(); }
+      st.lastTurn = Date.now(); st.changedSinceTurn = false; st.lastSpeech = 0;
+      if (r.state === "feedback") { await wrapUp(); setTimeout(() => sessionView(s.id), 2500); }
+    } catch (e) {
+      if (text) { said.value = [text, said.value].filter(Boolean).join(" "); if (mic.on) st.typed = text; }
+      err.textContent = e.message;
+      who.textContent = "";
+      st.lastTurn = Date.now();
+    } finally {
+      st.busy = false;
+      sendBtn.disabled = false;
+    }
+  }
+  function tick() {
+    const t = elapsed(), ph = phases.find((x) => x.id === st.phase);
+    const inPhase = t - st.phaseAt;
+    clock.textContent = `${ph.label} ${mmss(inPhase)} / ${ph.minutes}:00 · ${mmss(t)} / ${s.minutes}:00`;
+    clock.classList.toggle("over", inPhase > ph.minutes * 60 || t > s.minutes * 60);
+    if (st.busy) return;
+    if (t > s.minutes * 60 && !st.totalFired) { st.totalFired = true; return talk("time"); }
+    if (inPhase > ph.minutes * 60 + 60 && !st.timeFired.has(st.phase)) { st.timeFired.add(st.phase); return talk("time"); }
+    const now = Date.now();
+    if (!st.speaking && !mic.speaking() && now - st.lastActivity > QUIET_SECONDS * 1000 && !st.quietFired) { st.quietFired = true; return talk("silence"); }
+    const text = said.value.trim();
+    const paused = text && !st.speaking && !mic.speaking() && st.lastSpeech && now - st.lastSpeech > PAUSE_MS;
+    if (paused && autoSend.checked && (st.phase === "scope" || text.endsWith("?"))) return talk("speech");
+    if (st.phase !== "scope" && st.changedSinceTurn && now - st.lastTurn > LOOK_SECONDS * 1000) return talk("periodic");
+  }
+
+  async function wrapUp() { // the end, from either side: save the final drawing and its image
+    cleanup();
+    const svg = await exportSvg();
+    await api(`/api/sessions/${s.id}/board`, { method: "PUT", body: JSON.stringify({ elements: elements(), scratch: notes.value, svg }) }).catch(() => {});
+    st.root?.unmount();
+  }
+  async function finish() {
+    if (!confirm("End the interview now and get the debrief?")) return;
+    try { voice.stop(); await wrapUp(); await post(`/api/sessions/${s.id}/finish`); sessionView(s.id); } catch (e) { err.textContent = e.message; }
+  }
+  function onKey(e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); talk("speech"); return; }
+    if (e.altKey && (e.code === "KeyM" || e.key === "m" || e.key === "M")) { e.preventDefault(); toggleMic(); }
+  }
+  const timer = setInterval(tick, 500);
+  let cleaned = false;
+  function cleanup() {
+    if (cleaned) return;
+    cleaned = true;
+    clearInterval(timer);
+    clearTimeout(st.saveTimer);
+    document.removeEventListener("keydown", onKey);
+    window.removeEventListener("hashchange", onLeave);
+    if (mic.on) mic.stop();
+  }
+  function onLeave() { saveBoard(); cleanup(); st.root?.unmount(); }
+  document.addEventListener("keydown", onKey);
+  window.addEventListener("hashchange", onLeave);
+
+  s.turns.forEach((t) => addLog(t.role, t.text));
+  paintPhases();
+  tick();
+  render(
+    h("div", { class: "coding" },
+      h("div", { class: "row" }, h("h1", { class: "grow" }, s.case_title ? `System design: ${s.case_title}` : "System design"), clock,
+        h("button", { class: "danger", onclick: finish }, "End and get feedback")),
+      chips,
+      h("div", { class: "design-grid" },
+        h("div", { class: "stack" },
+          h("div", { class: "card stack" }, h("div", { class: "row" }, h("strong", { class: "grow" }, "Interviewer"), h("button", { onclick: () => speak(sayEl.textContent) }, "Repeat")),
+            h("div", { class: "small muted" }, "Opening prompt"), opening, sayEl, who),
+          h("div", { class: "card stack" },
+            h("div", { class: "row" }, micBtn, h("div", { class: "grow" }, said)),
+            h("div", { class: "row" }, sendBtn, h("span", { class: "grow" }), micState),
+            h("label", { class: "row small check" }, autoSend, "Send when I pause while scoping, or after a question"),
+            err),
+          h("div", { class: "card stack" }, h("strong", {}, "Notes"), notes),
+          h("details", {}, h("summary", { class: "muted" }, "Transcript so far"), log)),
+        h("div", { class: "card board-card" }, boardEl))),
+  );
+  mountBoard();
+  if (lastSay) speak(lastSay);
+  const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
+  if (canRecord && localStorage.answerMode !== "type") toggleMic();
+  else micState.textContent = "Type what you would say, then Send.";
+}
+
+function designReportView(s) {
+  const f = s.feedback, b = s.plan.brief;
+  const used = s.phase_times?.reduce((a, t) => a + t.spent, 0) || 0;
+  const img = h("img", { class: "board-img", alt: "Your final whiteboard", src: `/api/sessions/${s.id}/whiteboard.svg?t=${Date.now()}` });
+  img.addEventListener("error", () => img.replaceWith(h("p", { class: "small muted" }, "No image of the whiteboard was saved.")));
+  render(
+    h("h1", {}, `System design: ${b.title}`),
+    h("div", { class: "card stack" },
+      h("div", { class: "row" }, chip(f.verdict, "done"), h("span", { class: "muted small" }, `${DESIGN_LEVEL[s.level]} · ${mmss(used)} of ${s.minutes}:00`)),
+      h("p", {}, f.overall)),
+    h("h2", {}, "Six areas"),
+    h("table", {}, h("tr", {}, h("th", {}, "Area"), h("th", {}, "Score"), h("th", {}, "What you did"), h("th", {}, "What was missing")),
+      f.areas.map((a) => h("tr", {}, h("td", {}, AREA_NAME[a.area] || a.area), h("td", { class: "score" }, `${a.score}/4`), h("td", { class: "small" }, a.did), h("td", { class: "small" }, a.missing)))),
+    h("p", { class: "small muted" }, `4 strong yes · 3 yes · 2 no · 1 strong no, for a ${DESIGN_LEVEL[s.level].toLowerCase()} candidate.`),
+    h("h2", {}, "Time per step"),
+    h("table", {}, h("tr", {}, h("th", {}, "Step"), h("th", {}, "Spent"), h("th", {}, "Planned")),
+      (s.phase_times || []).map((t) => h("tr", {}, h("td", {}, t.label), h("td", { class: t.spent > t.planned ? "error" : "" }, mmss(t.spent)), h("td", {}, mmss(t.planned))))),
+    h("div", { class: "row", style: "align-items:flex-start" },
+      h("div", { class: "grow" }, h("h3", {}, "Strengths"), h("ul", {}, f.strengths.map((x) => h("li", {}, x)))),
+      h("div", { class: "grow" }, h("h3", {}, "To improve"), h("ul", {}, f.improve.map((x) => h("li", {}, x))))),
+    h("h2", {}, "What a strong design had that yours didn't"),
+    h("ul", {}, f.missing_from_design.map((x) => h("li", {}, x))),
+    h("h2", {}, "Your whiteboard"), img,
+    h("h2", {}, "Reference design"), h("p", {}, b.reference_design),
+    h("details", {}, h("summary", { class: "muted" }, "The interviewer's brief: scope, numbers, estimates, deep dives, curveballs"),
+      h("h3", {}, "Opening"), h("p", {}, b.prompt),
+      h("h3", {}, "Scope"), h("p", {}, h("strong", {}, "In: "), b.scope_in.join("; ")), h("p", {}, h("strong", {}, "Out: "), b.scope_out.join("; ")),
+      h("h3", {}, "Numbers, given only when asked"), h("ul", {}, b.numbers.map((n) => h("li", {}, `${n.name}: ${n.value}`))),
+      h("h3", {}, "Estimates"), h("ul", {}, b.estimates.map((x) => h("li", {}, x))),
+      h("h3", {}, "Deep dives"), h("ul", {}, b.deep_dives.map((d) => h("li", {}, h("strong", {}, `${d.area}: `), d.good))),
+      h("h3", {}, "Curveballs"), h("ul", {}, b.curveballs.map((x) => h("li", {}, x)))),
+    f.review_pages.length ? h("div", {}, h("h2", {}, "Pages to review"), h("ul", {}, f.review_pages.map((x) => h("li", {}, h("code", {}, x))))) : null,
+    h("h2", {}, "Next steps"), h("ol", {}, f.next_steps.map((x) => h("li", {}, x))),
+    h("p", { class: "muted small" }, `Saved in interviews/${s.id}/ (feedback.md, transcript.md, plan.md, whiteboard.excalidraw, whiteboard.svg).`),
+    h("div", { class: "row" },
+      h("button", { onclick: () => post(`/api/sessions/${s.id}/finish`).then(() => sessionView(s.id)) }, "Write the feedback again"),
+      h("button", { class: "primary", onclick: () => (location.hash = "#/new") }, "New interview")),
+  );
+}

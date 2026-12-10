@@ -6,12 +6,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from . import brains, coding, dsa, engine, handbook, sessions, speech
+from . import brains, coding, design, dsa, engine, handbook, sessions, speech
 from .config import STATIC, Settings
 
 
 class NewSession(BaseModel):
-    mode: str = Field(pattern="^(job|handbook|coding)$")
+    mode: str = Field(pattern="^(job|handbook|coding|design)$")
     title: str = ""
     company_name: str = ""
     company: str = ""
@@ -27,16 +27,26 @@ class NewSession(BaseModel):
     problem_source: str = Field("studied", pattern="^(studied|unseen|specific)$")
     problem: str = ""
     lang: str = Field("py", pattern="^(py|ts)$")
-    level: str = Field("medium", pattern="^(easy|medium|hard)$")
+    level: str = Field("medium", pattern="^(easy|medium|hard|mid|senior)$")  # coding: easy-hard; design: mid, senior
     minutes: int = Field(45, ge=20, le=90)
     hints: bool = True
+    # system design mode (F09)
+    case: str = ""
 
 
 class Turn(BaseModel):
     event: str = Field(pattern="^(speech|run|silence|periodic|time|hint)$")
     said: str = Field("", max_length=20000)
-    code: str | None = Field(None, max_length=100000)
+    code: str | None = Field(None, max_length=100000)  # coding
+    elements: list | None = None  # system design: the whiteboard's Excalidraw elements
+    scratch: str | None = Field(None, max_length=20000)  # system design: the notes panel
     quiet: int = Field(0, ge=0)
+
+
+class Board(BaseModel):
+    elements: list | None = None
+    scratch: str | None = Field(None, max_length=20000)
+    svg: str = Field("", max_length=design.MAX_SVG)
 
 
 class Code(BaseModel):
@@ -64,15 +74,19 @@ class Speak(BaseModel):
 def create_app(settings: Settings) -> FastAPI:
     app = FastAPI(title="Handbook interview", docs_url=None, redoc_url=None)
 
+    rounds = {"coding": coding, "design": design}  # the timed rounds, each with its own flow (F08, F09)
+
     def get(sid: str) -> dict:
         try:
-            return coding.public(sessions.load(sid))  # a coding interview's brief stays private until it ends
+            s = sessions.load(sid)
         except KeyError:
             raise HTTPException(404, "no such interview") from None
+        return rounds[s["mode"]].public(s) if s.get("mode") in rounds else s  # a round's brief stays private
 
-    def coding_mode(sid: str) -> bool:
+    def flow(sid: str):
+        """The module that runs this session: coding, design, or engine for the spoken interviews."""
         try:
-            return sessions.load(sid).get("mode") == "coding"
+            return rounds.get(sessions.load(sid).get("mode"), engine)
         except KeyError:
             raise HTTPException(404, "no such interview") from None
 
@@ -95,6 +109,7 @@ def create_app(settings: Settings) -> FastAPI:
             "speed": settings.tts_speed,
             "stt_model": settings.stt_model,
             "pages": len(handbook.pages()),
+            "whiteboard": (STATIC / "vendor" / "excalidraw" / "excalidraw.production.min.js").is_file(),
         }
 
     @app.get("/api/handbook")
@@ -104,6 +119,10 @@ def create_app(settings: Settings) -> FastAPI:
     @app.get("/api/dsa/problems")
     def dsa_problems():
         return dsa.problems()
+
+    @app.get("/api/design/cases")
+    def design_cases():
+        return design.cases()
 
     @app.get("/api/voices")
     def voices():
@@ -144,11 +163,14 @@ def create_app(settings: Settings) -> FastAPI:
             raise HTTPException(400, "type what to be interviewed on, or pick handbook pages")
         if body.brain not in brains.available():
             raise HTTPException(400, f"{body.brain} is not installed")
-        if body.mode == "coding":
-            fields, slug = run(coding.choose, body.model_dump())
+        if body.mode in rounds:
+            if body.mode == "design" and body.level not in design.LEVELS:
+                raise HTTPException(400, "level must be mid or senior")
+            mod = rounds[body.mode]
+            fields, slug = run(mod.choose, body.model_dump())
             s = sessions.create(fields, slug)
-            engine._background(coding.plan, s["id"], settings)
-            return coding.public(s)
+            engine._background(mod.plan, s["id"], settings)
+            return mod.public(s)
         s = sessions.create(body.model_dump())
         engine._background(engine.plan, s["id"], settings)
         return s
@@ -159,7 +181,7 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.post("/api/sessions/{sid}/replan")
     def replan(sid: str):
-        run(coding.replan if coding_mode(sid) else engine.replan, sid, settings)
+        run(flow(sid).replan, sid, settings)
         return get(sid)
 
     @app.post("/api/sessions/{sid}/gaps/{i}/draft")
@@ -174,7 +196,7 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.post("/api/sessions/{sid}/start")
     def start(sid: str):
-        return run(coding.start if coding_mode(sid) else engine.start, sid, settings)
+        return run(flow(sid).start, sid, settings)
 
     @app.post("/api/sessions/{sid}/answer")
     def answer(sid: str, body: Answer):
@@ -182,16 +204,33 @@ def create_app(settings: Settings) -> FastAPI:
 
     @app.post("/api/sessions/{sid}/finish")
     def finish(sid: str):
-        run(coding.finish if coding_mode(sid) else engine.finish, sid, settings)
+        run(flow(sid).finish, sid, settings)
         return get(sid)
 
     @app.post("/api/sessions/{sid}/turn")
-    def coding_turn(sid: str, body: Turn):
+    def round_turn(sid: str, body: Turn):
+        if flow(sid) is design:
+            return run(design.turn, sid, body.event, body.said, body.elements, body.scratch, body.quiet, settings)
+        if flow(sid) is not coding:
+            raise HTTPException(409, "this interview has no timed turns")
         return run(coding.turn, sid, body.event, body.said, body.code, body.quiet, settings)
 
     @app.post("/api/sessions/{sid}/run")
     def coding_run(sid: str, body: Code):
         return run(coding.run, sid, body.code, body.input)
+
+    @app.put("/api/sessions/{sid}/board")
+    def design_board(sid: str, body: Board):
+        run(design.save_board, sid, body.elements, body.scratch, body.svg)
+        return {"ok": True}
+
+    @app.get("/api/sessions/{sid}/whiteboard.svg")
+    def design_svg(sid: str):
+        get(sid)
+        f = design.svg_path(sid)
+        if not f.is_file():
+            raise HTTPException(404, "no whiteboard image")
+        return FileResponse(f, media_type="image/svg+xml", headers=NO_CACHE)
 
     @app.put("/api/sessions/{sid}/code")
     def coding_code(sid: str, body: Code):

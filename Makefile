@@ -39,7 +39,7 @@ migrate: ## Apply pending migrations (needs the migrate CLI: brew install golang
 db-stop: ## Stop Postgres (data is kept in a Docker volume)
 	cd $(API_DIR) && docker compose stop postgres
 
-interview-setup: ## One-time setup for interview practice: Python env, Kokoro and Parakeet models
+interview-setup: ## One-time setup for interview practice: Python env, Kokoro and Parakeet models, the Excalidraw whiteboard
 	bash $(INTERVIEW_DIR)/scripts/setup.sh
 
 interview: ## Interview practice on :8765, local only (needs INTERVIEW_ENABLED=true in apps/interview/.env)

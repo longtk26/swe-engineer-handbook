@@ -108,6 +108,15 @@ body.wide main { max-width: 1440px; }
 .tok-s { color: #1E6B3A; }
 .tok-n { color: #A04F00; }
 .tok-c { color: var(--muted-fg); font-style: italic; }
+
+/* System design interview (F09): conversation and notes on the left, the whiteboard on the right */
+.design-grid { display: grid; grid-template-columns: minmax(300px, 1fr) 2.4fr; gap: 16px; align-items: start; }
+@media (max-width: 980px) { .design-grid { grid-template-columns: 1fr; } }
+.board-card { padding: 0; overflow: hidden; }
+.board { height: 76vh; min-height: 480px; position: relative; }
+.board-missing { padding: 24px; }
+.notes { font-size: 13px; min-height: 140px; }
+.board-img { max-width: 100%; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
 @media (prefers-color-scheme: dark) {
   .tok-k { color: #C9A2F0; } .tok-s { color: #8FD3A5; } .tok-n { color: #F0B47A; }
   .code-input::selection { background: rgba(142, 174, 235, .3); }

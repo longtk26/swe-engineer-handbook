@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# One-time setup for the interview app (F07): Python env, Kokoro voice model, Parakeet speech model.
+# One-time setup for the interview app (F07): Python env, Kokoro voice model, Parakeet speech model, and the
+# system design whiteboard (F09).
 # Safe to run again; it skips what's already there.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,6 +21,9 @@ done
 # Download the speech-to-text model now (into the Hugging Face cache), so the first answer isn't slow.
 stt=$(grep -sE '^STT_MODEL=' .env | cut -d= -f2- || true)
 uv run python -c "import onnx_asr, sys; m=sys.argv[1]; onnx_asr.load_model(m, quantization='int8' if 'parakeet' in m else None); print('speech model ready:', m)" "${stt:-nemo-parakeet-tdt-0.6b-v2}"
+
+# The system design whiteboard: Excalidraw and React, checked against pinned checksums, into static/vendor/.
+python3 -I scripts/vendor.py
 
 [ -f .env ] || { cp .env.example .env; echo "created apps/interview/.env: set INTERVIEW_ENABLED=true to turn the feature on"; }
 echo "setup done: run make interview"

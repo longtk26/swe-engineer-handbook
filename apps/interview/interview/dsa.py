@@ -13,7 +13,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import handbook
+from . import handbook, rounds
 from .config import REPO
 
 TRACK = REPO / "concepts" / "dsa"
@@ -40,13 +40,7 @@ _ROW = re.compile(r"^\| (\d+) \| \[(.+?)\]\((https://leetcode\.com/problems/([^/
 
 
 def phase_plan(minutes: int) -> list[dict]:
-    """Minutes per phase, scaled from the 45-minute plan; the last phase takes what rounding leaves."""
-    out, used = [], 0
-    for i, (pid, label, base) in enumerate(PHASES):
-        m = minutes - used if i == len(PHASES) - 1 else max(1, round(base * minutes / 45))
-        out.append({"id": pid, "label": label, "minutes": m})
-        used += m
-    return out
+    return rounds.scale(PHASES, minutes)
 
 
 # ---- The catalogue -------------------------------------------------------------------------------
