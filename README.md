@@ -4,7 +4,7 @@ My personal handbook of software engineering knowledge: the concepts I've learne
 
 ## Tracks
 
-Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) roadmap: an ordered list of **sections**, and inside each section, one page per **concept**. The **Basics** track holds the topics every role shares, so start there.
+Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) roadmap: an ordered list of **sections**, and inside each section, one page per **concept**. The **Basics** track holds the topics every role shares, so start there. The **DSA** track prepares for coding interviews: it follows the [NeetCode roadmap](https://neetcode.io/roadmap), and each section ends with the problems to solve.
 
 | Track | Based on | Status |
 |---|---|---|
@@ -13,6 +13,7 @@ Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) road
 | [Frontend](concepts/frontend/) | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Indexed; no section written yet |
 | [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: section 01 approved; sections 02, 03, 04, 06, 09, 12, 16, 17 and 18 started |
 | [DevOps](concepts/devops/) | [roadmap.sh/devops](https://roadmap.sh/devops) | In progress: section 15 approved |
+| [DSA](concepts/dsa/) | [neetcode.io/roadmap](https://neetcode.io/roadmap) | Indexed; no section written yet |
 
 ## How to read it
 

@@ -1,0 +1,183 @@
+---
+title: DSA track
+track: dsa
+roadmap: https://neetcode.io/roadmap
+---
+
+# DSA track
+
+Data structures and algorithms for coding interviews: the core data structures, the patterns that solve most interview problems, and how to explain a solution out loud while you code it.
+
+The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
+
+**Progress:** 0 approved · 0 draft · 0 needs-rewrite · 45 not-started (45 pages)
+
+**Problems:** 0/150 solved (core 0/78)
+
+Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on another page. The **Group** column says whether a page explains a data structure, an algorithm or a pattern; **Covers** lists the topics it includes.
+
+## Sections
+
+| # | Section | Pages | What it's about |
+|---|---|---|---|
+| 01 | [Foundations](01-foundations/) | 5 | Big-O, recursion, sorting, the language toolkit, and how to solve a problem out loud |
+| 02 | [Arrays & Hashing](02-arrays-and-hashing/) | 4 | Arrays, strings and hash maps: the structures most problems start from |
+| 03 | [Two Pointers](03-two-pointers/) | 1 | Two indexes moving through an array to avoid nested loops |
+| 04 | [Sliding Window](04-sliding-window/) | 2 | A window over a contiguous range that grows and shrinks |
+| 05 | [Stack](05-stack/) | 2 | Last in, first out: matching pairs and the next greater element |
+| 06 | [Binary Search](06-binary-search/) | 2 | Halving the search space on sorted data and on answers |
+| 07 | [Linked List](07-linked-list/) | 3 | Nodes joined by pointers: reversal, fast and slow pointers, and LRU caches |
+| 08 | [Trees](08-trees/) | 3 | Binary trees, binary search trees, and recursion over them |
+| 09 | [Tries](09-tries/) | 1 | Prefix trees for words and prefixes |
+| 10 | [Heap / Priority Queue](10-heap-priority-queue/) | 2 | Heaps for the smallest or largest item, top k and running medians |
+| 11 | [Backtracking](11-backtracking/) | 2 | Trying every choice, undoing it, and pruning dead ends |
+| 12 | [Graphs](12-graphs/) | 4 | Graphs and grids: BFS, DFS, topological sort and union-find |
+| 13 | [Advanced Graphs](13-advanced-graphs/) | 3 | Weighted graphs: shortest paths, spanning trees and Eulerian paths |
+| 14 | [1-D Dynamic Programming](14-1d-dynamic-programming/) | 2 | Dynamic programming with one changing value |
+| 15 | [2-D Dynamic Programming](15-2d-dynamic-programming/) | 3 | Dynamic programming over grids, two strings and ranges |
+| 16 | [Greedy](16-greedy/) | 2 | Taking the best local choice, and proving it is safe |
+| 17 | [Intervals](17-intervals/) | 1 | Ranges with a start and an end: merging, overlaps and rooms |
+| 18 | [Math & Geometry](18-math-and-geometry/) | 2 | Matrix tricks and the bits of math interviews use |
+| 19 | [Bit Manipulation](19-bit-manipulation/) | 1 | Working with numbers one bit at a time |
+
+## Concepts by section
+
+### 01 Foundations
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Big-O: time and space complexity | Foundations | Big-O, Big-Theta, amortised cost, space complexity | ⬜ not-started |
+| Recursion and the call stack | Foundations | Base case, recursive case, call stack, stack overflow, memoisation | ⬜ not-started |
+| Sorting algorithms | Foundations | Merge sort, quicksort, counting sort, stable sort, built-in sort with a key | ⬜ not-started |
+| Python and TypeScript for coding interviews | Foundations | Lists, dicts, sets, deque, heapq, Counter, bisect; arrays, Map, Set and what TypeScript lacks | ⬜ not-started |
+| Solving a problem out loud | Foundations | Restate, clarify, examples, brute force, optimise, code, test, complexity | ⬜ not-started |
+
+### 02 Arrays & Hashing
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Arrays and strings | Data structure | Static and dynamic arrays, amortised append, string immutability, encoding strings | ⬜ not-started |
+| Hash maps and sets | Data structure | Hashing, collisions, load factor, average vs worst case | ⬜ not-started |
+| Frequency counting and bucket sort | Pattern | Counting characters, grouping by a key, bucket sort for top k | ⬜ not-started |
+| Prefix sums and products | Pattern | Prefix sums, prefix and suffix products, range queries | ⬜ not-started |
+
+### 03 Two Pointers
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Two pointers | Pattern | Opposite ends, same direction, sort then two pointers | ⬜ not-started |
+
+### 04 Sliding Window
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Sliding window | Pattern | Fixed-size window, variable-size window, counts inside the window | ⬜ not-started |
+| Monotonic deque | Pattern | Deque kept in order, window maximum and minimum | ⬜ not-started |
+
+### 05 Stack
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Stacks | Data structure | Push and pop, matching brackets, evaluating expressions, min stack | ⬜ not-started |
+| Monotonic stack | Pattern | Next greater element, next smaller element, histogram areas | ⬜ not-started |
+
+### 06 Binary Search
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Binary search | Algorithm | Loop invariants, lower and upper bound, rotated arrays, 2D matrices | ⬜ not-started |
+| Binary search on the answer | Pattern | Monotonic condition, minimum feasible value, partitions | ⬜ not-started |
+
+### 07 Linked List
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Linked lists | Data structure | Singly and doubly linked lists, dummy head, in-place reversal, merging | ⬜ not-started |
+| Fast and slow pointers | Pattern | Cycle detection, finding the middle, Floyd's algorithm, a gap of n nodes | ⬜ not-started |
+| Combining a hash map and a linked list | Pattern | LRU cache, copying a list with extra pointers | ⬜ not-started |
+
+### 08 Trees
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Binary trees and traversals | Data structure | Pre-order, in-order, post-order, level order (BFS), building and serialising trees | ⬜ not-started |
+| Binary search trees | Data structure | BST property, search, insert, validation with bounds, in-order gives sorted order | ⬜ not-started |
+| Recursion on trees | Pattern | Passing state down, returning values up, a global best, height and diameter | ⬜ not-started |
+
+### 09 Tries
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Tries | Data structure | Insert, search, prefix search, wildcards, trie with backtracking | ⬜ not-started |
+
+### 10 Heap / Priority Queue
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Heaps and priority queues | Data structure | Binary heap, push and pop, heapify, min-heap vs max-heap | ⬜ not-started |
+| Top k and two heaps | Pattern | Heap of size k, k-way merge, two heaps for a median | ⬜ not-started |
+
+### 11 Backtracking
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Backtracking | Pattern | Decision trees, choose-explore-undo, pruning, constraints such as N-Queens | ⬜ not-started |
+| Subsets, combinations and permutations | Pattern | Include or exclude, start index, used flags, skipping duplicates | ⬜ not-started |
+
+### 12 Graphs
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Graphs and how to store them | Data structure | Nodes and edges, directed and undirected, adjacency list and matrix, grids as graphs | ⬜ not-started |
+| BFS and DFS on graphs and grids | Algorithm | Visited sets, flood fill, multi-source BFS, shortest path in unweighted graphs | ⬜ not-started |
+| Topological sort | Algorithm | Directed acyclic graphs, Kahn's algorithm, DFS order, cycle detection | ⬜ not-started |
+| Union-find | Data structure | Disjoint sets, union by rank, path compression, connected components | ⬜ not-started |
+
+### 13 Advanced Graphs
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Shortest paths: Dijkstra and Bellman-Ford | Algorithm | Dijkstra with a heap, Bellman-Ford, limited number of stops, minimax paths | ⬜ not-started |
+| Minimum spanning trees: Prim and Kruskal | Algorithm | Prim with a heap, Kruskal with union-find | ⬜ not-started |
+| Eulerian paths | Algorithm | Using every edge once, Hierholzer's algorithm | ⬜ not-started |
+
+### 14 1-D Dynamic Programming
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Dynamic programming basics | Pattern | Overlapping subproblems, memoisation, tabulation, state and transition, space optimisation | ⬜ not-started |
+| 1-D dynamic programming patterns | Pattern | Take or skip, ways to decode, unbounded and 0/1 knapsack on one array, longest increasing subsequence, palindromes | ⬜ not-started |
+
+### 15 2-D Dynamic Programming
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Grid and two-sequence DP | Pattern | Paths in a grid, longest common subsequence, edit distance, matching | ⬜ not-started |
+| Knapsack problems | Pattern | 0/1 knapsack, unbounded knapsack, counting the ways, target sums | ⬜ not-started |
+| Interval and state-machine DP | Pattern | dp over ranges, the last choice in a range, states such as holding or cooling down | ⬜ not-started |
+
+### 16 Greedy
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Greedy algorithms | Pattern | Local choices, exchange arguments, furthest reach, last occurrence | ⬜ not-started |
+| Kadane's algorithm | Algorithm | Maximum subarray, resetting a running sum | ⬜ not-started |
+
+### 17 Intervals
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Interval problems | Pattern | Sort by start or end, merge, insert, remove overlaps, sweep line, heap of end times | ⬜ not-started |
+
+### 18 Math & Geometry
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Matrix techniques | Pattern | Transpose and reverse, spiral order with shrinking bounds, in-place markers | ⬜ not-started |
+| Math for coding interviews | Pattern | Digits and carries, fast exponentiation, long multiplication, cycle detection | ⬜ not-started |
+
+### 19 Bit Manipulation
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Bit manipulation | Pattern | Binary, two's complement, AND, OR, XOR, shifts, masks, 32-bit limits in TypeScript | ⬜ not-started |
