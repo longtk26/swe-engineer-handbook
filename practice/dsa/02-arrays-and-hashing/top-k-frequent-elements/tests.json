@@ -1,0 +1,14 @@
+{
+  "function": "top_k_frequent",
+  "compare": "unordered",
+  "signature": {"py": "def top_k_frequent(nums: list[int], k: int) -> list[int]", "ts": "function topKFrequent(nums: number[], k: number): number[]"},
+  "cases": [
+    {"args": [[4, 4, 4, 6, 6, 9], 2], "expected": [4, 6]},
+    {"args": [[7], 1], "expected": [7]},
+    {"args": [[1, 2, 2, 3, 3, 3, 4, 4, 4, 4], 3], "expected": [4, 3, 2]},
+    {"args": [[-1, -1, 5, 5, 5, 0], 1], "expected": [5]},
+    {"args": [[8, 8, 9, 9, 9, 10], 2], "expected": [9, 8]},
+    {"args": [[3, 0, 1, 0], 1], "expected": [0]},
+    {"args": [{"$concat": [{"$range": [0, 50000]}, {"$repeat": [42, 5]}, {"$repeat": [7, 3]}]}, 2], "expected": [42, 7]}
+  ]
+}

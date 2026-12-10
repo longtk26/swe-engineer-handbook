@@ -44,7 +44,8 @@ swe-engineer-handbook/
 ├── CLAUDE.md            writing rules for Claude (and any agent)
 ├── concepts/<track>/    the handbook itself, one folder per track
 ├── templates/           page templates: concept, section, feature
-├── apps/                the website: api/ (Go) and web/ (Next.js)
+├── apps/                the website: api/ (Go) and web/ (Next.js), and the interview app
+├── practice/dsa/        DSA problems with tests: make dsa p=two-sum
 ├── Makefile             make be / make fe run the website locally
 └── docs/features/       how the handbook works, one page per feature
 ```

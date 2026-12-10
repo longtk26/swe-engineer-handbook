@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# the solution you moved aside with fresh=1
+solution.prev.*

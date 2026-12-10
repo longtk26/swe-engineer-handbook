@@ -1,0 +1,14 @@
+{
+  "function": "group_anagrams",
+  "compare": "nested_unordered",
+  "signature": {"py": "def group_anagrams(strs: list[str]) -> list[list[str]]", "ts": "function groupAnagrams(strs: string[]): string[][]"},
+  "cases": [
+    {"args": [["stop", "pots", "cat", "tops", "act", "dog"]], "expected": [["stop", "pots", "tops"], ["cat", "act"], ["dog"]]},
+    {"args": [[""]], "expected": [[""]]},
+    {"args": [["x"]], "expected": [["x"]]},
+    {"args": [["ab", "ba", "abc", "cab", "bca", "b"]], "expected": [["ab", "ba"], ["abc", "cab", "bca"], ["b"]]},
+    {"args": [["aab", "aba", "abb"]], "expected": [["aab", "aba"], ["abb"]]},
+    {"args": [["", ""]], "expected": [["", ""]]},
+    {"args": [["ac", "bb"]], "expected": [["ac"], ["bb"]]}
+  ]
+}

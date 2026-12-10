@@ -3,10 +3,13 @@
 #   make fe   the Next.js reader on http://localhost:3100, using the API from make be
 # Run them in two terminals: be first, then fe.
 #   make interview   local mock interviews on http://localhost:8765 (F07; off unless INTERVIEW_ENABLED=true)
+#   make dsa p=two-sum [lang=ts]   run a DSA problem against its tests (F08)
 
 API_DIR := apps/api
 WEB_DIR := apps/web
 INTERVIEW_DIR := apps/interview
+DSA := python3 -I practice/dsa/runner.py
+lang ?= py
 API_PORT ?= 8090
 FE_PORT ?= 3100
 API_URL := http://127.0.0.1:$(API_PORT)
@@ -43,6 +46,17 @@ interview: ## Interview practice on :8765, local only (needs INTERVIEW_ENABLED=t
 	@test -d $(INTERVIEW_DIR)/.venv || (echo "run make interview-setup first" && exit 1)
 	cd $(INTERVIEW_DIR) && uv run python -m interview
 
+dsa: ## Run a DSA problem against its tests: make dsa p=two-sum [lang=ts] [fresh=1]
+	@test -n "$(p)" || (echo "usage: make dsa p=<problem slug> [lang=py|ts] [fresh=1]" && exit 1)
+	@$(DSA) run $(p) --lang $(lang) $(if $(fresh),--fresh)
+
+dsa-section: ## Run your solutions in one DSA section: make dsa-section s=02 [lang=ts]
+	@test -n "$(s)" || (echo "usage: make dsa-section s=<NN> [lang=py|ts]" && exit 1)
+	@$(DSA) section $(s) --lang $(lang)
+
+dsa-review: ## The DSA problems you solved longest ago, to solve again: make dsa-review [n=3]
+	@$(DSA) review -n $(or $(n),3)
+
 check: ## Lint and typecheck the API and the reader
 	cd $(API_DIR) && $(MAKE) lint
 	cd $(WEB_DIR) && pnpm exec tsc --noEmit && pnpm lint
@@ -53,4 +67,4 @@ test: ## Unit tests of the API
 build: ## Production build of the reader (needs the API running)
 	cd $(WEB_DIR) && HANDBOOK_API_URL=$(API_URL) pnpm build
 
-.PHONY: help be fe db migrate db-stop interview-setup interview check test build
+.PHONY: help be fe db migrate db-stop interview-setup interview dsa dsa-section dsa-review check test build

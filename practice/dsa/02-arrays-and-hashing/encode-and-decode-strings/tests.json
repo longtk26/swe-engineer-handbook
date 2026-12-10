@@ -1,0 +1,16 @@
+{
+  "kind": "roundtrip",
+  "functions": ["encode", "decode"],
+  "stub": {"py": "def encode(strs: list[str]) -> str:\n    pass\n\n\ndef decode(s: str) -> list[str]:\n    pass\n", "ts": "export function encode(strs: string[]): string {\n  throw new Error(\"not implemented\");\n}\n\nexport function decode(s: string): string[] {\n  throw new Error(\"not implemented\");\n}\n"},
+  "cases": [
+    {"args": [["hello", "world"]], "expected": ["hello", "world"]},
+    {"args": [["a#b", "", "3#x"]], "expected": ["a#b", "", "3#x"]},
+    {"args": [[""]], "expected": [""]},
+    {"args": [[]], "expected": []},
+    {"args": [["#", "##", "4#abcd"]], "expected": ["#", "##", "4#abcd"]},
+    {"args": [["  spaces  ", "tab\there"]], "expected": ["  spaces  ", "tab\there"]},
+    {"args": [["with,comma", "and;semi", "and|pipe"]], "expected": ["with,comma", "and;semi", "and|pipe"]},
+    {"args": [["12", "345", "6"]], "expected": ["12", "345", "6"]},
+    {"args": [["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", ""]], "expected": ["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx", ""]}
+  ]
+}

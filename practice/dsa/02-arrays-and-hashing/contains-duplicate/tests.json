@@ -1,0 +1,15 @@
+{
+  "function": "contains_duplicate",
+  "signature": {"py": "def contains_duplicate(nums: list[int]) -> bool", "ts": "function containsDuplicate(nums: number[]): boolean"},
+  "cases": [
+    {"args": [[4, 1, 7, 1]], "expected": true},
+    {"args": [[5, 6, 7]], "expected": false},
+    {"args": [[9]], "expected": false},
+    {"args": [[2, 2]], "expected": true},
+    {"args": [[-3, 0, 3, -3]], "expected": true},
+    {"args": [[0, -1, 1, 2, -2]], "expected": false},
+    {"args": [[1000000000, -1000000000, 1000000000]], "expected": true},
+    {"args": [{"$range": [0, 100000]}], "expected": false},
+    {"args": [{"$concat": [{"$range": [0, 50000]}, [49999]]}], "expected": true}
+  ]
+}

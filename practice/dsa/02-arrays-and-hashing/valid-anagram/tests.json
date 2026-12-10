@@ -1,0 +1,15 @@
+{
+  "function": "is_anagram",
+  "signature": {"py": "def is_anagram(s: str, t: str) -> bool", "ts": "function isAnagram(s: string, t: string): boolean"},
+  "cases": [
+    {"args": ["listen", "silent"], "expected": true},
+    {"args": ["aab", "abb"], "expected": false},
+    {"args": ["hello", "olleh"], "expected": true},
+    {"args": ["abc", "abd"], "expected": false},
+    {"args": ["a", "a"], "expected": true},
+    {"args": ["abc", "abcd"], "expected": false},
+    {"args": ["dusty", "study"], "expected": true},
+    {"args": ["aaaa", "aaa"], "expected": false},
+    {"args": ["zzzzyx", "xyzzzz"], "expected": true}
+  ]
+}

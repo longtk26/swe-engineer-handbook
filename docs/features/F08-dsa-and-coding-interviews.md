@@ -82,9 +82,10 @@ Every problem gets a folder in `practice/dsa/`, outside `concepts/`, so the webs
 
 ```
 practice/dsa/
-├── pyproject.toml              the Python side, run with uv
-├── runner.py                   runs one problem, or all of them, in either language
-├── adapters.py, adapters.ts    build linked lists and trees from lists, replay design-class calls
+├── README.md                   commands, the tests.json format, how to add a problem
+├── runner.py                   runs one problem, a section, or the review list; standard library only
+├── harness.py, harness.ts      run one solution on every case, in a child process
+├── adapters.py, adapters.ts    ListNode, TreeNode and the graph nodes, converted to and from JSON
 └── 02-arrays-and-hashing/
     └── two-sum/
         ├── problem.md          the problem in our own words, LeetCode link, examples, constraints, your notes
@@ -97,24 +98,28 @@ The study loop for one topic:
 
 1. Read the section's pages.
 2. Run `make dsa p=two-sum` (Python) or `make dsa p=two-sum lang=ts` (TypeScript). With no solution file yet, it creates the stub. Write your solution.
-3. Run the same command again. It runs your code against `tests.json` and shows which cases fail and how long each took. When every case passes, it marks the problem ✅ solved in the section README, with the date.
+3. Run the same command again. It runs your code against `tests.json` and shows what your code printed, which cases fail (input, expected, what came back, or the error with its line), and how long each took. A case over a second is flagged as probably the wrong complexity. When every case passes, it marks the problem ✅ solved in the section README, with the date; a failed first run marks it 🟡 attempted.
 4. Submit the same code on LeetCode to pass its hidden tests. Do this at least for the core set.
 5. Write the problem's key idea in the table, or check the one already there, and add notes in `problem.md` if you made a mistake worth remembering.
 
 Other commands:
 
-- `make dsa-section s=02` runs every problem you have solved in a section.
-- `make dsa-review` picks a few problems you solved longest ago, to solve again from a blank stub. It runs only when you ask, with no streaks and no reminders.
+- `make dsa-section s=02` runs every solution you've started in a section.
+- `make dsa-review` lists the problems you solved longest ago; `make dsa p=<slug> fresh=1` moves your old solution aside and starts again from a blank stub. It runs only when you ask, with no streaks and no reminders.
 
-**Test format.** One `tests.json` serves both languages. It names the function in Python style (`two_sum`); the TypeScript stub uses the camelCase form (`twoSum`). TypeScript runs on Node 22 or later, which runs a `.ts` file directly, so there is no build step. `compare` handles problems where several answers are right (`exact`, `unordered`, `float`). An `adapter` turns plain lists into a linked list or a tree. Design problems (Min Stack, LRU Cache) use a list of calls and expected results, the way LeetCode writes them:
+**Limits.** Each run is a child process with 10 seconds for all cases, 10 seconds of CPU, a memory cap (1 GB for Python, a 512 MB heap for Node) and no network (`unshare -rn`). Cases run in order and each result is saved as it finishes, so when a slow solution is stopped you still see the cases before it.
+
+**Test format.** One `tests.json` serves both languages. It names the function in Python style (`two_sum`); the TypeScript stub uses the camelCase form (`twoSum`). TypeScript runs on Node 22 or later, which runs a `.ts` file directly, so there is no build step (and no type check). `compare` handles problems where several answers are right (`exact`, `unordered`, `nested_unordered`, `float`, or a case's `expected_any`). `adapters` turn plain lists into linked lists, trees or graphs. Design problems (Min Stack, LRU Cache) use a list of calls and expected results, the way LeetCode writes them. Large inputs stay short with `{"$range": [0, 10000]}`. The full reference is in [practice/dsa/README.md](../../practice/dsa/README.md).
 
 ```json
 {
   "function": "two_sum",
   "compare": "unordered",
+  "signature": {"py": "def two_sum(nums: list[int], target: int) -> list[int]", "ts": "function twoSum(nums: number[], target: number): number[]"},
   "cases": [
-    { "args": [[2, 7, 11, 15], 9], "expected": [0, 1] },
-    { "args": [[3, 3], 6], "expected": [0, 1] }
+    {"args": [[3, 8, 12, 5], 13], "expected": [1, 3]},
+    {"args": [[5, 5, 2], 10], "expected": [0, 1]},
+    {"args": [{"$range": [0, 10000]}, 19997], "expected": [9998, 9999]}
   ]
 }
 ```
@@ -173,6 +178,7 @@ How it behaves:
 - **DSA pages follow the handbook's writing rules** ([CLAUDE.md](../../CLAUDE.md)): the NeetCode roadmap sets the order and the problem list; the explanations are written new and link to it under References. Code on the pages is in Python and TypeScript, Python first.
 - **No gamification.** No streaks, badges or reminders ([PRODUCT.md](../../PRODUCT.md) section 7). `make dsa-review` runs only when you ask.
 - **Code runs only on your machine.** The website shows pages and problem tables and never runs code. The runner and the interview app run your code with limits, as the user who started them, and never deploy.
+- **Tests are checked before they're committed.** New test cases pass a reference solution in each language, run with `--solution` from outside the repository; the reference is never committed.
 - **The track joins the website when it is indexed.** The API builds its track list from the root README's Tracks table, so the DSA row goes there in the same commit as `concepts/dsa/README.md`.
 
 ## Next steps
@@ -180,7 +186,7 @@ How it behaves:
 Each step is one review round.
 
 1. ~~**Index the track**~~ (done 2026-12-10): `concepts/dsa/README.md` with the 19 sections and 45 planned pages; a section README with its problems table for each (150 problems, 78 core); the DSA row in the root README and in [F01](F01-handbook-structure.md); the `dsa` commit scope, layout row and writing rule in `CLAUDE.md`.
-2. **Build the runner:** `practice/dsa/` with `runner.py`, the adapters and `make dsa`, `make dsa-section` and `make dsa-review`, and folders for the section 02 problems.
+2. ~~**Build the runner**~~ (done 2026-12-10): `practice/dsa/` with `runner.py`, the harnesses and adapters for both languages, `make dsa`, `make dsa-section` and `make dsa-review`, and the nine section 02 problem folders, their tests checked against reference solutions in both languages that are kept out of the repository.
 3. **Write the pages**, one section per round: 01 Foundations first, then 02 Arrays & Hashing, and so on. Problem folders for each section are added with its pages.
 4. **Coding interview mode** in `apps/interview`: the editor, Run through `runner.py`, phases and timer, hints, the four-skill debrief.
 5. **Explain drill.**

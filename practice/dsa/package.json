@@ -1,0 +1,6 @@
+{
+  "name": "dsa-practice",
+  "private": true,
+  "type": "module",
+  "description": "TypeScript solutions run directly by Node 22+ (type stripping); nothing to install"
+}
