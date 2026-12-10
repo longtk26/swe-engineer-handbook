@@ -1,13 +1,12 @@
 "use client";
 
-import { ExternalLink, Maximize, X, ZoomIn, ZoomOut } from "lucide-react";
-import { useState } from "react";
-import type { MouseEvent, ReactNode } from "react";
+import { ExternalLink, Maximize, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
+import { useState, type MouseEvent, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { useZoomPan } from "../hooks/use-zoom-pan";
 
-type TDiagramViewerProps = {
+type DiagramViewerProps = {
   href: string;
   alt: string;
   children: ReactNode;
@@ -19,7 +18,7 @@ const toolButton = "text-muted-foreground hover:text-foreground pointer-coarse:s
  * A diagram in an article. Clicking opens it in a dialog where it can be zoomed and moved.
  * Without JavaScript (or with a modifier key) the link opens the SVG in a new tab instead.
  */
-export function DiagramViewer({ href, alt, children }: TDiagramViewerProps) {
+export function DiagramViewer({ href, alt, children }: DiagramViewerProps) {
   const [open, setOpen] = useState(false);
   const { view, canZoomIn, canZoomOut, zoomIn, zoomOut, reset, canvasRef, canvasHandlers } = useZoomPan();
 
@@ -32,8 +31,19 @@ export function DiagramViewer({ href, alt, children }: TDiagramViewerProps) {
 
   return (
     <>
-      <a href={href} target="_blank" rel="noopener" className="figure-surface" onClick={openViewer} aria-haspopup="dialog">
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener"
+        className="figure-surface group relative cursor-zoom-in"
+        onClick={openViewer}
+        aria-haspopup="dialog"
+      >
         {children}
+        <span aria-hidden className="figure-zoom-hint">
+          <Maximize2 className="size-3.5" />
+          <span>Zoom</span>
+        </span>
         <span className="sr-only"> (opens a zoomable view)</span>
       </a>
 

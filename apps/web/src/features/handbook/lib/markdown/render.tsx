@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import rehypeShiki from "@shikijs/rehype";
 import type { Root } from "hast";
 import { toJsxRuntime } from "hast-util-to-jsx-runtime";
+import { toString } from "hast-util-to-string";
 import type { ReactNode } from "react";
 import { Fragment, jsx, jsxs } from "react/jsx-runtime";
 import rehypeRaw from "rehype-raw";
@@ -14,6 +15,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { Callout } from "../../components/Callout";
 import { CodeBlock } from "../../components/CodeBlock";
+import { MarkdownDiv } from "../../components/MarkdownDiv";
 import { MarkdownLink } from "../../components/MarkdownLink";
 import { MarkdownSpan } from "../../components/MarkdownSpan";
 import { rehypeHandbook } from "./rehype-handbook";
@@ -23,13 +25,17 @@ import type { THeading } from "./types";
 export type TRenderedMarkdown = {
   content: ReactNode;
   headings: THeading[];
+  readingMinutes: number;
 };
 
 /**
  * Parses and highlights a page body into a hast tree. Cached: it is the expensive part, and the
  * tree is plain data, so it can be stored and reused across renders.
  */
-async function toHast(markdown: string, sourcePath: string): Promise<{ tree: Root; headings: THeading[] }> {
+async function toHast(
+  markdown: string,
+  sourcePath: string,
+): Promise<{ tree: Root; headings: THeading[]; readingMinutes: number }> {
   "use cache";
   cacheLife({ stale: 300, revalidate: 600, expire: 86_400 });
   const headings: THeading[] = [];
@@ -52,17 +58,19 @@ async function toHast(markdown: string, sourcePath: string): Promise<{ tree: Roo
     .use(rehypeHandbook, { sourcePath, headings });
 
   const tree = (await processor.run(processor.parse(markdown))) as Root;
-  return { tree, headings };
+  const words = toString(tree).trim().split(/\s+/).filter(Boolean).length;
+  const readingMinutes = Math.max(1, Math.round(words / 220));
+  return { tree, headings, readingMinutes };
 }
 
 /** Renders a page body on the server: GFM, sanitized HTML, highlighted code, handbook components. */
 export async function renderMarkdown(markdown: string, sourcePath: string): Promise<TRenderedMarkdown> {
-  const { tree, headings } = await toHast(markdown, sourcePath);
+  const { tree, headings, readingMinutes } = await toHast(markdown, sourcePath);
   const content = toJsxRuntime(tree, {
     Fragment,
     jsx,
     jsxs,
-    components: { a: MarkdownLink, pre: CodeBlock, aside: Callout, span: MarkdownSpan },
+    components: { a: MarkdownLink, div: MarkdownDiv, pre: CodeBlock, aside: Callout, span: MarkdownSpan },
   });
-  return { content, headings };
+  return { content, headings, readingMinutes };
 }

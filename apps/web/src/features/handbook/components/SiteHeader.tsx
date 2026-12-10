@@ -10,12 +10,16 @@ type SiteHeaderProps = {
   currentTrack?: string;
   /** The mobile navigation sheet, shown under 1024px. */
   menu?: ReactNode;
+  /** Optional desktop Focus mode toggle shown on docs pages. */
+  focusToggle?: ReactNode;
+  /** Show the zero-JS CSS scroll-progress hairline on long article pages. */
+  showProgress?: boolean;
 };
 
 export const SITE_NAME = "SWE Handbook";
 
-/** DESIGN.md site-header: site name, track switcher, theme switch. */
-export function SiteHeader({ tracks, currentTrack, menu }: SiteHeaderProps) {
+/** DESIGN.md site-header: site name (sans), track switcher, Focus mode toggle, theme switch. */
+export function SiteHeader({ tracks, currentTrack, menu, focusToggle, showProgress = false }: SiteHeaderProps) {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <a
@@ -26,7 +30,10 @@ export function SiteHeader({ tracks, currentTrack, menu }: SiteHeaderProps) {
       </a>
       <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-2 px-4 sm:px-6">
         {menu && <div className="lg:hidden">{menu}</div>}
-        <Link href="/" className="mr-4 flex items-center font-heading text-title-md font-semibold whitespace-nowrap touch-target">
+        <Link
+          href="/"
+          className="mr-4 flex items-center font-sans text-title-md font-semibold tracking-tight whitespace-nowrap touch-target"
+        >
           {SITE_NAME}
         </Link>
         <nav aria-label="Tracks" className="hidden flex-1 items-center gap-1 md:flex">
@@ -49,10 +56,14 @@ export function SiteHeader({ tracks, currentTrack, menu }: SiteHeaderProps) {
             );
           })}
         </nav>
-        <div className="ml-auto">
+        <div className="ml-auto flex items-center gap-1">
+          {focusToggle}
           <ThemeSwitch />
         </div>
       </div>
+      {showProgress && (
+        <div aria-hidden className="reading-progress pointer-events-none absolute inset-x-0 -bottom-px h-0.5 bg-primary" />
+      )}
     </header>
   );
 }

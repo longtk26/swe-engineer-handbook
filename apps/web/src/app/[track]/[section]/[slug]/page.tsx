@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getConceptPage, getTrack, getTracks } from "@/features/handbook/api/handbook-api";
 import { Article } from "@/features/handbook/components/Article";
 import { DocsShell } from "@/features/handbook/components/DocsShell";
+import { MobileToc } from "@/features/handbook/components/MobileToc";
 import { OnThisPage } from "@/features/handbook/components/OnThisPage";
 import { PageHeader } from "@/features/handbook/components/PageHeader";
 import { Pager } from "@/features/handbook/components/Pager";
@@ -54,6 +55,21 @@ export default async function ConceptPage({ params }: PageProps<"/[track]/[secti
     { label: sectionLabel, href: sectionHref(track.slug, sectionSlug) },
   ];
 
+  const section = track.sections.find((s) => s.slug === sectionSlug);
+  const sectionConcepts = section?.concepts.filter((c) => c.status !== "covered-elsewhere") ?? [];
+  const conceptIndex = sectionConcepts.findIndex((c) => c.slug === slug);
+  const position =
+    conceptIndex >= 0 && sectionConcepts.length > 1
+      ? { current: conceptIndex + 1, total: sectionConcepts.length }
+      : undefined;
+
+  const quickLinks = rendered
+    ? (["pitfalls", "self-check"] as const)
+        .map((id) => rendered.headings.find((h) => h.depth === 2 && h.id === id))
+        .filter((h): h is NonNullable<typeof h> => h !== undefined)
+        .map((h) => ({ label: h.text, href: `#${h.id}` }))
+    : undefined;
+
   return (
     <DocsShell
       tracks={tracks}
@@ -61,17 +77,24 @@ export default async function ConceptPage({ params }: PageProps<"/[track]/[secti
       currentSection={sectionSlug}
       currentSlug={slug}
       toc={rendered && <OnThisPage headings={rendered.headings} />}
+      showProgress={Boolean(rendered)}
     >
       <PageHeader
         breadcrumbs={breadcrumbs}
         title={page.title}
         status={page.status}
         group={page.group}
+        readingMinutes={rendered?.readingMinutes}
+        position={position}
+        quickLinks={quickLinks}
       />
       {rendered ? (
-        <Article sourcePath={page.sourcePath}>{rendered.content}</Article>
+        <>
+          <MobileToc headings={rendered.headings} />
+          <Article sourcePath={page.sourcePath}>{rendered.content}</Article>
+        </>
       ) : (
-        <p className="max-w-[72ch] text-body-lg">
+        <p className="mx-auto max-w-[66ch] text-body-lg">
           Not written yet.{" "}
           <Link href={sectionHref(track.slug, sectionSlug)} className="text-primary underline underline-offset-3">
             Back to {sectionLabel}

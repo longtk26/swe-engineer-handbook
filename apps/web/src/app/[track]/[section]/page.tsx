@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getSectionPage, getTrack, getTracks } from "@/features/handbook/api/handbook-api";
 import { Article } from "@/features/handbook/components/Article";
 import { DocsShell } from "@/features/handbook/components/DocsShell";
+import { MobileToc } from "@/features/handbook/components/MobileToc";
 import { OnThisPage } from "@/features/handbook/components/OnThisPage";
 import { PageHeader } from "@/features/handbook/components/PageHeader";
 import { Pager } from "@/features/handbook/components/Pager";
@@ -45,17 +46,26 @@ export default async function SectionPage({ params }: PageProps<"/[track]/[secti
       track={track}
       currentSection={sectionSlug}
       toc={rendered && <OnThisPage headings={rendered.headings} />}
+      showProgress={Boolean(rendered)}
     >
-      <PageHeader breadcrumbs={[{ label: track.title, href: trackHref(track.slug) }]} title={page.title} />
+      <PageHeader
+        breadcrumbs={[{ label: track.title, href: trackHref(track.slug) }]}
+        title={page.title}
+        readingMinutes={rendered?.readingMinutes}
+        width={rendered ? "prose" : "wide"}
+      />
       {rendered ? (
-        <Article sourcePath={page.sourcePath}>{rendered.content}</Article>
-      ) : (
         <>
-          <p className="mb-6 max-w-[72ch] text-body-lg text-muted-foreground">
+          <MobileToc headings={rendered.headings} />
+          <Article sourcePath={page.sourcePath}>{rendered.content}</Article>
+        </>
+      ) : (
+        <div className="mx-auto w-full max-w-[82ch]">
+          <p className="mb-6 max-w-[66ch] text-body-lg text-muted-foreground">
             {section?.description ? `${section.description}. ` : ""}This section has no overview page yet.
           </p>
           {section && <SectionTable track={track.slug} section={section.slug} concepts={section.concepts} />}
-        </>
+        </div>
       )}
       <Pager previous={page.previous} next={page.next} />
     </DocsShell>

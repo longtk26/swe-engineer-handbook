@@ -17,8 +17,8 @@ const linkIdle = "text-muted-foreground hover:bg-muted hover:text-foreground";
 const linkActive = "bg-accent font-medium text-accent-foreground";
 
 /**
- * DESIGN.md sidebar: the track's sections in roadmap order. Sections are native <details>,
- * so the navigation works without JavaScript; the current section starts open.
+ * DESIGN.md sidebar: the track's sections in roadmap order with written/total counts.
+ * Sections are native <details>, so the navigation works without JavaScript; the current section starts open.
  */
 export function Sidebar({ track, currentSection, currentSlug }: SidebarProps) {
   const onTrackPage = !currentSection;
@@ -27,7 +27,7 @@ export function Sidebar({ track, currentSection, currentSlug }: SidebarProps) {
       <Link
         href={trackHref(track.slug)}
         aria-current={onTrackPage ? "page" : undefined}
-        className={cn(linkBase, "mb-3 font-heading text-title-md font-semibold", onTrackPage ? linkActive : "text-foreground hover:bg-muted")}
+        className={cn(linkBase, "mb-3 font-sans text-title-md font-semibold tracking-tight", onTrackPage ? linkActive : "text-foreground hover:bg-muted")}
       >
         {track.title}
       </Link>
@@ -36,6 +36,8 @@ export function Sidebar({ track, currentSection, currentSlug }: SidebarProps) {
         {track.sections.map((section) => {
           const isCurrent = section.slug === currentSection;
           const onOverview = isCurrent && !currentSlug;
+          const written = section.progress.approved + section.progress.draft + section.progress.needsRewrite;
+          const total = section.progress.total;
           return (
             <li key={section.slug}>
               <details open={isCurrent} className="group">
@@ -50,7 +52,18 @@ export function Sidebar({ track, currentSection, currentSlug }: SidebarProps) {
                     className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-90"
                   />
                   <span className="tabular-nums text-muted-foreground">{section.number}</span>
-                  <span className={cn(isCurrent && "font-medium")}>{section.title}</span>
+                  <span className={cn("min-w-0 flex-1 truncate", isCurrent && "font-medium")}>{section.title}</span>
+                  {total > 0 && (
+                    <span
+                      className={cn(
+                        "shrink-0 text-label-md tabular-nums",
+                        written > 0 ? "text-muted-foreground" : "text-muted-foreground/60",
+                      )}
+                      title={`${written} of ${total} written`}
+                    >
+                      {written}/{total}
+                    </span>
+                  )}
                 </summary>
                 <ul className="mt-0.5 mb-2 ml-5 space-y-0.5 border-l border-border pl-2">
                   {section.hasOverview && (

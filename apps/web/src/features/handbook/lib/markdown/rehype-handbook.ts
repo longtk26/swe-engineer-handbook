@@ -21,6 +21,17 @@ function element(tagName: string, properties: Element["properties"], children: E
   return { type: "element", tagName, properties, children };
 }
 
+function addClass(node: Element, name: string) {
+  const existing = node.properties.className;
+  if (Array.isArray(existing)) {
+    if (!existing.includes(name)) existing.push(name);
+  } else if (typeof existing === "string") {
+    node.properties.className = [existing, name];
+  } else {
+    node.properties.className = [name];
+  }
+}
+
 const rowsOf = (table: Element): Element[] =>
   table.children
     .filter((c): c is Element => isElement(c, "thead") || isElement(c, "tbody"))
@@ -40,6 +51,126 @@ function dropApprovedOnlyStatusColumn(table: Element) {
   for (const row of rows) {
     const cell = cellsOf(row)[column];
     row.children = row.children.filter((c) => c !== cell);
+  }
+}
+
+/** Extracts inline phrasing nodes from a question <li> so <summary> holds valid phrasing content. */
+function unwrapQuestionContent(li: Element): ElementContent[] {
+  const meaningful = li.children.filter((c) => !isBlank(c));
+  if (meaningful.length === 1 && isElement(meaningful[0], "p")) {
+    return meaningful[0].children;
+  }
+  const result: ElementContent[] = [];
+  meaningful.forEach((child, idx) => {
+    if (isElement(child, "p")) {
+      if (idx > 0) result.push(element("br", {}, []));
+      result.push(...child.children);
+    } else {
+      result.push(child);
+    }
+  });
+  return result;
+}
+
+/** Normalizes the leading "TL;DR:" marker into a quiet header inside the TL;DR box. */
+function formatTldrBox(blockquote: Element) {
+  blockquote.properties.className = ["tldr"];
+  const firstP = blockquote.children.find((c): c is Element => isElement(c, "p"));
+  if (!firstP) return;
+
+  const firstChild = firstP.children[0];
+  let extracted = false;
+  if (isElement(firstChild, "strong") && /^TL;DR:?\s*$/i.test(toString(firstChild).trim())) {
+    firstP.children.shift();
+    const next = firstP.children[0];
+    if (next?.type === "text") next.value = next.value.replace(/^:?\s+/, "");
+    extracted = true;
+  } else if (firstChild?.type === "text" && /^TL;DR:?\s*/i.test(firstChild.value)) {
+    firstChild.value = firstChild.value.replace(/^TL;DR:?\s*/i, "");
+    extracted = true;
+  }
+
+  if (extracted) {
+    blockquote.children.unshift(element("p", { className: ["tldr-label"] }, [{ type: "text", value: "TL;DR" }]));
+  }
+}
+
+/**
+ * Pairs the ordered list under `## Self-check` with the matching `<details><summary>Answers</summary><ol>`
+ * so each question gets its own independent active-recall card without spoiling the remaining answers.
+ */
+function transformSelfCheckAndSections(tree: Root) {
+  let currentSection: string | null = null;
+
+  for (let i = 0; i < tree.children.length; i++) {
+    const node = tree.children[i];
+    if (!isElement(node)) continue;
+
+    if (node.tagName === "h2") {
+      currentSection = typeof node.properties.id === "string" ? node.properties.id : null;
+      continue;
+    }
+
+    if (currentSection === "pitfalls" && node.tagName === "ul") {
+      addClass(node, "pitfalls-list");
+      continue;
+    }
+
+    if (currentSection === "related" && node.tagName === "ul") {
+      addClass(node, "related-list");
+      for (const item of node.children) {
+        if (!isElement(item, "li")) continue;
+        let hasLink = false;
+        visit(item, "element", (child) => {
+          if (child.tagName === "a") hasLink = true;
+        });
+        if (!hasLink) addClass(item, "related-unwritten");
+      }
+      continue;
+    }
+
+    if (currentSection === "references" && node.tagName === "ul") {
+      addClass(node, "references-list");
+      continue;
+    }
+
+    if (currentSection === "self-check" && node.tagName === "ol") {
+      let nextIdx = i + 1;
+      while (nextIdx < tree.children.length && isBlank(tree.children[nextIdx])) nextIdx++;
+      const details = tree.children[nextIdx];
+      if (!isElement(details, "details")) continue;
+
+      const answersOl = details.children.find((c): c is Element => isElement(c, "ol"));
+      if (!answersOl) continue;
+
+      const questions = node.children.filter((c): c is Element => isElement(c, "li"));
+      const answers = answersOl.children.filter((c): c is Element => isElement(c, "li"));
+      if (questions.length === 0 || questions.length !== answers.length) continue;
+
+      const cards: ElementContent[] = [element("div", { dataSelfCheckControls: "true" }, [])];
+      for (let q = 0; q < questions.length; q++) {
+        const questionContent = unwrapQuestionContent(questions[q]);
+        const answerChildren = answers[q].children.filter((c) => !isBlank(c));
+        const wrappedAnswer =
+          answerChildren.length > 0 && answerChildren.every((c) => !isElement(c, "p") && !isElement(c, "ul") && !isElement(c, "ol") && !isElement(c, "pre"))
+            ? [element("p", {}, answerChildren)]
+            : answerChildren;
+
+        cards.push(
+          element("details", { className: ["self-check-item"] }, [
+            element("summary", { className: ["self-check-question"] }, [
+              element("span", { className: ["self-check-num"], ariaHidden: "true" }, [{ type: "text", value: String(q + 1) }]),
+              element("span", { className: ["self-check-qtext"] }, questionContent),
+              element("span", { className: ["self-check-cue"], ariaHidden: "true" }, [{ type: "text", value: "Answer" }]),
+            ]),
+            element("div", { className: ["self-check-answer"] }, wrappedAnswer),
+          ]),
+        );
+      }
+
+      const wrapper = element("div", { className: ["self-check-list"], dataSelfCheck: "true" }, cards);
+      tree.children.splice(i, nextIdx - i + 1, wrapper);
+    }
   }
 }
 
@@ -71,6 +202,9 @@ export function rehypeHandbook({ sourcePath, headings }: Options) {
     visit(tree, "element", (node) => {
       if (node.tagName === "table") dropApprovedOnlyStatusColumn(node);
     });
+
+    // Transform Self-check Q&A pairs and tag semantic handbook sections before wrapping elements.
+    transformSelfCheckAndSections(tree);
 
     let tldrDone = false;
     visit(tree, "element", (node, index, parent) => {
@@ -114,7 +248,7 @@ export function rehypeHandbook({ sourcePath, headings }: Options) {
         const text = toString(node).trim();
         if (!tldrDone && text.startsWith("TL;DR")) {
           tldrDone = true;
-          node.properties.className = ["tldr"];
+          formatTldrBox(node);
           return;
         }
         if (firstText?.type === "text") {
