@@ -146,6 +146,9 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Sorting algorithms](sorting-algorithms.md): why sorting costs O(n log n) and when it is worth it.
 - [Python and TypeScript for coding interviews](python-and-typescript-for-coding-interviews.md): the cost of each built-in operation.
 - [Solving a problem out loud](solving-a-problem-out-loud.md): when to state the complexity in an interview.
+- [Arrays and strings](../02-arrays-and-hashing/arrays-and-strings.md): the cost of each array operation, and amortised appends.
+- [Hash maps and sets](../02-arrays-and-hashing/hash-maps-and-sets.md): O(1) on average, O(n) in the worst case.
+- [Prefix sums and products](../02-arrays-and-hashing/prefix-sums-and-products.md): O(n) setup for O(1) range questions.
 
 ## References
 

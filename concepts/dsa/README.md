@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 5 draft · 0 needs-rewrite · 40 not-started (45 pages)
+**Progress:** 0 approved · 9 draft · 0 needs-rewrite · 36 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -56,10 +56,10 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Arrays and strings | Data structure | Static and dynamic arrays, amortised append, string immutability, encoding strings | ⬜ not-started |
-| Hash maps and sets | Data structure | Hashing, collisions, load factor, average vs worst case | ⬜ not-started |
-| Frequency counting and bucket sort | Pattern | Counting characters, grouping by a key, bucket sort for top k | ⬜ not-started |
-| Prefix sums and products | Pattern | Prefix sums, prefix and suffix products, range queries | ⬜ not-started |
+| [Arrays and strings](02-arrays-and-hashing/arrays-and-strings.md) | Data structure | Static and dynamic arrays, amortised append, string immutability, encoding strings | 📝 draft |
+| [Hash maps and sets](02-arrays-and-hashing/hash-maps-and-sets.md) | Data structure | Hashing, collisions, load factor, average vs worst case | 📝 draft |
+| [Frequency counting and bucket sort](02-arrays-and-hashing/frequency-counting-and-bucket-sort.md) | Pattern | Counting characters, grouping by a key, bucket sort for top k | 📝 draft |
+| [Prefix sums and products](02-arrays-and-hashing/prefix-sums-and-products.md) | Pattern | Prefix sums, prefix and suffix products, range queries | 📝 draft |
 
 ### 03 Two Pointers
 

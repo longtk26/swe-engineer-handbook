@@ -187,7 +187,7 @@ Each step is one review round.
 
 1. ~~**Index the track**~~ (done 2026-12-10): `concepts/dsa/README.md` with the 19 sections and 45 planned pages; a section README with its problems table for each (150 problems, 78 core); the DSA row in the root README and in [F01](F01-handbook-structure.md); the `dsa` commit scope, layout row and writing rule in `CLAUDE.md`.
 2. ~~**Build the runner**~~ (done 2026-12-10): `practice/dsa/` with `runner.py`, the harnesses and adapters for both languages, `make dsa`, `make dsa-section` and `make dsa-review`, and the nine section 02 problem folders, their tests checked against reference solutions in both languages that are kept out of the repository.
-3. **Write the pages**, one section per round: 01 Foundations first (drafted 2026-12-10), then 02 Arrays & Hashing, and so on. Problem folders for each section are added with its pages.
+3. **Write the pages**, one section per round: 01 Foundations first, then 02 Arrays & Hashing (both drafted 2026-12-10), and so on. Problem folders for each section are added with its pages.
 4. **Coding interview mode** in `apps/interview`: the editor, Run through `runner.py`, phases and timer, hints, the four-skill debrief.
 5. **Explain drill.**
 6. Later: a diagram of the learn, solve and perform loop for this page; running code in the browser (Pyodide for Python) so problems can be tried on the website.

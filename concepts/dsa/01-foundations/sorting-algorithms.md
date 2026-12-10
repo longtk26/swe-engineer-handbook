@@ -136,6 +136,7 @@ console.log([10, 9, 1, 2].sort((a, b) => a - b));  // [ 1, 2, 9, 10 ]
 - [Big-O: time and space complexity](big-o-time-and-space-complexity.md): what O(n log n) means next to O(n) and O(n²).
 - [Recursion and the call stack](recursion-and-the-call-stack.md): merge sort and quicksort are recursive.
 - [Python and TypeScript for coding interviews](python-and-typescript-for-coding-interviews.md): sorting by key or comparator in each language.
+- [Frequency counting and bucket sort](../02-arrays-and-hashing/frequency-counting-and-bucket-sort.md): bucket sort by frequency, a cousin of counting sort.
 
 ## References
 

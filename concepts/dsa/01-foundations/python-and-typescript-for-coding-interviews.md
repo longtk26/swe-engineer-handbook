@@ -147,6 +147,9 @@ console.log([...counts].sort((a, b) => b[1] - a[1]).slice(0, 2)); // [ [ 'go', 3
 - [Sorting algorithms](sorting-algorithms.md): `sorted` with a key, and comparators in TypeScript.
 - [Recursion and the call stack](recursion-and-the-call-stack.md): `functools.cache` and a memo `Map`.
 - [Solving a problem out loud](solving-a-problem-out-loud.md): writing the code while explaining it.
+- [Arrays and strings](../02-arrays-and-hashing/arrays-and-strings.md): lists, arrays and strings in depth.
+- [Hash maps and sets](../02-arrays-and-hashing/hash-maps-and-sets.md): how `dict`, `set`, `Map` and `Set` work inside.
+- [Frequency counting and bucket sort](../02-arrays-and-hashing/frequency-counting-and-bucket-sort.md): `Counter` and `defaultdict` at work.
 
 ## References
 
