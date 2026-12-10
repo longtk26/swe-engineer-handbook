@@ -1,9 +1,9 @@
 ---
 title: CI/CD basics
-track: backend
-section: 08-ci-cd
-group: CI / CD
-roadmap: https://roadmap.sh/backend
+track: devops
+section: 11-ci-cd-tools
+group: CI / CD Tools
+roadmap: https://roadmap.sh/devops
 status: draft
 last_reviewed:
 ---
@@ -44,7 +44,7 @@ A typical backend pipeline runs as a sequence of gates; failing any stage stops 
 
 ### How CI/CD connects to container orchestration
 
-A CI/CD pipeline and a [container orchestrator](../../devops/15-container-orchestration/container-orchestration.md) split the job cleanly:
+A CI/CD pipeline and a [container orchestrator](../15-container-orchestration/container-orchestration.md) split the job cleanly:
 
 - **The pipeline** tests the code, builds and pushes the immutable container image, runs one-off pre-deploy tasks (like schema migrations), and updates the cluster's *desired state* to point at the new image digest.
 - **The orchestrator** (Kubernetes, Amazon ECS, Cloud Run, Nomad) pulls the image, schedules new copies, waits for **readiness probes** to pass before routing traffic, drains old copies cleanly on `SIGTERM`, and stops or reverts the rollout if new copies crash.
@@ -287,16 +287,16 @@ spec:
 
 ## Related
 
-- [Container orchestration](../../devops/15-container-orchestration/container-orchestration.md): readiness probes, graceful shutdown (`SIGTERM`), rolling updates and the desired-state control loop that CI/CD hands off to.
-- [Kubernetes basics](../../devops/15-container-orchestration/kubernetes-basics.md): Deployments, ReplicaSets, `maxSurge` / `maxUnavailable`, Jobs for migrations and `kubectl rollout undo`.
-- [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): RED metrics, SLO burn-rate alerts and release markers that detect bad rollouts and drive canary or automated rollbacks.
-- [OWASP Top 10 for backends](../06-web-security/owasp-top-10-for-backends.md): software supply chain security (A03), secret hygiene, dependency pinning and failing closed.
-- [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): why automated CI/CD is a prerequisite for microservices, and using expand-and-contract across service contracts.
-- [REST](../02-apis/rest.md): backward-compatible API changes and versioning so rolling updates don't break active clients.
-- [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): database locks and why DDL migrations without `lock_timeout` block concurrent transactions.
-- Unit testing, Integration testing and Functional testing (section 10, not written yet): the automated test layers that gate every merge in CI.
-- Twelve-factor apps (section 13, not written yet): separating build, release and run stages and injecting config through the environment.
-- Containers, CI/CD tools compared, Secret management, Artifact repositories and GitOps (DevOps track, sections 04, 11, 12, 17 and 18, not written yet): container builds, comparing GitHub Actions/GitLab CI/Jenkins, managing pipeline secrets, artifact registries and pull-based delivery with Argo CD or Flux.
+- [Container orchestration](../15-container-orchestration/container-orchestration.md): readiness probes, graceful shutdown (`SIGTERM`), rolling updates and the desired-state control loop that CI/CD hands off to.
+- [Kubernetes basics](../15-container-orchestration/kubernetes-basics.md): Deployments, ReplicaSets, `maxSurge` / `maxUnavailable`, Jobs for migrations and `kubectl rollout undo`.
+- [Observability: instrumentation, monitoring and telemetry](../../backend/18-building-for-scale/observability.md): RED metrics, SLO burn-rate alerts and release markers that detect bad rollouts and drive canary or automated rollbacks.
+- [OWASP Top 10 for backends](../../backend/06-web-security/owasp-top-10-for-backends.md): software supply chain security (A03), secret hygiene, dependency pinning and failing closed.
+- [Monoliths, SOA and microservices](../../backend/13-architectural-patterns/monoliths-soa-and-microservices.md): why automated CI/CD is a prerequisite for microservices, and using expand-and-contract across service contracts.
+- [REST](../../backend/02-apis/rest.md): backward-compatible API changes and versioning so rolling updates don't break active clients.
+- [Transactions and ACID](../../backend/09-more-about-databases/transactions-and-acid.md): database locks and why DDL migrations without `lock_timeout` block concurrent transactions.
+- Unit testing, Integration testing and Functional testing (Backend section 10, not written yet): the automated test layers that gate every merge in CI.
+- Twelve-factor apps (Backend section 13, not written yet): separating build, release and run stages and injecting config through the environment.
+- Containers, CI/CD tools compared, Secret management, Artifact repositories and GitOps (sections 04, 11, 12, 17 and 18, not written yet): container builds, comparing GitHub Actions/GitLab CI/Jenkins, managing pipeline secrets, artifact registries and pull-based delivery with Argo CD or Flux.
 
 ## References
 

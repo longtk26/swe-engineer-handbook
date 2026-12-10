@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 8 approved · 10 draft · 0 needs-rewrite · 33 not-started (51 pages)
+**Progress:** 8 approved · 9 draft · 0 needs-rewrite · 33 not-started (50 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -24,8 +24,6 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 04 | [Caching](04-caching/) | 3 | Caching on the server and over HTTP |
 | 05 | Web Servers | 2 | Nginx, Apache, Caddy and what a web server does |
 | 06 | [Web Security](06-web-security/) | 4 | Password hashing, OWASP risks, HTTPS and server hardening |
-| 07 | AI in Development | 0 | AI for coding and AI-powered features: covered in the AI track |
-| 08 | [CI/CD](08-ci-cd/) | 1 | Building, testing and deploying automatically |
 | 09 | [More about Databases](09-more-about-databases/) | 5 | ORMs, transactions, normalisation, failures and profiling |
 | 10 | Testing | 3 | Unit, integration and functional tests |
 | 11 | Containers | 0 | Containers and container orchestration: covered in the DevOps track |
@@ -90,31 +88,6 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Server security | Web Security | | ⬜ not-started |
 | CORS | Web Security | | ↪ Frontend 11 CORS |
 | Content Security Policy (CSP) | Web Security | CSP | ↪ Frontend 11 Content Security Policy |
-
-### 07 AI in Development
-
-| Concept | Group | Covers | Status |
-|---|---|---|---|
-| How LLMs work | Learn the Basics | How LLMs work | ↪ AI 01 Large language models |
-| AI vs traditional coding | Learn the Basics | AI vs Traditional Coding | ↪ AI 17 AI vs traditional coding |
-| Embeddings and vectors | Learn the Basics | Embeddings, Vectors | ↪ AI 06 What are embeddings |
-| RAG | Learn the Basics | RAGs | ↪ AI 09 What is RAG |
-| AI coding tools | AI Assisted Coding | Claude Code, Cursor, Copilot, Antigravity | ↪ AI 17 AI coding tools compared |
-| Using AI for code review, refactoring and docs | Applications | Code Reviews, Refactoring, Documentation Generation | ↪ AI 17 Using AI for code review, refactoring and docs |
-| Prompting techniques | Building AI-powered features | Prompting Techniques | ↪ AI 02 Prompt Engineering |
-| Agents | Building AI-powered features | Agents | ↪ AI 10 What is an AI agent |
-| MCP | Building AI-powered features | MCP | ↪ AI 11 What is MCP |
-| Skills | Building AI-powered features | Skills | ↪ AI 11 MCP skills and apps |
-| AI providers | AI Providers | Gemini, OpenAI, Anthropic | ↪ AI 05 Model APIs and SDKs compared |
-| Streaming | Integration Patterns | Streaming | ↪ AI 02 Streaming responses |
-| Structured outputs | Integration Patterns | Structured Outputs | ↪ AI 02 Structured output |
-| Function calling | Integration Patterns | Function Calling | ↪ AI 02 Function calling |
-
-### 08 CI/CD
-
-| Concept | Group | Covers | Status |
-|---|---|---|---|
-| [CI/CD basics](08-ci-cd/ci-cd-basics.md) | CI / CD | | 📝 draft |
 
 ### 09 More about Databases
 
@@ -200,7 +173,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 ## Notes
 
-- **Shared topics.** The Internet section, which every role needs, lives in the [Basics](../basics/). Version control, the roadmap's Frontend Basics and Backend Languages blocks, and schema migrations are left out of the handbook, and so are the roadmap's SQLite, MariaDB and MS SQL topics: the databases compared are PostgreSQL, MySQL and Oracle. HTTPS and HTTP caching live here and the Frontend track points to them; AI in Development lives in the AI track, and containers and container orchestration live in the DevOps track. CORS and CSP live in the Frontend track because they are browser rules, even though the server sets them.
+- **Shared topics.** The Internet section, which every role needs, lives in the [Basics](../basics/). Version control, the roadmap's Frontend Basics and Backend Languages blocks, and schema migrations are left out of the handbook, and so are the roadmap's SQLite, MariaDB and MS SQL topics: the databases compared are PostgreSQL, MySQL and Oracle. HTTPS and HTTP caching live here and the Frontend track points to them; the roadmap's AI in Development block is left out here because the AI track covers it; CI/CD, containers and container orchestration live in the DevOps track. CORS and CSP live in the Frontend track because they are browser rules, even though the server sets them.
 - **GraphQL** as an API style is in 02 APIs here; GraphQL client libraries are in Frontend 17.
 - **Containers** get a short introduction here; the DevOps track will go deeper.
 - Section folders are created when a section is written. How pages are split may still change when each section is written.

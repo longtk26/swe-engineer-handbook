@@ -213,9 +213,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| AI vs traditional coding | AI Assisted Coding Tools | AI vs Traditional Coding (Frontend 06, Backend 07) | ⬜ not-started |
-| Using AI for code review, refactoring and docs | AI Assisted Coding Tools | Applications, Code Reviews, Refactoring, Docs Generation (Frontend 06, Backend 07) | ⬜ not-started |
-| AI coding tools compared | AI Assisted Coding Tools | Claude Code, Gemini, Codex, Cursor, OpenCode, Replit, Copilot and Antigravity (Frontend 06, Backend 07) | ⬜ not-started |
+| AI vs traditional coding | AI Assisted Coding Tools | AI vs Traditional Coding (Frontend 06) | ⬜ not-started |
+| Using AI for code review, refactoring and docs | AI Assisted Coding Tools | Applications, Code Reviews, Refactoring, Docs Generation (Frontend 06) | ⬜ not-started |
+| AI coding tools compared | AI Assisted Coding Tools | Claude Code, Gemini, Codex, Cursor, OpenCode, Replit, Copilot and Antigravity (Frontend 06) | ⬜ not-started |
 
 ## Notes
 

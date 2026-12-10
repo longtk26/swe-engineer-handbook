@@ -252,7 +252,7 @@ When asked "monolith or microservices?" in a system design interview, walk throu
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): centralized structured logs, RED metrics and distributed tracing required once calls cross service boundaries.
 - [Circuit breakers](../18-building-for-scale/circuit-breakers.md): timeouts, retries with jitter, bulkheads and fail-fast protection against cascading failures across microservices.
 - [Container orchestration](../../devops/15-container-orchestration/container-orchestration.md): deploying, scaling and managing fleets of independent services in production.
-- [CI/CD basics](../08-ci-cd/ci-cd-basics.md): automated pipelines, independent service deploys and expand-and-contract rollouts needed before splitting a monolith.
+- [CI/CD basics](../../devops/11-ci-cd-tools/ci-cd-basics.md): automated pipelines, independent service deploys and expand-and-contract rollouts needed before splitting a monolith.
 - Service mesh (this section, not written yet): moving mTLS, retries, traffic routing and observability into sidecar proxies.
 - Serverless and Twelve-factor apps (this section, not written yet): alternative deployment models and operational habits for independent services.
 

@@ -305,7 +305,7 @@ Suppose an alert fires: *p99 latency on `POST /api/v1/orders` jumped from 150 ms
 
 - [REST](../02-apis/rest.md): HTTP methods, status codes and headers where request metrics and `traceparent` propagation live.
 - [OWASP Top 10 for backends](../06-web-security/owasp-top-10-for-backends.md): security logging and alerting (A09), scrubbing tokens and PII from logs, and safe error handling (A10).
-- [CI/CD basics](../08-ci-cd/ci-cd-basics.md): using RED metrics, SLO burn-rate alerts and release markers to validate canary rollouts and trigger fast rollbacks.
+- [CI/CD basics](../../devops/11-ci-cd-tools/ci-cd-basics.md): using RED metrics, SLO burn-rate alerts and release markers to validate canary rollouts and trigger fast rollbacks.
 - [Message brokers: queues and event streams](../12-message-brokers/message-brokers-queues-and-event-streams.md): propagating trace context across async messages and monitoring consumer lag, redeliveries and dead-letter queues.
 - [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): why splitting a monolith into services makes distributed tracing, centralized logging and per-service metrics mandatory.
 - [The N+1 problem](../01-relational-databases/n-plus-one-problem.md): a classic performance bug that shows up clearly as a waterfall of repeated database spans in a distributed trace.

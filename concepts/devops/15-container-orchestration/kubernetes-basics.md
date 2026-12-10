@@ -199,7 +199,7 @@ To try it locally, kind (Kubernetes in Docker) or minikube starts a small cluste
 ## Related
 
 - [Container orchestration](container-orchestration.md): the ideas behind Kubernetes, and how it compares with ECS, Cloud Run, Nomad and Swarm.
-- [CI/CD basics](../../backend/08-ci-cd/ci-cd-basics.md): pipelines that build immutable image digests, run pre-deploy migration Jobs and trigger Deployment rollouts or rollbacks.
+- [CI/CD basics](../11-ci-cd-tools/ci-cd-basics.md): pipelines that build immutable image digests, run pre-deploy migration Jobs and trigger Deployment rollouts or rollbacks.
 - Containers (section 04, not written yet): the images and containers that Pods run.
 - Secret management (section 12, not written yet): keeping credentials safer than plain Kubernetes Secrets.
 - GitOps (section 18, not written yet): Argo CD and Flux apply the cluster's YAML from Git.

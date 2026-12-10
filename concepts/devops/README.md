@@ -10,7 +10,7 @@ How to run software reliably: the operating system and terminal, containers and 
 
 The order follows the [DevOps roadmap](https://roadmap.sh/devops). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here. Version control (Git and repository hosting) is left out.
 
-**Progress:** 2 approved · 0 draft · 0 needs-rewrite · 31 not-started (33 pages)
+**Progress:** 2 approved · 1 draft · 0 needs-rewrite · 31 not-started (34 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -28,7 +28,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | 08 | Serverless | 1 | Function and edge platforms compared |
 | 09 | Provisioning | 2 | Infrastructure as code, and Terraform, Pulumi, CloudFormation and CDK |
 | 10 | Configuration Management | 1 | Ansible, Chef, Puppet and Salt |
-| 11 | CI/CD Tools | 1 | GitHub Actions, GitLab CI, Jenkins and other pipeline tools |
+| 11 | [CI/CD Tools](11-ci-cd-tools/) | 2 | How pipelines build, test and deploy, and GitHub Actions, GitLab CI, Jenkins and other pipeline tools |
 | 12 | Secret Management | 1 | Vault, Sealed Secrets, SOPS and cloud secret stores |
 | 13 | Infrastructure Monitoring | 1 | Metrics and alerts for machines and services |
 | 14 | Logs Management | 1 | Collecting, storing and searching logs |
@@ -120,7 +120,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| CI/CD basics | CI / CD Tools | | ↪ Backend 08 CI/CD basics |
+| [CI/CD basics](11-ci-cd-tools/ci-cd-basics.md) | CI / CD Tools | | 📝 draft |
 | CI/CD tools compared | CI / CD Tools | CI / CD Tools, GitHub Actions, GitLab CI, Jenkins, Circle CI, TeamCity, Buildkite, Octopus Deploy, Railway | ⬜ not-started |
 
 ### 12 Secret Management

@@ -63,9 +63,10 @@ concepts/
   | HTML, CSS, JavaScript | Frontend | Backend (left out) |
   | HTTPS, HTTP caching | Backend | Frontend |
   | CORS, CSP | Frontend | Backend |
-  | AI in Development (LLMs, prompting, agents, MCP, AI coding tools) | AI | Frontend, Backend |
+  | AI in Development (LLMs, prompting, agents, MCP, AI coding tools) | AI | Frontend (left out of Backend) |
   | Containers, container orchestration, Kubernetes | DevOps | Backend |
-  | Web servers, HTTPS and TLS, CI/CD basics, serverless, service mesh, observability (the concepts) | Backend | DevOps (which keeps the tool comparisons) |
+  | CI/CD basics | DevOps | (left out of Backend) |
+  | Web servers, HTTPS and TLS, serverless, service mesh, observability (the concepts) | Backend | DevOps (which keeps the tool comparisons) |
 
 - The structure follows the roadmap; the text never copies it. See the writing rules in [CLAUDE.md](../../CLAUDE.md).
 

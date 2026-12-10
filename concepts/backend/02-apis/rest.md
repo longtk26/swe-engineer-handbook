@@ -283,7 +283,7 @@ func (r *DatasetRouter) Register(engine *gin.Engine) {
 - [The N+1 problem](../01-relational-databases/n-plus-one-problem.md): what happens when an endpoint loads related data one row at a time.
 - [Transactions and ACID](../09-more-about-databases/transactions-and-acid.md): storing an idempotency key in the same transaction as the work, and other ways to get exactly-once effects.
 - [OWASP Top 10 for backends](../06-web-security/owasp-top-10-for-backends.md): object-level authorization, mass assignment, safe error responses and other API security risks.
-- [CI/CD basics](../08-ci-cd/ci-cd-basics.md): backward-compatible API changes, expand-and-contract rollouts and automated integration tests in deployment pipelines.
+- [CI/CD basics](../../devops/11-ci-cd-tools/ci-cd-basics.md): backward-compatible API changes, expand-and-contract rollouts and automated integration tests in deployment pipelines.
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): recording RED metrics, structured request logs and W3C trace headers on API endpoints.
 - [Throttling and rate limiting](../18-building-for-scale/throttling-and-rate-limiting.md): rate-limiting algorithms, distributed enforcement, `429` / `Retry-After` / `RateLimit` headers and preventing retry storms.
 - [Circuit breakers](../18-building-for-scale/circuit-breakers.md): safe retries with idempotency keys, timeouts, `503 Service Unavailable` fail-fast responses and `202 Accepted` async fallbacks.
