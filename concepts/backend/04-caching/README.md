@@ -18,7 +18,7 @@ Grouped as on the roadmap.
 
 | Concept | Status | In one line |
 |---|---|---|
-| [Caching basics](caching-basics.md) | 📝 draft | Caching layers, read/write patterns, invalidation races, TTLs, eviction policies and stampede/penetration/avalanche mitigation |
+| [Caching basics](caching-basics.md) | ✅ approved | Caching layers, read/write patterns, invalidation races, TTLs, eviction policies and stampede/penetration/avalanche mitigation |
 | HTTP caching | ⬜ not-started | `Cache-Control`, `ETag`, `304 Not Modified` and shared browser, proxy and CDN caches |
 
 ### Server Side

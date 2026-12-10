@@ -4,8 +4,8 @@ track: backend
 section: 04-caching
 group: Caching
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-10
 ---
 
 # Caching basics
@@ -49,21 +49,56 @@ High-traffic services sometimes combine both into a **two-tier (L1 + L2) cache**
 
 ### Caching patterns
 
-The pattern defines **who talks to the database** on a read or a write.
+The pattern decides **who talks to the database** on a read or a write.
 
 #### Read patterns
 
-1. **Cache-aside (lazy loading):** the application code manages both cache and database.
-   - Read the cache by key. On a **cache hit**, return the cached value.
-   - On a **cache miss**, query the database, write the result into the cache with a TTL, and return it.
-   - Only requested keys ever enter the cache, and if the cache goes down the app can still fall back to the database. The downside is the **miss penalty** (three hops: cache miss → DB read → cache write) and cold starts after a flush.
-2. **Read-through:** the application talks *only* to the cache, and the cache layer itself fetches from the database on a miss (via a loader callback or a managed layer such as DynamoDB Accelerator or a CDN origin pull). Code stays simpler, but the cache must know how to load from the data store and still suffers the same first-read miss penalty.
+**1. Cache-aside (lazy loading)**
+
+![Cache-aside: the app checks the cache, and on a miss reads the database and fills the cache](diagrams/cache-aside.drawio.svg)
+
+The app makes every call itself. Only keys someone asked for get cached, and if the cache is down the app just reads the database.
+
+- **Fits:** most backends. It's the default.
+- **Watch out:** a miss costs three hops (cache, database, cache), and the cache starts cold after a flush.
+
+**2. Read-through**
+
+![Read-through: the app only calls the cache, and the cache loads from the database on a miss](diagrams/read-through.drawio.svg)
+
+Same flow as cache-aside, but the cache layer runs the loader (a caching library, DynamoDB Accelerator, a CDN pulling from its origin). App code only sees the cache.
+
+- **Fits:** CDNs, caching libraries, managed read caches.
+- **Watch out:** the cache must know how to load each kind of data, and first reads still miss.
 
 #### Write patterns
 
-3. **Write-through:** every write updates the cache and the database synchronously before returning. Cached data stays fresh after writes, so reads rarely miss. The cost is higher write latency (two synchronous writes) and **cache pollution** — data that is written once and never read still takes up RAM until evicted.
-4. **Write-behind (write-back):** the application writes to the cache and returns immediately; a background worker flushes dirty entries to the database asynchronously in batches. This gives the lowest write latency and coalesces many rapid updates (such as view counters or analytics tallies) into fewer database writes. The big risk is **data loss** if the cache node crashes before flushing, plus out-of-order writes and harder error handling. Never use it for money, orders or anything that cannot be lost.
-5. **Write-around:** writes go straight to the database and skip the cache entirely (deleting any existing key if needed). Reads load the key lazily on the next miss. This pairs naturally with cache-aside for workloads where most written data is rarely read right away (logs, newly uploaded records).
+**3. Write-through**
+
+![Write-through: one write updates the cache and the database before the reply](diagrams/write-through.drawio.svg)
+
+Every write updates the cache and the database before it returns, so cached keys stay fresh.
+
+- **Fits:** data read right after it's written (session metadata, feature flags).
+- **Watch out:** slower writes, and data written once and never read still takes RAM (**cache pollution**).
+
+**4. Write-behind (write-back)**
+
+![Write-behind: the app writes only to the cache, and a worker flushes to the database later in batches](diagrams/write-behind.drawio.svg)
+
+The app writes to the cache and returns at once. A worker flushes the changes later, turning a thousand updates into one database write.
+
+- **Fits:** high-write counters that can lose a few updates (views, likes, telemetry).
+- **Watch out:** a crash before the flush loses data, and writes can land out of order. Never use it for money, orders or stock.
+
+**5. Write-around**
+
+![Write-around: writes go only to the database, and the first read loads the key into the cache](diagrams/write-around.drawio.svg)
+
+Writes skip the cache. The next read loads the key the cache-aside way.
+
+- **Fits:** data rarely read soon after it's written (logs, new uploads). Pairs with cache-aside.
+- **Watch out:** the first read after every write is a miss.
 
 #### Patterns side by side
 
@@ -77,28 +112,34 @@ The pattern defines **who talks to the database** on a read or a write.
 
 ### Invalidation and consistency trade-offs
 
-A cache is a second copy of your data. Keeping two stores without a shared transaction in sync is why cache invalidation is famously tricky.
+A cache is a second copy of your data, and no transaction ties it to the database. Three timelines show why the standard rule is **update the database, then delete the cache key**.
 
-#### Update DB, then delete cache (the standard default)
+#### Delete the key, don't overwrite it
 
-When a record changes, you have two choices: **overwrite the cache** with the new value, or **delete the cache key** so the next read reloads it. Deleting is usually better for two reasons:
+![Two writers: the slower cache SET leaves the cache on the old value](diagrams/update-cache-race.drawio.svg)
 
-1. **Avoids wasted work:** if a record is updated ten times before anyone reads it, computing and serializing the cached view ten times is wasted effort. Deleting is cheap and lazy.
-2. **Avoids the concurrent-write overwrite race:** suppose Request A writes `v1` to the database and Request B writes `v2` right after. If B updates the cache to `v2` first and a slower A updates the cache to `v1` afterward, the cache is stuck on stale `v1` until the TTL expires. Deleting the key on both writes leaves the cache empty, so the next reader fetches `v2`.
+Two writes can reach the database in one order and the cache in the other. A delete has no order to get wrong, and it skips building a value nobody may read before the next update.
 
-#### Why order matters — and the race that still exists
+#### Update the database first, then delete
 
-- **Delete cache first, then update DB (usually worse):** Request A deletes the cache; before A commits to the DB, Request B misses the cache, reads the *old* value from the DB and writes that old value back into the cache; then A commits the new value. The cache now holds stale data for the full TTL. That window is wide because DB writes are slow.
-- **Update DB first, then delete cache (much narrower window, still possible):** Request A misses the cache and reads the old value `v1` from the DB; while A is paused, Request B updates the DB to `v2` and deletes the cache; then A resumes and writes `v1` into the cache. This happens only if a DB read + cache write takes longer than a full DB write + cache delete, so it is far rarer in practice.
+![Delete first: a reader refills the cache with the old value before the write commits](diagrams/delete-first-race.drawio.svg)
 
-How teams close the remaining gap when staleness matters:
+Deleting first leaves the key empty for the whole database write, which is slow. Any reader in that window caches the old row.
 
-- **Always set a bounded TTL** as a safety net so any rare race or missed delete heals on its own.
-- **Delete *after* `COMMIT`, never inside the transaction.** If you delete before committing, another reader can refill the cache with the uncommitted old row — and if the transaction rolls back, you invalidated for nothing.
-- **Leases (Facebook Memcache pattern):** on a miss, the cache hands the reader a 64-bit lease token. If a delete arrives before the reader writes back, the lease is invalidated and the cache rejects the stale write.
-- **Event-driven invalidation (CDC / transactional outbox):** when several services mutate the same entity, don't force every writer to know every cache key. Tail the database change log (change data capture) or publish change events via an outbox so a consumer deletes affected keys reliably with retries.
-- **Versioned keys:** instead of deleting thousands of related keys (e.g., all paginated list pages when one item changes), include a version number in the key (`catalog:v12:page:1`) and bump the version counter, letting old keys expire naturally.
-- **Read-your-writes with replicas:** if your app writes to a primary database and a cache miss reads from an asynchronous read replica, a user who updates their profile and reloads immediately can cache the lagging replica's *old* row. Route post-write reads to the primary for a short window, return the updated object in the write response, or bypass caching for the writer's immediate read.
+![Database first: the race needs a reader that pauses longer than a whole write](diagrams/db-first-race.drawio.svg)
+
+Database first can still go wrong, but only when a reader stalls between its `SELECT` and its `SET` for longer than a full write plus delete. That is rare.
+
+#### Closing the remaining gap
+
+| Fix | What it does | Use it when |
+|---|---|---|
+| **Bounded TTL** | A stale value or a missed delete heals on its own | Always: it's the safety net |
+| **Delete after `COMMIT`** | Readers can't refill the cache with the uncommitted old row, and a rollback doesn't waste a delete | Always |
+| **Leases** (Facebook Memcache) | A miss gets a token; a delete cancels it, so the stale `SET` is rejected | Staleness really matters |
+| **CDC / transactional outbox** | A consumer reads the database's change log (or outbox events) and deletes the keys, with retries | Several services write the same data |
+| **Versioned keys** | Bump `catalog:v12` to `v13` instead of deleting thousands of page keys; old keys expire | List and page caches |
+| **Read-your-writes** | Right after a write, read the primary (or return the new object) instead of a lagging replica, so the miss can't cache the old row | Misses read from async read replicas |
 
 ### TTLs and eviction policies
 
