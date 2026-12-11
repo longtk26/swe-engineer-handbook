@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 12 draft · 0 needs-rewrite · 33 not-started (45 pages)
+**Progress:** 0 approved · 14 draft · 0 needs-rewrite · 31 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -78,8 +78,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Stacks | Data structure | Push and pop, matching brackets, evaluating expressions, min stack | ⬜ not-started |
-| Monotonic stack | Pattern | Next greater element, next smaller element, histogram areas | ⬜ not-started |
+| [Stacks](05-stack/stacks.md) | Data structure | Push and pop, matching brackets, evaluating expressions, min stack | 📝 draft |
+| [Monotonic stack](05-stack/monotonic-stack.md) | Pattern | Next greater element, next smaller element, histogram areas | 📝 draft |
 
 ### 06 Binary Search
 

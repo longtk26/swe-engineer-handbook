@@ -138,6 +138,7 @@ console.log([10, 9, 1, 2].sort((a, b) => a - b));  // [ 1, 2, 9, 10 ]
 - [Python and TypeScript for coding interviews](python-and-typescript-for-coding-interviews.md): sorting by key or comparator in each language.
 - [Frequency counting and bucket sort](../02-arrays-and-hashing/frequency-counting-and-bucket-sort.md): bucket sort by frequency, a cousin of counting sort.
 - [Two pointers](../03-two-pointers/two-pointers.md): sorting first so that two pointers can find pairs and triples.
+- [Monotonic stack](../05-stack/monotonic-stack.md): sorting cars by position first so a stack can group them into fleets.
 
 ## References
 

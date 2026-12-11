@@ -122,6 +122,7 @@ print("-".join(parts))  # ARRAY-AND-STRING
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): amortised cost and hidden loops.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): list and array operations in both languages.
 - [Two pointers](../03-two-pointers/two-pointers.md): two indexes into one array, changing it in place.
+- [Stacks](../05-stack/stacks.md): a dynamic array used only at its end, with O(1) push and pop.
 
 ## References
 

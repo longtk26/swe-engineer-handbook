@@ -1,0 +1,16 @@
+{
+  "function": "eval_rpn",
+  "signature": {"py": "def eval_rpn(tokens: list[str]) -> int", "ts": "function evalRpn(tokens: string[]): number"},
+  "cases": [
+    {"args": [["6", "2", "3", "+", "*"]], "expected": 30},
+    {"args": [["9", "4", "-", "3", "/"]], "expected": 1},
+    {"args": [["42"]], "expected": 42},
+    {"args": [["7", "-2", "/"]], "expected": -3},
+    {"args": [["-7", "2", "/"]], "expected": -3},
+    {"args": [["3", "10", "-"]], "expected": -7},
+    {"args": [["2", "5", "/"]], "expected": 0},
+    {"args": [["15", "7", "1", "1", "+", "-", "/", "3", "*", "2", "1", "1", "+", "+", "-"]], "expected": 5},
+    {"args": [{"$concat": [{"$repeat": ["1", 5000]}, {"$repeat": ["+", 4999]}]}], "expected": 5000},
+    {"args": [{"$concat": [{"$repeat": ["2", 5000]}, {"$repeat": ["-", 4999]}]}], "expected": 0}
+  ]
+}

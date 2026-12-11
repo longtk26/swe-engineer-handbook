@@ -158,6 +158,7 @@ The answer is `[2, 3, 4]`. Here the window has no fixed size, so an index expire
 - [Sliding window](sliding-window.md): the windows whose maximum or minimum the deque tracks.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `collections.deque` in Python, and a queue with a head index in TypeScript.
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): amortised cost, when one step can be slow but the total stays O(n).
+- [Monotonic stack](../05-stack/monotonic-stack.md): the same keep-it-in-order idea with one open end, for next greater and next smaller.
 
 ## References
 
