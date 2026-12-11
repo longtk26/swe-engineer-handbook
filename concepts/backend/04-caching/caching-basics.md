@@ -360,6 +360,7 @@ Include a **schema version**, **tenant/scope**, **entity**, and **ID** in every 
 - [Search autocomplete](../../system-design/03-case-studies/search-autocomplete.md): an in-memory trie cache in front of a trie store, plus browser caching of suggestions.
 - [Video streaming platform](../../system-design/03-case-studies/video-streaming.md): caching metadata read on every watch, and CDN caching of segments.
 - [File storage and sync](../../system-design/03-case-studies/file-storage-sync.md): invalidating cached metadata after a commit.
+- [Combining a hash map and a linked list](../../dsa/07-linked-list/combining-a-hash-map-and-a-linked-list.md): how an LRU cache gets O(1) lookups and evictions.
 
 ## References
 

@@ -156,6 +156,8 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Monotonic stack](../05-stack/monotonic-stack.md): a while loop inside a for loop that is still O(n), by amortised counting.
 - [Binary search](../06-binary-search/binary-search.md): the standard O(log n) algorithm, halving a sorted range each step.
 - [Binary search on the answer](../06-binary-search/binary-search-on-the-answer.md): O(log R) checks over a huge range of possible answers.
+- [Linked lists](../07-linked-list/linked-lists.md): O(k) to reach the k-th node, O(1) to insert next to a node you hold.
+- [Fast and slow pointers](../07-linked-list/fast-and-slow-pointers.md): two O(n) phases with O(1) extra space.
 
 ## References
 

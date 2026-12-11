@@ -208,6 +208,7 @@ print(ship_within_days([4, 8, 3, 6, 5], 3))  # 11
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): why O(log R × n) beats O(R × n) when R is huge.
 - [Solving a problem out loud](../01-foundations/solving-a-problem-out-loud.md): spotting a yes/no answer that flips once as a cue for binary search.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `bisect` and its `key` argument in Python.
+- [Fast and slow pointers](../07-linked-list/fast-and-slow-pointers.md): Find the Duplicate Number in O(n) time and O(1) space with Floyd's algorithm.
 
 ## References
 

@@ -1,0 +1,20 @@
+{
+  "function": "copy_and_check",
+  "adapters": ["random_list"],
+  "result_adapter": "random_list",
+  "stub": {
+    "py": "def copy_random_list(head: RandomListNode | None) -> RandomListNode | None:\n    pass\n\n\n# Test helper, leave it as it is: runs copy_random_list and fails if the copy reuses any node of the original.\ndef copy_and_check(head: RandomListNode | None) -> RandomListNode | None:\n    originals, node = set(), head\n    while node is not None:\n        originals.add(id(node))\n        node = node.next\n    copy = copy_random_list(head)\n    node, steps = copy, 0\n    while node is not None and steps <= len(originals):\n        if id(node) in originals:\n            raise ValueError(\"the copy reuses a node of the original list\")\n        node, steps = node.next, steps + 1\n    return copy\n",
+    "ts": "export function copyRandomList(head: RandomListNode | null): RandomListNode | null {\n  throw new Error(\"not implemented\");\n}\n\n// Test helper, leave it as it is: runs copyRandomList and fails if the copy reuses any node of the original.\nexport function copyAndCheck(head: RandomListNode | null): RandomListNode | null {\n  const originals = new Set<RandomListNode>();\n  for (let node = head; node; node = node.next) originals.add(node);\n  const copy = copyRandomList(head);\n  let steps = 0;\n  for (let node = copy; node && steps <= originals.size; node = node.next, steps++) {\n    if (originals.has(node)) throw new Error(\"the copy reuses a node of the original list\");\n  }\n  return copy;\n}\n"
+  },
+  "cases": [
+    {"args": [[[3, null], [5, 0], [8, 4], [2, 1], [9, 0]]], "expected": [[3, null], [5, 0], [8, 4], [2, 1], [9, 0]]},
+    {"args": [[[4, 1], [4, 0]]], "expected": [[4, 1], [4, 0]]},
+    {"args": [[]], "expected": []},
+    {"args": [[[1, 0]]], "expected": [[1, 0]]},
+    {"args": [[[6, null]]], "expected": [[6, null]]},
+    {"args": [[[7, null], [7, null], [7, null]]], "expected": [[7, null], [7, null], [7, null]]},
+    {"args": [[[-10000, 3], [0, 3], [10000, 3], [2, 3]]], "expected": [[-10000, 3], [0, 3], [10000, 3], [2, 3]]},
+    {"args": [[[1, 2], [2, 1], [3, 0]]], "expected": [[1, 2], [2, 1], [3, 0]]},
+    {"args": [{"$repeat": [[5, 0], 1000]}], "expected": {"$repeat": [[5, 0], 1000]}}
+  ]
+}

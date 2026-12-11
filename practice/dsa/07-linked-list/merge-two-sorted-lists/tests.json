@@ -1,0 +1,17 @@
+{
+  "function": "merge_two_lists",
+  "adapters": ["linked_list", "linked_list"],
+  "result_adapter": "linked_list",
+  "signature": {"py": "def merge_two_lists(list1: ListNode | None, list2: ListNode | None) -> ListNode | None", "ts": "function mergeTwoLists(list1: ListNode | null, list2: ListNode | null): ListNode | null"},
+  "cases": [
+    {"args": [[1, 4, 6], [2, 3, 7]], "expected": [1, 2, 3, 4, 6, 7]},
+    {"args": [[], [0, 5]], "expected": [0, 5]},
+    {"args": [[], []], "expected": []},
+    {"args": [[2, 2, 3], [1, 2, 9]], "expected": [1, 2, 2, 2, 3, 9]},
+    {"args": [[5], [1]], "expected": [1, 5]},
+    {"args": [[-100, -1], [50]], "expected": [-100, -1, 50]},
+    {"args": [[1, 2, 3], [10, 11]], "expected": [1, 2, 3, 10, 11]},
+    {"args": [[7, 8], []], "expected": [7, 8]},
+    {"args": [{"$range": [-100, 100, 4]}, {"$range": [-98, 100, 4]}], "expected": {"$range": [-100, 100, 2]}}
+  ]
+}

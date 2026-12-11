@@ -1,0 +1,19 @@
+{
+  "function": "build_and_check",
+  "stub": {
+    "py": "def has_cycle(head: ListNode | None) -> bool:\n    pass\n\n\n# Test helper, leave it as it is: builds the list from values, links the last node back to\n# node pos (no cycle when pos is -1), and calls has_cycle on it.\ndef build_and_check(values: list[int], pos: int) -> bool:\n    nodes = [ListNode(v) for v in values]\n    for a, b in zip(nodes, nodes[1:]):\n        a.next = b\n    if nodes and pos >= 0:\n        nodes[-1].next = nodes[pos]\n    return has_cycle(nodes[0] if nodes else None)\n",
+    "ts": "export function hasCycle(head: ListNode | null): boolean {\n  throw new Error(\"not implemented\");\n}\n\n// Test helper, leave it as it is: builds the list from values, links the last node back to\n// node pos (no cycle when pos is -1), and calls hasCycle on it.\nexport function buildAndCheck(values: number[], pos: number): boolean {\n  const nodes = values.map((v) => new ListNode(v));\n  nodes.forEach((node, i) => { node.next = nodes[i + 1] ?? null; });\n  if (nodes.length > 0 && pos >= 0) nodes[nodes.length - 1].next = nodes[pos];\n  return hasCycle(nodes[0] ?? null);\n}\n"
+  },
+  "cases": [
+    {"args": [[5, 1, 8, 3], 1], "expected": true},
+    {"args": [[2, 9], -1], "expected": false},
+    {"args": [[7], 0], "expected": true},
+    {"args": [[7], -1], "expected": false},
+    {"args": [[], -1], "expected": false},
+    {"args": [[1, 2], 0], "expected": true},
+    {"args": [[4, 4, 4], 2], "expected": true},
+    {"args": [[3, 3, 3, 3], -1], "expected": false},
+    {"args": [{"$range": [0, 10000]}, 0], "expected": true},
+    {"args": [{"$range": [0, 10000]}, -1], "expected": false}
+  ]
+}

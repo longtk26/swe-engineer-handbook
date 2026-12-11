@@ -1,0 +1,20 @@
+{
+  "function": "build_and_merge",
+  "result_adapter": "linked_list",
+  "stub": {
+    "py": "from adapters import to_linked_list\n\n\ndef merge_k_lists(lists: list[ListNode | None]) -> ListNode | None:\n    pass\n\n\n# Test helper, leave it as it is: turns each list of values into a linked list and calls merge_k_lists.\ndef build_and_merge(arrays: list[list[int]]) -> ListNode | None:\n    return merge_k_lists([to_linked_list(values) for values in arrays])\n",
+    "ts": "import { toLinkedList } from \"../../adapters.ts\";\n\nexport function mergeKLists(lists: (ListNode | null)[]): ListNode | null {\n  throw new Error(\"not implemented\");\n}\n\n// Test helper, leave it as it is: turns each list of values into a linked list and calls mergeKLists.\nexport function buildAndMerge(arrays: number[][]): ListNode | null {\n  return mergeKLists(arrays.map((values) => toLinkedList(values)));\n}\n"
+  },
+  "cases": [
+    {"args": [[[1, 5, 9], [2, 3], [4, 10]]], "expected": [1, 2, 3, 4, 5, 9, 10]},
+    {"args": [[[-2, -2, 0], [-3, 1]]], "expected": [-3, -2, -2, 0, 1]},
+    {"args": [[]], "expected": []},
+    {"args": [[[]]], "expected": []},
+    {"args": [[[], [3], []]], "expected": [3]},
+    {"args": [[[7]]], "expected": [7]},
+    {"args": [[[1, 2], [1, 2], [1, 2]]], "expected": [1, 1, 1, 2, 2, 2]},
+    {"args": [[[10, 20, 30], [], [5, 25], [15]]], "expected": [5, 10, 15, 20, 25, 30]},
+    {"args": [{"$repeat": [{"$range": [0, 10]}, 1000]}], "expected": {"$concat": [{"$repeat": [0, 1000]}, {"$repeat": [1, 1000]}, {"$repeat": [2, 1000]}, {"$repeat": [3, 1000]}, {"$repeat": [4, 1000]}, {"$repeat": [5, 1000]}, {"$repeat": [6, 1000]}, {"$repeat": [7, 1000]}, {"$repeat": [8, 1000]}, {"$repeat": [9, 1000]}]}},
+    {"args": [{"$repeat": [[5], 10000]}], "expected": {"$repeat": [5, 10000]}}
+  ]
+}

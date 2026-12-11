@@ -138,6 +138,7 @@ def tree_sum(root) -> int:        # depth-first, without recursion
 - [Python and TypeScript for coding interviews](python-and-typescript-for-coding-interviews.md): `functools.cache`, and building a memo with a `Map`.
 - [Solving a problem out loud](solving-a-problem-out-loud.md): explaining a recursive solution and its cost.
 - [Stacks](../05-stack/stacks.md): the same last-in, first-out structure, used directly to match brackets or replace recursion.
+- [Linked lists](../07-linked-list/linked-lists.md): recursive reversal uses one stack frame per node.
 
 ## References
 

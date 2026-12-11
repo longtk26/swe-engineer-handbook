@@ -140,6 +140,7 @@ console.log([10, 9, 1, 2].sort((a, b) => a - b));  // [ 1, 2, 9, 10 ]
 - [Two pointers](../03-two-pointers/two-pointers.md): sorting first so that two pointers can find pairs and triples.
 - [Monotonic stack](../05-stack/monotonic-stack.md): sorting cars by position first so a stack can group them into fleets.
 - [Binary search](../06-binary-search/binary-search.md): what sorted data makes possible: O(log n) search and lower and upper bounds.
+- [Linked lists](../07-linked-list/linked-lists.md): the merge loop on linked lists, and merging k sorted lists.
 
 ## References
 

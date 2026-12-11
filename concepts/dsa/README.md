@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 16 draft · 0 needs-rewrite · 29 not-started (45 pages)
+**Progress:** 0 approved · 19 draft · 0 needs-rewrite · 26 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -92,9 +92,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Linked lists | Data structure | Singly and doubly linked lists, dummy head, in-place reversal, merging | ⬜ not-started |
-| Fast and slow pointers | Pattern | Cycle detection, finding the middle, Floyd's algorithm, a gap of n nodes | ⬜ not-started |
-| Combining a hash map and a linked list | Pattern | LRU cache, copying a list with extra pointers | ⬜ not-started |
+| [Linked lists](07-linked-list/linked-lists.md) | Data structure | Singly and doubly linked lists, dummy head, in-place reversal, merging | 📝 draft |
+| [Fast and slow pointers](07-linked-list/fast-and-slow-pointers.md) | Pattern | Cycle detection, finding the middle, Floyd's algorithm, a gap of n nodes | 📝 draft |
+| [Combining a hash map and a linked list](07-linked-list/combining-a-hash-map-and-a-linked-list.md) | Pattern | LRU cache, copying a list with extra pointers | 📝 draft |
 
 ### 08 Trees
 

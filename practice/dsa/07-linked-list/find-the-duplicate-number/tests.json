@@ -1,0 +1,15 @@
+{
+  "function": "find_duplicate",
+  "signature": {"py": "def find_duplicate(nums: list[int]) -> int", "ts": "function findDuplicate(nums: number[]): number"},
+  "cases": [
+    {"args": [[2, 5, 1, 4, 3, 5]], "expected": 5},
+    {"args": [[1, 4, 4, 2, 4]], "expected": 4},
+    {"args": [[1, 1]], "expected": 1},
+    {"args": [[2, 2, 2, 2, 2]], "expected": 2},
+    {"args": [[2, 4, 1, 3, 1]], "expected": 1},
+    {"args": [[6, 2, 5, 3, 4, 1, 6]], "expected": 6},
+    {"args": [[3, 1, 3, 2]], "expected": 3},
+    {"args": [{"$concat": [{"$range": [1, 100001]}, [77777]]}], "expected": 77777},
+    {"args": [{"$concat": [[100000], {"$range": [1, 100001]}]}], "expected": 100000}
+  ]
+}
