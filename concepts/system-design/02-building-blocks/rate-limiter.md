@@ -220,6 +220,9 @@ A [circuit breaker](../../backend/18-building-for-scale/circuit-breakers.md) sto
 - [Circuit breakers](../../backend/18-building-for-scale/circuit-breakers.md): failing fast when the counter store is slow.
 - [Scaling from one server to millions of users](../01-foundations/scaling-from-one-server-to-millions-of-users.md): the stateless web tier that makes shared counters necessary.
 - [A framework for system design interviews](../01-foundations/a-framework-for-system-design-interviews.md): the four steps this page follows.
+- [URL shortener](../03-case-studies/url-shortener.md): limiting link creation per user and per IP.
+- [Notification system](../03-case-studies/notification-system.md): frequency caps per user and category.
+- [News feed](../03-case-studies/news-feed.md): limiting posts per user against spam.
 
 ## References
 

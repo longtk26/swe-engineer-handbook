@@ -172,6 +172,10 @@ When a server joins, the keys on its new arcs belong to it, but their data still
 - [Scaling from one server to millions of users](../01-foundations/scaling-from-one-server-to-millions-of-users.md): sharding, where keeping moves small matters most.
 - [Caching basics](../../backend/04-caching/caching-basics.md): what the misses after a move do to the database.
 - [Hash maps and sets](../../dsa/02-arrays-and-hashing/hash-maps-and-sets.md): hashing a key to a bucket inside one machine.
+- [URL shortener](../03-case-studies/url-shortener.md): spreading links over database shards and cache nodes.
+- [Web crawler](../03-case-studies/web-crawler.md): assigning hosts to downloader servers.
+- [News feed](../03-case-studies/news-feed.md): spreading feeds over cache servers.
+- [Search autocomplete](../03-case-studies/search-autocomplete.md): sharding by prefix ranges sized from real counts instead of hashing.
 
 ## References
 

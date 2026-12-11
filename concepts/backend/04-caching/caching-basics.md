@@ -355,6 +355,11 @@ Include a **schema version**, **tenant/scope**, **entity**, and **ID** in every 
 - Graceful degradation (section 18, not written yet): serving reduced responses under overload or dependency failure.
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): where the cache sits as a system grows.
 - [Consistent hashing](../../system-design/02-building-blocks/consistent-hashing.md): spreading keys over cache servers so adding one doesn't empty the cache.
+- [URL shortener](../../system-design/03-case-studies/url-shortener.md): caching links that never change, for the redirect path.
+- [News feed](../../system-design/03-case-studies/news-feed.md): feeds cached as lists of post IDs, with separate caches for posts, users and counters.
+- [Search autocomplete](../../system-design/03-case-studies/search-autocomplete.md): an in-memory trie cache in front of a trie store, plus browser caching of suggestions.
+- [Video streaming platform](../../system-design/03-case-studies/video-streaming.md): caching metadata read on every watch, and CDN caching of segments.
+- [File storage and sync](../../system-design/03-case-studies/file-storage-sync.md): invalidating cached metadata after a commit.
 
 ## References
 

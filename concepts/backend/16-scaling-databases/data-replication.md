@@ -266,6 +266,7 @@ PostgreSQL resolves the conflict using `max_standby_streaming_delay` (default `3
 - Database failure modes (section 09, not written yet): failover, corruption and recovery scenarios across database clusters.
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): replicas as one step on the path from one server to many.
 - [Key-value store](../../system-design/02-building-blocks/key-value-store.md): leaderless replication with quorums, hinted handoff and Merkle trees in a full design.
+- [File storage and sync](../../system-design/03-case-studies/file-storage-sync.md): promoting a replica when the metadata primary fails.
 
 ## References
 

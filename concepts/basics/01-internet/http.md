@@ -149,6 +149,7 @@ In DevTools, the **Network** tab shows every request with its method, status, si
 - [How browsers work](how-browsers-work.md): what the browser does with the responses.
 - [REST](../../backend/02-apis/rest.md): designing APIs on top of HTTP methods and status codes.
 - HTTP caching, HTTPS and TLS (not written yet): caching headers and the encryption layer in depth.
+- [URL shortener](../../system-design/03-case-studies/url-shortener.md): choosing between 301 and 302 redirects.
 
 ## References
 

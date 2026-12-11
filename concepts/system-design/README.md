@@ -9,7 +9,7 @@ How to design a large system from a vague prompt: grow it from one server, size 
 
 The order follows *System Design Interview – An Insider's Guide* (Alex Xu, volume 1): the foundations first (chapters 1–3), then the building blocks later designs reuse (chapters 4–7), then full case studies (chapters 8–15). Read the sections in order the first time. Building blocks and case studies are **design pages**: each one follows the four steps of an interview (scope, high-level design, deep dive, wrap-up), so reading one rehearses the interview. The parts these designs are made of, such as caches, replication and message brokers, are explained in the [Backend](../backend/) track; design pages say how a part is used and link there for how it works.
 
-**Progress:** 0 approved · 7 draft · 0 needs-rewrite · 8 not-started (15 pages)
+**Progress:** 0 approved · 15 draft · 0 needs-rewrite · 0 not-started (15 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the topics a page includes.
 
@@ -19,7 +19,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 |---|---|---|---|
 | 01 | [Foundations](01-foundations/) | 3 | Scaling from one server to millions of users, back-of-the-envelope estimation, and a framework for the interview |
 | 02 | [Building blocks](02-building-blocks/) | 4 | A rate limiter, consistent hashing, a key-value store and a unique ID generator |
-| 03 | Case studies | 8 | Eight full designs, from a URL shortener to file storage with sync |
+| 03 | [Case studies](03-case-studies/) | 8 | Eight full designs, from a URL shortener to file storage with sync |
 
 ## Concepts by section
 
@@ -50,14 +50,14 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| URL shortener | Case study | Hash plus collision check, base-62 IDs, 301 vs 302 redirects, caching hot links | ⬜ not-started |
-| Web crawler | Case study | URL frontier, politeness, priority, robots.txt, duplicate content, crawler traps | ⬜ not-started |
-| Notification system | Case study | Push, SMS and email providers, a queue per channel, retries, deduplication, templates, user settings | ⬜ not-started |
-| News feed | Case study | Publishing and reading a feed, fanout on write vs on read, celebrity accounts, feed cache | ⬜ not-started |
-| Chat system | Case study | One-to-one and group chat, stateful chat servers, message IDs, sync across devices, online presence | ⬜ not-started |
-| Search autocomplete | Case study | Trie with cached top suggestions, collecting query data, updating the trie, sharding | ⬜ not-started |
-| Video streaming platform | Case study | Upload, transcoding pipeline, CDN, streaming protocols, cost, errors | ⬜ not-started |
-| File storage and sync | Case study | Block storage, delta sync, metadata database, conflicts, change notifications, file revisions | ⬜ not-started |
+| [URL shortener](03-case-studies/url-shortener.md) | Case study | Hash plus collision check, base-62 IDs, 301 vs 302 redirects, caching hot links | 📝 draft |
+| [Web crawler](03-case-studies/web-crawler.md) | Case study | URL frontier, politeness, priority, robots.txt, duplicate content, crawler traps | 📝 draft |
+| [Notification system](03-case-studies/notification-system.md) | Case study | Push, SMS and email providers, a queue per channel, retries, deduplication, templates, user settings | 📝 draft |
+| [News feed](03-case-studies/news-feed.md) | Case study | Publishing and reading a feed, fanout on write vs on read, celebrity accounts, feed cache | 📝 draft |
+| [Chat system](03-case-studies/chat-system.md) | Case study | One-to-one and group chat, stateful chat servers, message IDs, sync across devices, online presence | 📝 draft |
+| [Search autocomplete](03-case-studies/search-autocomplete.md) | Case study | Trie with cached top suggestions, collecting query data, updating the trie, sharding | 📝 draft |
+| [Video streaming platform](03-case-studies/video-streaming.md) | Case study | Upload, transcoding pipeline, CDN, streaming protocols, cost, errors | 📝 draft |
+| [File storage and sync](03-case-studies/file-storage-sync.md) | Case study | Block storage, delta sync, metadata database, conflicts, change notifications, file revisions | 📝 draft |
 | Real-time data | Case study | Polling, server-sent events, WebSockets | ↪ Backend 15 Real-time data: polling, server-sent events and WebSockets |
 | Search engines | Case study | Inverted index, full-text search | ↪ Backend 14 Search engines: Elasticsearch and Solr |
 

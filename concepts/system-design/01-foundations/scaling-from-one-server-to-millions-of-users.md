@@ -168,6 +168,10 @@ Replicas spread reads, but every write still goes to one primary, and one machin
 - [Key-value store](../02-building-blocks/key-value-store.md): sharding and replication combined in one store.
 - [Unique ID generator](../02-building-blocks/unique-id-generator.md): IDs that still work once the database is sharded.
 - [Rate limiter](../02-building-blocks/rate-limiter.md): shared counters for a stateless web tier.
+- [Notification system](../03-case-studies/notification-system.md): slow work moved onto queues and workers, per channel.
+- [Chat system](../03-case-studies/chat-system.md): stateful WebSocket servers next to a stateless web tier.
+- [Video streaming platform](../03-case-studies/video-streaming.md): the CDN and queue steps at their largest.
+- [File storage and sync](../03-case-studies/file-storage-sync.md): sharding metadata by folder.
 
 ## References
 

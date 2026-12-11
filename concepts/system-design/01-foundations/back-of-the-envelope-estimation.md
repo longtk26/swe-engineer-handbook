@@ -158,6 +158,12 @@ Assumptions, agreed with the interviewer:
 - [A framework for system design interviews](a-framework-for-system-design-interviews.md): where the estimate goes in the interview.
 - [Big-O: time and space complexity](../../dsa/01-foundations/big-o-time-and-space-complexity.md): the same habit of reasoning in orders of magnitude, for algorithms.
 - [Unique ID generator](../02-building-blocks/unique-id-generator.md): powers of two for sizing each part of an ID.
+- [URL shortener](../03-case-studies/url-shortener.md): working out a code length from the number of links
+- [Web crawler](../03-case-studies/web-crawler.md): pages per second, bandwidth and storage for a crawl
+- [News feed](../03-case-studies/news-feed.md): fanout arithmetic, where feed writes outweigh posts by far
+- [Search autocomplete](../03-case-studies/search-autocomplete.md): requests per second from users, searches and keystrokes
+- [Video streaming platform](../03-case-studies/video-streaming.md): egress bandwidth and CDN cost as the numbers that shape a design
+- [File storage and sync](../03-case-studies/file-storage-sync.md): sizing storage, commits and open connections
 
 ## References
 

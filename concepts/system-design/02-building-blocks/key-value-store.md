@@ -184,6 +184,9 @@ This layout, a log-structured merge tree, is what Cassandra and Bigtable use. It
 - [SQL vs NoSQL: when to use which](../../backend/17-nosql-databases/sql-vs-nosql.md): when a key-value store fits better than a relational database.
 - [Unique ID generator](unique-id-generator.md): generating keys without asking a central database.
 - [Scaling from one server to millions of users](../01-foundations/scaling-from-one-server-to-millions-of-users.md): sharding and replication, the two ideas this store is built on.
+- [Web crawler](../03-case-studies/web-crawler.md): storing URL and content fingerprints.
+- [Chat system](../03-case-studies/chat-system.md): a wide-column store holding message history, partitioned by conversation.
+- [Search autocomplete](../03-case-studies/search-autocomplete.md): a trie flattened into one key per prefix.
 
 ## References
 

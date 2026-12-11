@@ -232,6 +232,12 @@ The counter update alone isn't idempotent; the `processed_events` insert in the 
 - [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): where services talk through events instead of direct calls, and why sagas rely on outboxes and idempotent consumers.
 - Backpressure and load shifting (section 18, not written yet): what to do when consumers fall behind.
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): moving slow work off the request path onto a queue and workers.
+- [Notification system](../../system-design/03-case-studies/notification-system.md): a queue per channel, at-least-once delivery and dead-letter queues in a full design.
+- [News feed](../../system-design/03-case-studies/news-feed.md): a fanout queue between posting and followers' feeds.
+- [Chat system](../../system-design/03-case-studies/chat-system.md): queues between chat servers and the push notification service.
+- [Search autocomplete](../../system-design/03-case-studies/search-autocomplete.md): carrying search logs to a streaming job for trending queries.
+- [Web crawler](../../system-design/03-case-studies/web-crawler.md): queues between the crawler's stages.
+- [Video streaming platform](../../system-design/03-case-studies/video-streaming.md): queues between the steps of a transcoding pipeline.
 
 ## References
 

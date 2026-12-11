@@ -183,6 +183,11 @@ IDs from one generator are in strict order. IDs from different generators are on
 - [Database indexes](../../backend/16-scaling-databases/database-indexes.md): why random primary keys make B-tree inserts slower.
 - [Scaling from one server to millions of users](../01-foundations/scaling-from-one-server-to-millions-of-users.md): sharding, which is what breaks auto-increment IDs.
 - [Back-of-the-envelope estimation](../01-foundations/back-of-the-envelope-estimation.md): powers of two for sizing each part of the ID.
+- [URL shortener](../03-case-studies/url-shortener.md): why a 64-bit ID is too long for a short code, and leasing number blocks instead
+- [Notification system](../03-case-studies/notification-system.md): notification IDs created without a central counter
+- [News feed](../03-case-studies/news-feed.md): time-sortable post IDs used for merging feeds and cursor pagination
+- [Chat system](../03-case-studies/chat-system.md): sortable message IDs that give every device the same order
+- [Video streaming platform](../03-case-studies/video-streaming.md): video IDs created without a central counter
 
 ## References
 

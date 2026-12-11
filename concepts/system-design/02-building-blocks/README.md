@@ -37,4 +37,4 @@ Read in this order: consistent hashing first, because the key-value store and th
 
 ## After this section
 
-- 03 Case studies (not written yet): eight full designs, from a URL shortener to file storage with sync.
+- [03 Case studies](../03-case-studies/): eight full designs, from a URL shortener to file storage with sync.
