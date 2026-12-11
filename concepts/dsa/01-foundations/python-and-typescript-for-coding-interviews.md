@@ -161,6 +161,8 @@ console.log([...counts].sort((a, b) => b[1] - a[1]).slice(0, 2)); // [ [ 'go', 3
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): deque and the head-index queue driving BFS.
 - [Interval problems](../17-intervals/interval-problems.md): sorting pairs by a key in Python and with a comparator in TypeScript.
 - [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): Python's unbounded integers versus TypeScript's 32-bit bitwise operators and >>>.
+- [Matrix techniques](../18-math-and-geometry/matrix-techniques.md): grids without shared rows, and in-place changes in both languages.
+- [Math for coding interviews](../18-math-and-geometry/math-for-coding-interviews.md): safe integers, BigInt, negative modulo and float comparison in practice.
 
 ## References
 

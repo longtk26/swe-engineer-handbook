@@ -143,6 +143,7 @@ console.log(countPairs([1, 5, 3, 3, 1], 4)); // 4: (1,3) four ways
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): the visited set, the distance map and the map from original node to copy.
 - [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): a map from each node to its list of neighbours.
 - [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): XOR finds a lonely or missing value in O(1) space, where a set needs O(n).
+- [Math for coding interviews](../18-math-and-geometry/math-for-coding-interviews.md): a set of seen values for cycle detection, and a map of point counts for squares.
 
 ## References
 

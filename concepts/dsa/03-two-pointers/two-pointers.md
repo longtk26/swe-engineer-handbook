@@ -175,6 +175,7 @@ The three pairs are −1 with each of 1, 1 and 2. In TypeScript, `sort()` and `t
 - [Subsets, combinations and permutations](../11-backtracking/subsets-combinations-and-permutations.md): the same sort-then-skip-equal-neighbours trick to avoid repeated combinations.
 - [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): two pointers moving outwards from each centre to find palindromes.
 - [Interval problems](../17-intervals/interval-problems.md): walking sorted start times and end times together to count overlaps.
+- [Matrix techniques](../18-math-and-geometry/matrix-techniques.md): reversing each row in place as one step of rotating a matrix.
 
 ## References
 

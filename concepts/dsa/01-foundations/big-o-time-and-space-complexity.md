@@ -170,6 +170,7 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Kadane's algorithm](../16-greedy/kadanes-algorithm.md): an O(n) scan in place of the O(n²) check of every subarray.
 - [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): loops over a fixed 32 or 64 bits, counted as O(1).
 - [Interval and state-machine DP](../15-2d-dynamic-programming/interval-and-state-machine-dp.md): why O(n³) interval DP fits only n up to a few hundred.
+- [Math for coding interviews](../18-math-and-geometry/math-for-coding-interviews.md): O(log n) from halving the exponent, and the O(log n) digits of a number.
 
 ## References
 

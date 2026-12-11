@@ -1,0 +1,15 @@
+{
+  "function": "plus_one",
+  "signature": {"py": "def plus_one(digits: list[int]) -> list[int]", "ts": "function plusOne(digits: number[]): number[]"},
+  "cases": [
+    {"args": [[4, 5, 6]], "expected": [4, 5, 7]},
+    {"args": [[2, 9, 9]], "expected": [3, 0, 0]},
+    {"args": [[9, 9]], "expected": [1, 0, 0]},
+    {"args": [[0]], "expected": [1]},
+    {"args": [[1, 0, 0]], "expected": [1, 0, 1]},
+    {"args": [[9, 9, 9, 9]], "expected": [1, 0, 0, 0, 0]},
+    {"args": [[9, 0, 0, 7, 1, 9, 9, 2, 5, 4, 7, 4, 0, 9, 9, 3]], "expected": [9, 0, 0, 7, 1, 9, 9, 2, 5, 4, 7, 4, 0, 9, 9, 4]},
+    {"args": [{"$concat": [[8], {"$repeat": [9, 99]}]}], "expected": {"$concat": [[9], {"$repeat": [0, 99]}]}},
+    {"args": [{"$repeat": [9, 100]}], "expected": {"$concat": [[1], {"$repeat": [0, 100]}]}}
+  ]
+}

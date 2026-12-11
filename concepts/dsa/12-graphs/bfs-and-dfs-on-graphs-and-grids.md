@@ -507,6 +507,7 @@ For a shortest path between two known ends, **bidirectional BFS** searches from 
 - [Web crawler](../../system-design/03-case-studies/web-crawler.md): breadth-first search over the web's links at scale.
 - [Greedy algorithms](../16-greedy/greedy-algorithms.md): the fewest-jumps problem, solved level by level like a BFS.
 - [Grid and two-sequence DP](../15-2d-dynamic-programming/grid-and-two-sequence-dp.md): grid DFS with memoisation, for the longest increasing path.
+- [Matrix techniques](../18-math-and-geometry/matrix-techniques.md): other in-place grid work: rotation, spiral order and markers stored in the grid.
 
 ## References
 

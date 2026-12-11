@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 43 draft · 0 needs-rewrite · 2 not-started (45 pages)
+**Progress:** 0 approved · 45 draft · 0 needs-rewrite · 0 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -173,8 +173,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Matrix techniques | Pattern | Transpose and reverse, spiral order with shrinking bounds, in-place markers | ⬜ not-started |
-| Math for coding interviews | Pattern | Digits and carries, fast exponentiation, long multiplication, cycle detection | ⬜ not-started |
+| [Matrix techniques](18-math-and-geometry/matrix-techniques.md) | Pattern | Transpose and reverse, spiral order with shrinking bounds, in-place markers | 📝 draft |
+| [Math for coding interviews](18-math-and-geometry/math-for-coding-interviews.md) | Pattern | Digits and carries, fast exponentiation, long multiplication, cycle detection | 📝 draft |
 
 ### 19 Bit Manipulation
 

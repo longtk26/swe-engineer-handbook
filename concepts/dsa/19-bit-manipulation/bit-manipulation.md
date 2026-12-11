@@ -375,6 +375,7 @@ Other places the same moves show up:
 - [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): the recurrence that counts the bits of every number from 0 to n.
 - [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): a big integer used as a bitset for subset sums.
 - [Web crawler](../../system-design/03-case-studies/web-crawler.md): a Bloom filter, an array of bits, as the "URL seen?" check at scale.
+- [Math for coding interviews](../18-math-and-geometry/math-for-coding-interviews.md): digit-by-digit arithmetic and overflow checks, as in Reverse Integer.
 
 ## References
 

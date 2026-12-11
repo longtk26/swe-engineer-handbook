@@ -1,0 +1,16 @@
+{
+  "function": "is_happy",
+  "signature": {"py": "def is_happy(n: int) -> bool", "ts": "function isHappy(n: number): boolean"},
+  "cases": [
+    {"args": [28], "expected": true},
+    {"args": [4], "expected": false},
+    {"args": [1], "expected": true},
+    {"args": [3], "expected": false},
+    {"args": [7], "expected": true},
+    {"args": [10], "expected": true},
+    {"args": [89], "expected": false},
+    {"args": [1111111], "expected": true},
+    {"args": [999999999], "expected": false},
+    {"args": [2147483647], "expected": false}
+  ]
+}

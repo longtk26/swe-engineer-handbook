@@ -223,6 +223,7 @@ So to check that an edge list forms a tree, count the edges first: anything othe
 - [Web crawler](../../system-design/03-case-studies/web-crawler.md): the web as a graph of links, walked breadth first.
 - [Minimum spanning trees: Prim and Kruskal](../13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md): joining every node of a weighted undirected graph at the lowest total cost.
 - [Eulerian paths](../13-advanced-graphs/eulerian-paths.md): using every edge exactly once, decided by in- and out-degrees.
+- [Matrix techniques](../18-math-and-geometry/matrix-techniques.md): rotating, spiral-walking and marking a grid in place.
 
 ## References
 

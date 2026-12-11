@@ -257,6 +257,7 @@ This version leaves the list changed. If the caller still needs it, reverse the 
 - [Binary search on the answer](../06-binary-search/binary-search-on-the-answer.md): another way to find the duplicate, by counting the values at most `mid`, in O(n log n).
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): why both phases together are still O(n).
 - [Topological sort](../12-graphs/topological-sort.md): cycle detection in directed graphs, where a node can point to many others.
+- [Math for coding interviews](../18-math-and-geometry/math-for-coding-interviews.md): Floyd's algorithm on a number sequence, finding the tail and loop length.
 
 ## References
 

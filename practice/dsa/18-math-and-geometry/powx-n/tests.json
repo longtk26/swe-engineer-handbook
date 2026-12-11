@@ -1,0 +1,18 @@
+{
+  "function": "my_pow",
+  "compare": "float",
+  "signature": {"py": "def my_pow(x: float, n: int) -> float", "ts": "function myPow(x: number, n: number): number"},
+  "cases": [
+    {"args": [3.0, 5], "expected": 243.0},
+    {"args": [2.5, 3], "expected": 15.625},
+    {"args": [3.0, -2], "expected": 0.1111111111111111},
+    {"args": [5.0, 0], "expected": 1.0},
+    {"args": [-2.0, 3], "expected": -8.0},
+    {"args": [-2.0, -3], "expected": -0.125},
+    {"args": [0.0, 7], "expected": 0.0},
+    {"args": [1.0, -2147483648], "expected": 1.0},
+    {"args": [2.0, -2147483648], "expected": 0.0},
+    {"args": [-1.0, 2147483647], "expected": -1.0},
+    {"args": [1.00001, 500000], "expected": 148.40944884957375}
+  ]
+}

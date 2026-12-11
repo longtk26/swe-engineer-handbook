@@ -232,6 +232,7 @@ console.log(closest([2, 9, 15, 30], 40)); // 30
 - [Interval problems](../17-intervals/interval-problems.md): finding where a new interval goes in a sorted list of intervals.
 - [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): why >> turns a number into a signed 32-bit integer in JavaScript.
 - [Knapsack problems](../15-2d-dynamic-programming/knapsack-problems.md): meet in the middle, matching two halves' subset sums when the capacity is too large for a table.
+- [Matrix techniques](../18-math-and-geometry/matrix-techniques.md): index maps for moving cells of a matrix.
 
 ## References
 
