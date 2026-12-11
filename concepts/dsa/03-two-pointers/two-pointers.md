@@ -172,6 +172,7 @@ The three pairs are −1 with each of 1, 1 and 2. In TypeScript, `sort()` and `t
 - [Monotonic stack](../05-stack/monotonic-stack.md): another way to solve Trapping Rain Water, filling water layer by layer.
 - [Binary search](../06-binary-search/binary-search.md): the other main way to use sorted order, finding one value in O(log n).
 - [Fast and slow pointers](../07-linked-list/fast-and-slow-pointers.md): two pointers on a linked list, at different speeds or with a gap.
+- [Subsets, combinations and permutations](../11-backtracking/subsets-combinations-and-permutations.md): the same sort-then-skip-equal-neighbours trick to avoid repeated combinations.
 
 ## References
 

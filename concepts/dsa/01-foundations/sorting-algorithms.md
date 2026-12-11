@@ -143,6 +143,7 @@ console.log([10, 9, 1, 2].sort((a, b) => a - b));  // [ 1, 2, 9, 10 ]
 - [Linked lists](../07-linked-list/linked-lists.md): the merge loop on linked lists, and merging k sorted lists.
 - [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): the heap behind heap sort, and building one in O(n).
 - [Top k and two heaps](../10-heap-priority-queue/top-k-and-two-heaps.md): quickselect, the partition step used to find the k-th largest in O(n) on average.
+- [Subsets, combinations and permutations](../11-backtracking/subsets-combinations-and-permutations.md): sorting first so repeated values can be skipped.
 
 ## References
 

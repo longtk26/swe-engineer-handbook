@@ -197,6 +197,7 @@ The same shape shows up elsewhere:
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): the stack, queue and other built-ins side by side.
 - [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): pre-order and in-order traversal with your own stack instead of recursion.
 - [Recursion on trees](../08-trees/recursion-on-trees.md): replacing the call stack with your own stack of (node, state) pairs.
+- [Backtracking](../11-backtracking/backtracking.md): the search behind building balanced bracket strings, one choice at a time.
 
 ## References
 

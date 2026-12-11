@@ -1,0 +1,17 @@
+{
+  "function": "exist",
+  "compare": "exact",
+  "signature": {"py": "def exist(board: list[list[str]], word: str) -> bool", "ts": "function exist(board: string[][], word: string): boolean"},
+  "cases": [
+    {"args": [[["C", "A", "T", "S"], ["O", "R", "E", "P"], ["D", "O", "G", "S"]], "CORE"], "expected": true},
+    {"args": [[["C", "A", "T", "S"], ["O", "R", "E", "P"], ["D", "O", "G", "S"]], "SPEED"], "expected": false},
+    {"args": [[["C", "A", "T", "S"], ["O", "R", "E", "P"], ["D", "O", "G", "S"]], "CATSPEG"], "expected": true},
+    {"args": [[["Z"]], "Z"], "expected": true},
+    {"args": [[["Z"]], "ZZ"], "expected": false},
+    {"args": [[["A", "B"], ["C", "D"]], "ABDCA"], "expected": false},
+    {"args": [[["A", "B"], ["C", "D"]], "ACDB"], "expected": true},
+    {"args": [[["a", "a", "b"], ["b", "a", "a"], ["a", "b", "a"]], "aabaabaab"], "expected": false},
+    {"args": [[["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"]], "AAAAAAAAAAAAB"], "expected": false},
+    {"args": [[["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "A"], ["A", "A", "A", "A", "A", "B"]], "BAAAAAAAAAAAAAA"], "expected": true}
+  ]
+}

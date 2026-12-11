@@ -22,9 +22,9 @@ How the handbook works. Each feature has its own page, written in plain language
 
 Updated 2026-12-11. The interview work is finished (F09, then the F08 explain drill); now the missing DSA pages (owner, 2026-12-11):
 
-- **Done:** DSA track index and runner; DSA sections 01–10 drafted (pages to review); coding interview mode; system design interview mode with the Excalidraw whiteboard. Run `make interview-setup` once more to download the whiteboard. System Design track indexed with its design page template (F09 step 1); building blocks get their own design pages next to the Backend pages. System Design track drafted: 01 Foundations, 02 Building blocks and 03 Case studies (15 pages to review); every design case in the interview app now has its page as the brief's source. The explain drill (F08 step 5).
+- **Done:** DSA track index and runner; DSA sections 01–11 drafted (pages to review); coding interview mode; system design interview mode with the Excalidraw whiteboard. Run `make interview-setup` once more to download the whiteboard. System Design track indexed with its design page template (F09 step 1); building blocks get their own design pages next to the Backend pages. System Design track drafted: 01 Foundations, 02 Building blocks and 03 Case studies (15 pages to review); every design case in the interview app now has its page as the brief's source. The explain drill (F08 step 5).
 - **Not tried yet:** the coding, design and drill modes with a real voice through the mic, and a full 45-minute round. The drill was checked end to end with a stand-in interviewer only.
-- **Next:** F08 step 3: DSA sections 11–19, one per round, with their problem folders.
+- **Next:** F08 step 3: DSA sections 12–19, one per round, with their problem folders.
 
 ## How the features fit together
 

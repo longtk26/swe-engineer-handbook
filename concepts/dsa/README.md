@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 25 draft · 0 needs-rewrite · 20 not-started (45 pages)
+**Progress:** 0 approved · 27 draft · 0 needs-rewrite · 18 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -121,8 +121,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Backtracking | Pattern | Decision trees, choose-explore-undo, pruning, constraints such as N-Queens | ⬜ not-started |
-| Subsets, combinations and permutations | Pattern | Include or exclude, start index, used flags, skipping duplicates | ⬜ not-started |
+| [Backtracking](11-backtracking/backtracking.md) | Pattern | Decision trees, choose-explore-undo, pruning, constraints such as N-Queens | 📝 draft |
+| [Subsets, combinations and permutations](11-backtracking/subsets-combinations-and-permutations.md) | Pattern | Include or exclude, start index, used flags, skipping duplicates | 📝 draft |
 
 ### 12 Graphs
 

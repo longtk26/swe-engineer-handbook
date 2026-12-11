@@ -161,6 +161,8 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): O(log n) operations from a tree of height log n, and why heapify is O(n).
 - [Binary search trees](../08-trees/binary-search-trees.md): O(h) operations that are O(log n) only when the tree is balanced.
 - [Recursion on trees](../08-trees/recursion-on-trees.md): how recomputing heights at every node turns O(n) into O(n²).
+- [Backtracking](../11-backtracking/backtracking.md): where O(2ⁿ) and O(n!) searches come from, and how pruning shrinks them.
+- [Subsets, combinations and permutations](../11-backtracking/subsets-combinations-and-permutations.md): the 2ⁿ, C(n, k) and n! answer counts in practice.
 
 ## References
 
