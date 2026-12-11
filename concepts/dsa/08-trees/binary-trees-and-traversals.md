@@ -346,6 +346,8 @@ console.log(serialize(root)); // 1,2,4,#,#,5,#,#,3,#,6,#,#
 - [Hash maps and sets](../02-arrays-and-hashing/hash-maps-and-sets.md): the value-to-position map that makes building a tree from two traversals O(n).
 - [Tries](../09-tries/tries.md): a tree with one child per letter, for words and prefixes.
 - [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): a complete binary tree stored in an array, ordered parent before child.
+- [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): the same two searches on graphs with cycles, which need a visited set.
+- [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): what makes a graph a tree.
 
 ## References
 

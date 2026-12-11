@@ -164,6 +164,8 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Backtracking](../11-backtracking/backtracking.md): where O(2ⁿ) and O(n!) searches come from, and how pruning shrinks them.
 - [Subsets, combinations and permutations](../11-backtracking/subsets-combinations-and-permutations.md): the 2ⁿ, C(n, k) and n! answer counts in practice.
 - [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): the cost of a DP is its number of states times the work per state.
+- [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): costs in two variables, such as O(V + E).
+- [Union-find](../12-graphs/union-find.md): amortized near-constant cost, averaged over many operations.
 
 ## References
 

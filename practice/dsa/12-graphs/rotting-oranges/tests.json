@@ -1,0 +1,16 @@
+{
+  "function": "oranges_rotting",
+  "signature": {"py": "def oranges_rotting(grid: list[list[int]]) -> int", "ts": "function orangesRotting(grid: number[][]): number"},
+  "cases": [
+    {"args": [[[2, 1, 0], [1, 1, 0], [0, 1, 1]]], "expected": 4},
+    {"args": [[[1, 1, 2], [0, 0, 1], [1, 0, 1]]], "expected": -1},
+    {"args": [[[0, 0], [0, 0]]], "expected": 0},
+    {"args": [[[2, 2], [0, 2]]], "expected": 0},
+    {"args": [[[1]]], "expected": -1},
+    {"args": [[[2]]], "expected": 0},
+    {"args": [[[2, 1, 1, 1, 2]]], "expected": 2},
+    {"args": [[[1, 0, 2], [1, 1, 1], [0, 1, 0]]], "expected": 4},
+    {"args": [{"$concat": [[{"$concat": [[2], {"$repeat": [1, 199]}]}], {"$repeat": [{"$repeat": [1, 200]}, 198]}, [{"$concat": [{"$repeat": [1, 199]}, [2]]}]]}], "expected": 199},
+    {"args": [{"$concat": [[{"$concat": [[2], {"$repeat": [1, 199]}]}], {"$repeat": [{"$repeat": [1, 200]}, 199]}]}], "expected": 398}
+  ]
+}

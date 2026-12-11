@@ -140,6 +140,8 @@ console.log(countPairs([1, 5, 3, 3, 1], 4)); // 4: (1,3) four ways
 - [Binary search trees](../08-trees/binary-search-trees.md): ordered lookups in O(log n), the trade-off against a hash map's O(1) without order.
 - [Backtracking](../11-backtracking/backtracking.md): sets of used columns, diagonals and cells for O(1) constraint checks.
 - [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): a word set for O(1) piece checks when splitting a string.
+- [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): the visited set, the distance map and the map from original node to copy.
+- [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): a map from each node to its list of neighbours.
 
 ## References
 

@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 29 draft · 0 needs-rewrite · 16 not-started (45 pages)
+**Progress:** 0 approved · 33 draft · 0 needs-rewrite · 12 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -128,10 +128,10 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Graphs and how to store them | Data structure | Nodes and edges, directed and undirected, adjacency list and matrix, grids as graphs | ⬜ not-started |
-| BFS and DFS on graphs and grids | Algorithm | Visited sets, flood fill, multi-source BFS, shortest path in unweighted graphs | ⬜ not-started |
-| Topological sort | Algorithm | Directed acyclic graphs, Kahn's algorithm, DFS order, cycle detection | ⬜ not-started |
-| Union-find | Data structure | Disjoint sets, union by rank, path compression, connected components | ⬜ not-started |
+| [Graphs and how to store them](12-graphs/graphs-and-how-to-store-them.md) | Data structure | Nodes and edges, directed and undirected, adjacency list and matrix, grids as graphs | 📝 draft |
+| [BFS and DFS on graphs and grids](12-graphs/bfs-and-dfs-on-graphs-and-grids.md) | Algorithm | Visited sets, flood fill, multi-source BFS, shortest path in unweighted graphs | 📝 draft |
+| [Topological sort](12-graphs/topological-sort.md) | Algorithm | Directed acyclic graphs, Kahn's algorithm, DFS order, cycle detection | 📝 draft |
+| [Union-find](12-graphs/union-find.md) | Data structure | Disjoint sets, union by rank, path compression, connected components | 📝 draft |
 
 ### 13 Advanced Graphs
 

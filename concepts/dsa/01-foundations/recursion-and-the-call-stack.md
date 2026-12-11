@@ -143,6 +143,8 @@ def tree_sum(root) -> int:        # depth-first, without recursion
 - [Recursion on trees](../08-trees/recursion-on-trees.md): what each call receives and returns on a tree, and a global best for paths.
 - [Backtracking](../11-backtracking/backtracking.md): recursion that tries every choice, undoes it and prunes dead branches.
 - [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): memoisation grown into a method: state, recurrence, base cases, top-down and bottom-up.
+- [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): deep recursive flood fills that hit the limit, and the same search with an explicit stack.
+- [Topological sort](../12-graphs/topological-sort.md): a recursive DFS with three states that finds cycles.
 
 ## References
 

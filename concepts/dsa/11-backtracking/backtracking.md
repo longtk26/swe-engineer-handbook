@@ -318,6 +318,7 @@ console.log(findPath(grid, "ROSES")); // null
 - [Hash maps and sets](../02-arrays-and-hashing/hash-maps-and-sets.md): the O(1) membership checks used for columns, diagonals and visited cells.
 - [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): when the same partial state comes back, caching it turns backtracking into DP.
 - [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): subset sums and splitting a string, counted or decided without listing every answer.
+- [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): DFS on graphs, which marks nodes visited for good instead of undoing each step.
 
 ## References
 

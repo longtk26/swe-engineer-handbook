@@ -158,6 +158,7 @@ console.log([...counts].sort((a, b) => b[1] - a[1]).slice(0, 2)); // [ [ 'go', 3
 - [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): how heapq and a TypeScript heap class work inside, and what each operation costs.
 - [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): breadth-first search with `collections.deque` and a head-index queue.
 - [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): `functools.cache` and a `Map` memo used for top-down DP.
+- [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): deque and the head-index queue driving BFS.
 
 ## References
 

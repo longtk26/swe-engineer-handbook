@@ -1,0 +1,16 @@
+{
+  "function": "max_area_of_island",
+  "signature": {"py": "def max_area_of_island(grid: list[list[int]]) -> int", "ts": "function maxAreaOfIsland(grid: number[][]): number"},
+  "cases": [
+    {"args": [[[0, 1, 1, 0, 0], [0, 1, 0, 0, 1], [1, 0, 0, 1, 1], [1, 1, 0, 0, 1]]], "expected": 4},
+    {"args": [[[0, 0, 0], [0, 0, 0]]], "expected": 0},
+    {"args": [[[1]]], "expected": 1},
+    {"args": [[[1, 0], [0, 1]]], "expected": 1},
+    {"args": [[[1, 1, 1], [1, 0, 1], [1, 0, 1]]], "expected": 7},
+    {"args": [[[1, 1, 0, 1, 1, 1, 1]]], "expected": 4},
+    {"args": [[[0], [1], [1], [0], [1]]], "expected": 2},
+    {"args": [[[1, 1, 0, 0, 0], [1, 0, 0, 1, 1], [0, 0, 1, 1, 0], [0, 1, 1, 0, 0]]], "expected": 6},
+    {"args": [{"$concat": [{"$repeat": [{"$concat": [{"$repeat": [1, 20]}, [0], {"$repeat": [1, 29]}]}, 20]}, [{"$repeat": [0, 50]}], {"$repeat": [[1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0], 29]}]}], "expected": 580},
+    {"args": [{"$repeat": [{"$repeat": [1, 20]}, 20]}], "expected": 400}
+  ]
+}

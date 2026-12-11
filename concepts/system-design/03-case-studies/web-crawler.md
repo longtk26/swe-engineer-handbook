@@ -181,6 +181,7 @@ The front half decides *what* is worth fetching; the back half decides *when* ea
 - [Hash maps and sets](../../dsa/02-arrays-and-hashing/hash-maps-and-sets.md): the "seen" sets at small scale.
 - [Back-of-the-envelope estimation](../01-foundations/back-of-the-envelope-estimation.md): pages per second, bandwidth and storage.
 - [Search autocomplete](search-autocomplete.md): another pipeline that collects data offline and serves a compact result online.
+- [BFS and DFS on graphs and grids](../../dsa/12-graphs/bfs-and-dfs-on-graphs-and-grids.md): breadth-first search and the visited set at small scale.
 
 ## References
 
