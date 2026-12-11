@@ -631,8 +631,10 @@ function codingSetup(problems) {
   const minutes = h("select", {}, [30, 45, 60].map((v) => h("option", { value: v, selected: v === 45 }, `${v} minutes`)));
   const hints = h("input", { type: "checkbox", checked: true });
   const about = h("p", { class: "small muted" });
+  const which = h("div", { class: "grow" }, h("label", {}, "Which one"), problem);
   function explain() {
     problem.disabled = source.value !== "specific";
+    which.hidden = source.value !== "specific"; // the app picks the problem unless you choose one
     level.disabled = source.value === "specific";
     about.textContent = {
       studied: "An unsolved problem with tests, from a section where you've solved at least one (or, until you've solved any, from a section whose pages are written). Closest to your study plan.",
@@ -644,7 +646,7 @@ function codingSetup(problems) {
   explain();
   const pane = h("div", { class: "stack", hidden: true },
     h("p", { class: "muted" }, "A mock coding interview: clarify the problem, give an approach, code it while you think out loud, test it, then answer a follow-up. The interviewer mostly listens while you code, as in a real one."),
-    h("div", { class: "row" }, h("div", { class: "grow" }, h("label", {}, "Problem"), source), h("div", { class: "grow" }, h("label", {}, "Which one"), problem)),
+    h("div", { class: "row" }, h("div", { class: "grow" }, h("label", {}, "Problem"), source), which),
     about,
     h("div", { class: "row" },
       h("div", {}, h("label", {}, "Language"), lang), h("div", {}, h("label", {}, "Level"), level), h("div", {}, h("label", {}, "Length"), minutes),
@@ -1456,8 +1458,10 @@ function drillSetup(problems) {
     h("optgroup", { label: sec }, ps.map((p) => h("option", { value: p.slug }, `${p.title} · ${p.level}${p.status.startsWith("✅") ? " · solved" : ""}`)))));
   const level = h("select", {}, ["easy", "medium", "hard"].map((v) => h("option", { value: v, selected: v === "medium" }, v)));
   const about = h("p", { class: "small muted" });
+  const which = h("div", { class: "grow" }, h("label", {}, "Which one"), problem);
   function explain() {
     problem.disabled = source.value !== "specific";
+    which.hidden = source.value !== "specific"; // the app picks the problem unless you choose one
     level.disabled = source.value === "specific";
     about.textContent = {
       solved: "A problem you've solved, so the explanation stays fresh. Until you've solved one, a problem from a section whose pages are written.",
@@ -1469,7 +1473,7 @@ function drillSetup(problems) {
   explain();
   const pane = h("div", { class: "stack", hidden: true },
     h("p", { class: "muted" }, "Practise the explanation alone, without code, in about six minutes: hear a problem, think for one minute, explain your approach and its complexity out loud for two, then answer one or two follow-ups. You get a score per area and a model explanation read back to you."),
-    h("div", { class: "row" }, h("div", { class: "grow" }, h("label", {}, "Problem"), source), h("div", { class: "grow" }, h("label", {}, "Which one"), problem), h("div", {}, h("label", {}, "Level"), level)),
+    h("div", { class: "row" }, h("div", { class: "grow" }, h("label", {}, "Problem"), source), which, h("div", {}, h("label", {}, "Level"), level)),
     about);
   return {
     pane,
