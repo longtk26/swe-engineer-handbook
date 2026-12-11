@@ -136,7 +136,7 @@ F07's engine runs one kind of interview. It becomes three, sharing everything ex
 Each step is one review round.
 
 1. ~~**Template and index**~~ (done 2026-12-11): `templates/design.md`; [concepts/system-design/README.md](../../concepts/system-design/README.md) with the three sections, 15 planned pages and eight `↪` rows to the Backend track; the track row in the root README, F01 and PRODUCT.md; the `system-design` commit scope, layout row and writing rule in `CLAUDE.md`. Section folders are created with their first pages. Design page file names match the interview app's case list (`CASES` in `apps/interview/interview/design.py`), so a written page becomes the brief's source: `02-building-blocks/rate-limiter.md`, `03-case-studies/video-streaming.md`, `03-case-studies/file-storage-sync.md` and so on.
-2. **01 Foundations.**
+2. **01 Foundations** (drafted 2026-12-11): the three concept pages, the section overview and four diagrams.
 3. **02 Building blocks**, then **03 Case studies**, two case studies per round (each one is long and has several diagrams).
 4. ~~**The whiteboard**~~ (done 2026-12-10): Excalidraw bundled in the app (`scripts/vendor.py`), turned into text for the interviewer (`whiteboard.py`), and saved as `.excalidraw` and `.svg`.
 5. ~~**The system design interview mode**~~ (done 2026-12-10): the *System design* tab in `apps/interview` (`design.py`, `design_prompts.py`, `design_views.py`, with the timer and turn lock shared with the coding round in `rounds.py`): 12 cases from the book and 14 unseen prompts, the brief, the steps and timer, the six-area debrief. Until steps 1–3 are written, every brief comes from the interviewer's own knowledge.

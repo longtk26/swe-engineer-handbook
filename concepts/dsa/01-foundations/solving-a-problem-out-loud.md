@@ -124,6 +124,7 @@ To practise, solve problems with a timer and talk the whole time, even alone, or
 - [Python and TypeScript for coding interviews](python-and-typescript-for-coding-interviews.md): the tools to write the code quickly.
 - [Recursion and the call stack](recursion-and-the-call-stack.md): explaining a recursive solution and its stack space.
 - [Sorting algorithms](sorting-algorithms.md): "sort first" as a way to improve a brute force.
+- [A framework for system design interviews](../../system-design/01-foundations/a-framework-for-system-design-interviews.md): the same clarify-propose-check-in habit for design interviews.
 
 ## References
 

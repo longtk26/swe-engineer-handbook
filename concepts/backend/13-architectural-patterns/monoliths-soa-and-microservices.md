@@ -255,6 +255,7 @@ When asked "monolith or microservices?" in a system design interview, walk throu
 - [CI/CD basics](../../devops/11-ci-cd-tools/ci-cd-basics.md): automated pipelines, independent service deploys and expand-and-contract rollouts needed before splitting a monolith.
 - Service mesh (this section, not written yet): moving mTLS, retries, traffic routing and observability into sidecar proxies.
 - Serverless and Twelve-factor apps (this section, not written yet): alternative deployment models and operational habits for independent services.
+- [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): splitting a growing web tier into services.
 
 ## References
 

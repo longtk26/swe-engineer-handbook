@@ -264,6 +264,7 @@ PostgreSQL resolves the conflict using `max_standby_streaming_delay` (default `3
 - Sharding (this section, not written yet): splitting writes and storage horizontally across servers once one primary hits its write limit.
 - The CAP theorem (this section, not written yet): why network partitions force replicated systems to choose between consistency and availability.
 - Database failure modes (section 09, not written yet): failover, corruption and recovery scenarios across database clusters.
+- [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): replicas as one step on the path from one server to many.
 
 ## References
 

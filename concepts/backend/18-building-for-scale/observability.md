@@ -319,6 +319,7 @@ Suppose an alert fires: *p99 latency on `POST /api/v1/orders` jumped from 150 ms
 - Profiling database performance (section 09, not written yet): digging into slow queries once a trace points at the database.
 - Infrastructure monitoring, Log management and Observability tools compared (DevOps track, sections 13, 14 and 16, not written yet): comparing Prometheus, Grafana, Jaeger, Loki, Elastic Stack, Datadog and OpenTelemetry deployments.
 - LLM Observability (AI track, section 13, not written yet): tracing prompts, token cost and model latency in AI-powered services.
+- [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): logs and metrics once there are many servers.
 
 ## References
 

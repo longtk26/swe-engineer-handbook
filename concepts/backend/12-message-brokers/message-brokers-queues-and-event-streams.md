@@ -231,6 +231,7 @@ The counter update alone isn't idempotent; the `processed_events` insert in the 
 - [Circuit breakers](../18-building-for-scale/circuit-breakers.md): failing fast on synchronous downstream outages, and deferring non-blocking side effects to queues or an outbox when a circuit opens.
 - [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): where services talk through events instead of direct calls, and why sagas rely on outboxes and idempotent consumers.
 - Backpressure and load shifting (section 18, not written yet): what to do when consumers fall behind.
+- [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): moving slow work off the request path onto a queue and workers.
 
 ## References
 

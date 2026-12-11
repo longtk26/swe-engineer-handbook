@@ -107,6 +107,7 @@ Connecting a domain to a hosting platform usually means:
 - [HTTP](http.md): what the browser sends once it has the address.
 - [Hosting](hosting.md): connecting a domain to where the site runs.
 - [How browsers work](how-browsers-work.md): DNS is the first step of loading a page.
+- [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): GeoDNS sending each user to the nearest data centre.
 
 ## References
 
