@@ -295,6 +295,7 @@ The same harness works for any greedy rule: write the slow, obviously correct ve
 - [Minimum spanning trees: Prim and Kruskal](../13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md): two greedy algorithms with a cut argument behind them.
 - [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): Dijkstra, a greedy choice of the closest unfinished node.
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): searching level by level, the idea behind the fewest-jumps rule.
+- [Interval problems](../17-intervals/interval-problems.md): keeping the most non-overlapping intervals by earliest end, an exchange argument in practice.
 
 ## References
 

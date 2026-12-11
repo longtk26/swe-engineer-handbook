@@ -297,6 +297,7 @@ In an interview, say up front that TypeScript has no heap and that you'll write 
 - [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): Dijkstra, a min-heap with lazy deletion of outdated distances.
 - [Minimum spanning trees: Prim and Kruskal](../13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md): Prim's algorithm, a min-heap of the edges leaving a growing tree.
 - [Greedy algorithms](../16-greedy/greedy-algorithms.md): taking the best choice at each step, which a heap often supplies.
+- [Interval problems](../17-intervals/interval-problems.md): a min-heap of end times to count meeting rooms, and a heap of sizes for the smallest interval containing a point.
 
 ## References
 

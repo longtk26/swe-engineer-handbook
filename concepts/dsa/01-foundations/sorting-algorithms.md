@@ -146,6 +146,7 @@ console.log([10, 9, 1, 2].sort((a, b) => a - b));  // [ 1, 2, 9, 10 ]
 - [Subsets, combinations and permutations](../11-backtracking/subsets-combinations-and-permutations.md): sorting first so repeated values can be skipped.
 - [Minimum spanning trees: Prim and Kruskal](../13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md): Kruskal starts by sorting the edges by weight.
 - [Greedy algorithms](../16-greedy/greedy-algorithms.md): most greedy algorithms sort first, by a key that makes the local choice safe.
+- [Interval problems](../17-intervals/interval-problems.md): sorting by start or end first, so one pass can merge, insert or count overlaps.
 
 ## References
 
