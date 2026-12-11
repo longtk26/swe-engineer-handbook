@@ -105,7 +105,10 @@ def _limits(lang: str, cpu: int = CPU_SECONDS):
     def apply():
         resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu + 1))
         if lang == "py":
-            resource.setrlimit(resource.RLIMIT_AS, (PY_MEMORY, PY_MEMORY))
+            try:
+                resource.setrlimit(resource.RLIMIT_AS, (PY_MEMORY, PY_MEMORY))
+            except (ValueError, OSError):  # macOS refuses this limit: run without it, the CPU and time limits still hold
+                pass
 
     return apply
 

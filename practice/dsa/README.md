@@ -34,7 +34,7 @@ What your code prints shows above the results. Errors point to the line of your 
 
 ## Limits
 
-Each run is a child process with 10 s for all cases (5 s in a coding interview), 10 s of CPU, 1 GB of memory for Python (a 512 MB heap for Node) and, where the system allows user namespaces (`unshare -rn`), no network. TypeScript runs on Node 22 or later, which strips the types and runs the `.ts` file directly: there's no build step, and also no type check.
+Each run is a child process with 10 s for all cases (5 s in a coding interview), 10 s of CPU, 1 GB of memory for Python where the system allows the limit (macOS doesn't, so there it runs without one), a 512 MB heap for Node and, where the system allows user namespaces (`unshare -rn`), no network. TypeScript runs on Node 22 or later, which strips the types and runs the `.ts` file directly: there's no build step, and also no type check.
 
 ## Layout
 
