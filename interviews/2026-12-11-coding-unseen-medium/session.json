@@ -1,0 +1,276 @@
+{
+  "id": "2026-12-11-coding-unseen-medium",
+  "created": "2026-12-11T15:04:58",
+  "updated": "2026-12-11T15:10:24",
+  "state": "interviewing",
+  "error": "",
+  "plan": {
+    "problem": {
+      "title": "Relay Tower Placement",
+      "slug": "",
+      "section": "",
+      "level": "Medium",
+      "pattern": "Sort, then binary search on the answer with a greedy check",
+      "leetcode": "",
+      "statement": "## Problem\n\nYou are planning to install `k` relay towers along a straight highway. You are given an integer array `sites` representing candidate mile markers where a tower can be built. Choose `k` entries from `sites` to place the towers so that the smallest distance between any two chosen towers is as large as possible. The distance between two towers at positions `a` and `b` is `|a - b|`. Return the largest possible value of that minimum distance.\n\n## Examples\n\n1. Input: `sites = [1, 2, 4, 8, 9], k = 3`\n   Output: `3`\n   Place towers at 1, 4, and 8 (or 1, 4, and 9); the smallest distance between any two chosen towers is 3.\n\n2. Input: `sites = [2, 6, 15], k = 2`\n   Output: `13`\n   Place the two towers at the farthest sites, 2 and 15.\n\n3. Input: `sites = [0, 3, 4, 7, 10, 12], k = 4`\n   Output: `3`\n   Place towers at 0, 3, 7, and 10 (gaps 3, 4, 3); no choice of 4 sites keeps every gap at least 4.\n\n## Constraints\n\n- 2 ≤ k ≤ length of sites ≤ 10⁵\n- -10⁹ ≤ sites[i] ≤ 10⁹\n- All values in sites and k are integers.",
+      "visible": 3,
+      "total": 15,
+      "tests": "interviews/2026-12-11-coding-unseen-medium/tests.json",
+      "spec": {
+        "function": "max_min_tower_distance",
+        "compare": "exact",
+        "signature": {
+          "py": "def max_min_tower_distance(sites: list[int], k: int) -> int",
+          "ts": "function maxMinTowerDistance(sites: number[], k: number): number"
+        }
+      }
+    },
+    "brief": {
+      "adapters": [
+        "none",
+        "none"
+      ],
+      "approach": {
+        "brute_force": "Generate all C(n, k) combinations of k sites, sort each chosen subset, and compute the largest minimum adjacent distance in O(C(n, k) * k) time. Alternatively, sort the sites and test every candidate distance d from 0 up to max - min linearly in O(n * D) time, or use dynamic programming dp[i][j] (best minimum gap placing j towers ending at index i) in O(n² * k) time — all of which time out when n ≤ 10⁵ and coordinates span up to 2 * 10⁹.",
+        "optimal": "Sort sites in ascending numeric order. Notice that feasibility is monotonic: if k towers can be placed with every pair at least distance d apart, the same placement also satisfies any smaller distance d' < d. This lets us binary search over the candidate distance d in [0, floor((max - min) / (k - 1))] to find the largest feasible value. For a fixed d, verify feasibility in one O(n) greedy pass: place the first tower at sorted[0], then place each next tower at the earliest site with sorted[i] - lastPos >= d. By an exchange argument, shifting any chosen tower further right never helps fit more towers afterward, so the greedy check is always optimal.",
+        "space": "O(n) for the sorted copy of sites (or O(log n) auxiliary space if sorting the input array in place).",
+        "time": "O(n log n + n log D), where n is the length of sites and D = max(sites) - min(sites). Sorting takes O(n log n), and binary search runs O(log(D / (k - 1))) = O(log D) greedy O(n) checks."
+      },
+      "cases": [
+        {
+          "args_json": "[[1,2,4,8,9],3]",
+          "expected_json": "3"
+        },
+        {
+          "args_json": "[[2,6,15],2]",
+          "expected_json": "13"
+        },
+        {
+          "args_json": "[[0,3,4,7,10,12],4]",
+          "expected_json": "3"
+        },
+        {
+          "args_json": "[[9,1,8,2,4],3]",
+          "expected_json": "3"
+        },
+        {
+          "args_json": "[[1,10,2,20],3]",
+          "expected_json": "9"
+        },
+        {
+          "args_json": "[[5,-10,12,-3,0],3]",
+          "expected_json": "10"
+        },
+        {
+          "args_json": "[[5,5,5],3]",
+          "expected_json": "0"
+        },
+        {
+          "args_json": "[[1,1,5,5,9],3]",
+          "expected_json": "4"
+        },
+        {
+          "args_json": "[[1,1,5,5,9],4]",
+          "expected_json": "0"
+        },
+        {
+          "args_json": "[[-1000000000,1000000000],2]",
+          "expected_json": "2000000000"
+        },
+        {
+          "args_json": "[[20,3,14,8,25],5]",
+          "expected_json": "5"
+        },
+        {
+          "args_json": "[[7,7,7,7],2]",
+          "expected_json": "0"
+        },
+        {
+          "args_json": "[[0,1,2,3,100,101],3]",
+          "expected_json": "3"
+        },
+        {
+          "args_json": "[{\"$concat\":[{\"$range\":[0,99999]},[1000000000]]},1000]",
+          "expected_json": "100"
+        },
+        {
+          "args_json": "[{\"$concat\":[{\"$range\":[100000,150000]},{\"$range\":[0,50000]}]},3]",
+          "expected_json": "49999"
+        }
+      ],
+      "clarifications": [
+        {
+          "answer": "No, `sites` can be given in any order, so you cannot assume it is sorted.",
+          "open": true,
+          "question": "Is the `sites` array guaranteed to be sorted?"
+        },
+        {
+          "answer": "Yes, duplicate coordinates can appear (for example, multiple buildable slots at the same mile marker). Each entry in `sites` is a separate slot that can hold at most one tower, so placing two towers at the same coordinate results in a distance of `0` between them. Do not deduplicate `sites`.",
+          "open": true,
+          "question": "Can `sites` contain duplicate coordinates, and if so can two towers share the same mile marker?"
+        },
+        {
+          "answer": "Yes, coordinates can be negative, zero, or positive, up to `-10⁹` and `10⁹`. Distance is always `|a - b|`, so the span between the minimum and maximum coordinate can be up to `2 * 10⁹`.",
+          "open": false,
+          "question": "Can mile markers in `sites` be negative?"
+        },
+        {
+          "answer": "`k` is guaranteed to satisfy `2 <= k <= sites.length`, so a valid selection of `k` sites always exists.",
+          "open": false,
+          "question": "Can `k` ever be smaller than 2 or larger than the number of sites?"
+        },
+        {
+          "answer": "You may sort in place if you note the trade-off, though copying `sites` before sorting is cleaner when you want to avoid mutating the caller's array.",
+          "open": false,
+          "question": "Am I allowed to mutate the input array `sites`?"
+        }
+      ],
+      "compare": "exact",
+      "constraints": [
+        "2 ≤ k ≤ length of sites ≤ 10⁵",
+        "-10⁹ ≤ sites[i] ≤ 10⁹",
+        "All values in sites and k are integers."
+      ],
+      "examples": [
+        {
+          "explanation": "Place towers at 1, 4, and 8 (or 1, 4, and 9); the smallest distance between any two chosen towers is 3.",
+          "input": "sites = [1, 2, 4, 8, 9], k = 3",
+          "output": "3"
+        },
+        {
+          "explanation": "Place the two towers at the farthest sites, 2 and 15.",
+          "input": "sites = [2, 6, 15], k = 2",
+          "output": "13"
+        },
+        {
+          "explanation": "Place towers at 0, 3, 7, and 10 (gaps 3, 4, 3); no choice of 4 sites keeps every gap at least 4.",
+          "input": "sites = [0, 3, 4, 7, 10, 12], k = 4",
+          "output": "3"
+        }
+      ],
+      "follow_ups": [
+        {
+          "answer": "Sort and merge any overlapping or touching intervals first. Keep the same outer binary search on the minimum spacing `d` (with `lo = 0` and `hi = floor((lastEnd - firstStart) / (k - 1))`). Inside `canPlace(d)`, when `d === 0` simply sum interval lengths (`end - start + 1`); otherwise place the first tower at `intervals[0][0]` and, for each interval `[start, end]`, compute the earliest valid coordinate `firstPos = Math.max(lastPos + d, start)`. If `firstPos <= end`, add `Math.floor((end - firstPos) / d) + 1` towers in O(1) time and advance `lastPos` to the last placed tower in that interval. Each check runs in O(m) regardless of how large `k` is, giving O(m log m + m log D) time.",
+          "question": "What if instead of discrete coordinates, you are given `m` disjoint integer intervals `[start, end]` where towers may be placed at any integer point inside any interval, and `k` can be up to `10⁹`?"
+        },
+        {
+          "answer": "On a ring, fixing the first tower at `sorted[0]` is no longer guaranteed optimal because the last tower must also stay at least `d` away from the first across the wrap-around boundary `L`. To check feasibility for a fixed `d`, duplicate the sorted sites as `ext = [...sorted, ...sorted.map(x => x + L)]`, precompute with two pointers `next[i]` (the first index `j` with `ext[j] - ext[i] >= d`), and build a binary-lifting jump table `jump[p][i]` representing taking `2^p` greedy steps from `i`. Then for each starting index `i` in `0..n-1`, take `k - 1` jumps in O(log k) time to find the ending index `end` and verify `ext[end] <= sorted[i] + L - d`. That makes each feasibility check O(n log k) and total time O(n log n + n log k log L).",
+          "question": "What if the highway is a closed loop of circumference `L`, so distance is measured around the circle and the last tower must also stay at least `d` away from the first?"
+        }
+      ],
+      "function": "max_min_tower_distance",
+      "hints": [
+        "Brute force explores all ways to choose k sites, or tries candidate distances one by one. If someone gives you a fixed target spacing d and only asks whether spacing d is achievable, how fast can you answer that yes-or-no question?",
+        "Once the sites are sorted, placing each tower as far left as possible while staying at least distance d from the previous one leaves the most room for the remaining towers. Think about how the sequence of yes/no answers behaves as d increases from 0 up to the maximum possible spread.",
+        "Sort sites numerically, then binary search over the candidate distance d from 0 to floor((max - min) / (k - 1)). For each midpoint, run a single greedy pass from the leftmost site to check whether k towers fit at least d apart; move the lower bound up when they fit and the upper bound down when they do not."
+      ],
+      "level": "Medium",
+      "pages": [
+        "concepts/dsa/06-binary-search/binary-search-on-the-answer.md",
+        "concepts/dsa/06-binary-search/binary-search.md",
+        "concepts/dsa/16-greedy/greedy-algorithms.md",
+        "concepts/dsa/01-foundations/sorting-algorithms.md",
+        "concepts/dsa/01-foundations/python-and-typescript-for-coding-interviews.md"
+      ],
+      "pattern": "Sort, then binary search on the answer with a greedy check",
+      "reference": "export function maxMinTowerDistance(sites: number[], k: number): number {\n  // Sort a copy numerically so we do not mutate the caller's input\n  // and can greedily scan candidate positions from left to right.\n  const sorted = [...sites].sort((a, b) => a - b);\n\n  // Placing each tower at the earliest valid site maximizes remaining room.\n  function canPlace(minGap: number): boolean {\n    let placed = 1;\n    let lastPos = sorted[0];\n\n    for (let i = 1; i < sorted.length; i++) {\n      if (sorted[i] - lastPos >= minGap) {\n        placed++;\n        lastPos = sorted[i];\n        if (placed === k) return true;\n      }\n    }\n    return false;\n  }\n\n  // Start lo at 0 because duplicate coordinates can force a minimum distance of 0.\n  // By the pigeonhole principle, the minimum gap cannot exceed the average gap.\n  let lo = 0;\n  let hi = Math.floor((sorted[sorted.length - 1] - sorted[0]) / (k - 1));\n\n  // Feasibility is monotonic: if gap d works, every gap < d also works.\n  while (lo < hi) {\n    // Bias mid upward so lo = mid strictly narrows the search range.\n    const mid = lo + Math.floor((hi - lo + 1) / 2);\n    if (canPlace(mid)) {\n      lo = mid;\n    } else {\n      hi = mid - 1;\n    }\n  }\n\n  return lo;\n}",
+      "result_adapter": "none",
+      "rubric": {
+        "coding": "Writes a numeric comparator `(a, b) => a - b` instead of JavaScript's default lexicographic `.sort()`, structures the feasibility helper cleanly, initializes `lo = 0` (not `1`) and a safe `hi` using `sorted[n - 1] - sorted[0]`, and writes an upper-bound binary search that terminates without infinite loops or 32-bit bitwise overflow (`>> 1`).",
+        "communication": "Spotting the unstated assumptions in the prompt and examples: asks whether `sites` is sorted and whether duplicate coordinates can appear before designing the solution, clearly narrates the monotonicity insight and binary search invariants, and checks whether mutating `sites` is acceptable.",
+        "problem_solving": "Moves beyond combinatorial brute force or linear distance scanning to recognize binary search on the answer, justifies why feasibility is monotonic, and explains the exchange argument showing why greedy left-to-right placement is optimal for a fixed gap `d`.",
+        "verification": "Walks through an unsorted example plus key edge cases (duplicates forcing distance `0`, duplicates with a nonzero answer, negative coordinates, `k = 2`, `k = sites.length`, and extreme `2 * 10⁹` span), and accurately states both time complexity `O(n log n + n log D)` (identifying both `n` and the coordinate span `D`) and space complexity `O(n)` or `O(log n)`."
+      },
+      "signature": {
+        "py": "def max_min_tower_distance(sites: list[int], k: int) -> int",
+        "ts": "function maxMinTowerDistance(sites: number[], k: number): number"
+      },
+      "statement": "You are planning to install `k` relay towers along a straight highway. You are given an integer array `sites` representing candidate mile markers where a tower can be built. Choose `k` entries from `sites` to place the towers so that the smallest distance between any two chosen towers is as large as possible. The distance between two towers at positions `a` and `b` is `|a - b|`. Return the largest possible value of that minimum distance.",
+      "title": "Relay Tower Placement"
+    },
+    "phases": [
+      {
+        "id": "clarify",
+        "label": "Problem and clarify",
+        "minutes": 4
+      },
+      {
+        "id": "approach",
+        "label": "Approach",
+        "minutes": 8
+      },
+      {
+        "id": "code",
+        "label": "Code",
+        "minutes": 20
+      },
+      {
+        "id": "test",
+        "label": "Test",
+        "minutes": 5
+      },
+      {
+        "id": "follow_up",
+        "label": "Follow-up",
+        "minutes": 5
+      },
+      {
+        "id": "wrap_up",
+        "label": "Wrap-up",
+        "minutes": 3
+      }
+    ],
+    "checked": {
+      "cases": 15,
+      "attempts": 1
+    }
+  },
+  "brain_session": "f732dd8a-575b-41d1-8ccc-0a7dabe1ca68",
+  "q_index": 0,
+  "follow_ups": 0,
+  "turns": [
+    {
+      "role": "interviewer",
+      "text": "Hi, I'm Alex, and I'll be your interviewer today. The problem is on your screen: you need to pick k highway sites so the smallest gap between any two relay towers is as large as possible. Feel free to read through it and ask any clarifying questions.",
+      "at": 0,
+      "phase": "clarify",
+      "event": "start"
+    }
+  ],
+  "assessments": {},
+  "feedback": null,
+  "mode": "coding",
+  "title": "Coding: Relay Tower Placement",
+  "company_name": "",
+  "company": "",
+  "job_description": "",
+  "source_url": "",
+  "focus": [],
+  "num_questions": 8,
+  "max_follow_ups": 2,
+  "brain": "agy",
+  "model": "",
+  "voice": "af_heart",
+  "problem_source": "unseen",
+  "problem": "",
+  "lang": "ts",
+  "level": "medium",
+  "minutes": 45,
+  "hints": true,
+  "case": "",
+  "problem_note": "an unseen medium problem, written by the interviewer",
+  "code": "export function maxMinTowerDistance(sites: number[], k: number): number {\n  throw new Error(\"not implemented\");\n}\n",
+  "started_at": "2026-12-11T15:10:24",
+  "phase": "clarify",
+  "phase_log": [
+    {
+      "phase": "clarify",
+      "at": 0
+    }
+  ],
+  "runs": [],
+  "hints_given": [],
+  "notes": [],
+  "code_sent": "7a4ffca8c2aa38a76b43939fd75024dee1324797",
+  "last_turn_at": 0
+}

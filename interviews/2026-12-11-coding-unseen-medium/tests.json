@@ -1,0 +1,213 @@
+{
+ "function": "max_min_tower_distance",
+ "compare": "exact",
+ "signature": {
+  "py": "def max_min_tower_distance(sites: list[int], k: int) -> int",
+  "ts": "function maxMinTowerDistance(sites: number[], k: number): number"
+ },
+ "cases": [
+  {
+   "args": [
+    [
+     1,
+     2,
+     4,
+     8,
+     9
+    ],
+    3
+   ],
+   "expected": 3
+  },
+  {
+   "args": [
+    [
+     2,
+     6,
+     15
+    ],
+    2
+   ],
+   "expected": 13
+  },
+  {
+   "args": [
+    [
+     0,
+     3,
+     4,
+     7,
+     10,
+     12
+    ],
+    4
+   ],
+   "expected": 3
+  },
+  {
+   "args": [
+    [
+     9,
+     1,
+     8,
+     2,
+     4
+    ],
+    3
+   ],
+   "expected": 3
+  },
+  {
+   "args": [
+    [
+     1,
+     10,
+     2,
+     20
+    ],
+    3
+   ],
+   "expected": 9
+  },
+  {
+   "args": [
+    [
+     5,
+     -10,
+     12,
+     -3,
+     0
+    ],
+    3
+   ],
+   "expected": 10
+  },
+  {
+   "args": [
+    [
+     5,
+     5,
+     5
+    ],
+    3
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    [
+     1,
+     1,
+     5,
+     5,
+     9
+    ],
+    3
+   ],
+   "expected": 4
+  },
+  {
+   "args": [
+    [
+     1,
+     1,
+     5,
+     5,
+     9
+    ],
+    4
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    [
+     -1000000000,
+     1000000000
+    ],
+    2
+   ],
+   "expected": 2000000000
+  },
+  {
+   "args": [
+    [
+     20,
+     3,
+     14,
+     8,
+     25
+    ],
+    5
+   ],
+   "expected": 5
+  },
+  {
+   "args": [
+    [
+     7,
+     7,
+     7,
+     7
+    ],
+    2
+   ],
+   "expected": 0
+  },
+  {
+   "args": [
+    [
+     0,
+     1,
+     2,
+     3,
+     100,
+     101
+    ],
+    3
+   ],
+   "expected": 3
+  },
+  {
+   "args": [
+    {
+     "$concat": [
+      {
+       "$range": [
+        0,
+        99999
+       ]
+      },
+      [
+       1000000000
+      ]
+     ]
+    },
+    1000
+   ],
+   "expected": 100
+  },
+  {
+   "args": [
+    {
+     "$concat": [
+      {
+       "$range": [
+        100000,
+        150000
+       ]
+      },
+      {
+       "$range": [
+        0,
+        50000
+       ]
+      }
+     ]
+    },
+    3
+   ],
+   "expected": 49999
+  }
+ ]
+}
