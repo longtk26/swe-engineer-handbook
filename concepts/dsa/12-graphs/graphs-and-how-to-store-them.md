@@ -221,6 +221,8 @@ So to check that an edge list forms a tree, count the edges first: anything othe
 - [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): a tree with a root, where each node has at most two children.
 - [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): weighted graphs, stored as lists of (neighbour, weight) pairs.
 - [Web crawler](../../system-design/03-case-studies/web-crawler.md): the web as a graph of links, walked breadth first.
+- [Minimum spanning trees: Prim and Kruskal](../13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md): joining every node of a weighted undirected graph at the lowest total cost.
+- [Eulerian paths](../13-advanced-graphs/eulerian-paths.md): using every edge exactly once, decided by in- and out-degrees.
 
 ## References
 

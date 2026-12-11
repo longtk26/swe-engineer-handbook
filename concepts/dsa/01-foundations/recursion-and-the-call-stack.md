@@ -145,6 +145,7 @@ def tree_sum(root) -> int:        # depth-first, without recursion
 - [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): memoisation grown into a method: state, recurrence, base cases, top-down and bottom-up.
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): deep recursive flood fills that hit the limit, and the same search with an explicit stack.
 - [Topological sort](../12-graphs/topological-sort.md): a recursive DFS with three states that finds cycles.
+- [Eulerian paths](../13-advanced-graphs/eulerian-paths.md): Hierholzer's algorithm, recursive with one frame per edge, or a loop with a stack.
 
 ## References
 

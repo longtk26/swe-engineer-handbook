@@ -209,6 +209,7 @@ print(ship_within_days([4, 8, 3, 6, 5], 3))  # 11
 - [Solving a problem out loud](../01-foundations/solving-a-problem-out-loud.md): spotting a yes/no answer that flips once as a cue for binary search.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `bisect` and its `key` argument in Python.
 - [Fast and slow pointers](../07-linked-list/fast-and-slow-pointers.md): Find the Duplicate Number in O(n) time and O(1) space with Floyd's algorithm.
+- [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): minimax paths, solved by binary search on the limit or by Dijkstra with max.
 
 ## References
 

@@ -144,6 +144,7 @@ console.log([10, 9, 1, 2].sort((a, b) => a - b));  // [ 1, 2, 9, 10 ]
 - [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): the heap behind heap sort, and building one in O(n).
 - [Top k and two heaps](../10-heap-priority-queue/top-k-and-two-heaps.md): quickselect, the partition step used to find the k-th largest in O(n) on average.
 - [Subsets, combinations and permutations](../11-backtracking/subsets-combinations-and-permutations.md): sorting first so repeated values can be skipped.
+- [Minimum spanning trees: Prim and Kruskal](../13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md): Kruskal starts by sorting the edges by weight.
 
 ## References
 

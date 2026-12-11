@@ -235,6 +235,7 @@ Both are O(V + E) time and O(V + E) space for the graph, plus O(V) for the in-de
 - [Recursion and the call stack](../01-foundations/recursion-and-the-call-stack.md): the recursion limit that long chains hit in the DFS version.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `deque`, and a queue with a head index in TypeScript.
 - [Fast and slow pointers](../07-linked-list/fast-and-slow-pointers.md): cycle detection in a linked list, where every node has one next.
+- [Eulerian paths](../13-advanced-graphs/eulerian-paths.md): another ordering problem on a directed graph, decided by in- and out-degrees.
 
 ## References
 

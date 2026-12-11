@@ -166,6 +166,7 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): the cost of a DP is its number of states times the work per state.
 - [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): costs in two variables, such as O(V + E).
 - [Union-find](../12-graphs/union-find.md): amortized near-constant cost, averaged over many operations.
+- [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): graph costs such as O((V + E) log V) and O(V · E).
 
 ## References
 

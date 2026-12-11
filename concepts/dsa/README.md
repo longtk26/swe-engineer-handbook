@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 33 draft · 0 needs-rewrite · 12 not-started (45 pages)
+**Progress:** 0 approved · 36 draft · 0 needs-rewrite · 9 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -137,9 +137,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Shortest paths: Dijkstra and Bellman-Ford | Algorithm | Dijkstra with a heap, Bellman-Ford, limited number of stops, minimax paths | ⬜ not-started |
-| Minimum spanning trees: Prim and Kruskal | Algorithm | Prim with a heap, Kruskal with union-find | ⬜ not-started |
-| Eulerian paths | Algorithm | Using every edge once, Hierholzer's algorithm | ⬜ not-started |
+| [Shortest paths: Dijkstra and Bellman-Ford](13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md) | Algorithm | Dijkstra with a heap, Bellman-Ford, limited number of stops, minimax paths | 📝 draft |
+| [Minimum spanning trees: Prim and Kruskal](13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md) | Algorithm | Prim with a heap, Kruskal with union-find | 📝 draft |
+| [Eulerian paths](13-advanced-graphs/eulerian-paths.md) | Algorithm | Using every edge once, Hierholzer's algorithm | 📝 draft |
 
 ### 14 1-D Dynamic Programming
 

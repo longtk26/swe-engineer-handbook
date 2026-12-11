@@ -294,6 +294,8 @@ In an interview, say up front that TypeScript has no heap and that you'll write 
 - [Monotonic deque](../04-sliding-window/monotonic-deque.md): for the maximum of a sliding window, a deque beats a heap.
 - [Frequency counting and bucket sort](../02-arrays-and-hashing/frequency-counting-and-bucket-sort.md): top k by count, with buckets or a heap.
 - [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): the complete binary tree a heap is, stored in an array.
+- [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): Dijkstra, a min-heap with lazy deletion of outdated distances.
+- [Minimum spanning trees: Prim and Kruskal](../13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md): Prim's algorithm, a min-heap of the edges leaving a growing tree.
 
 ## References
 
