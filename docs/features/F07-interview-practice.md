@@ -31,7 +31,7 @@ Each interview is saved in `interviews/<yyyy-mm-dd>-<company or role>/`: `inputs
 
 | Part | Choice | Why |
 |---|---|---|
-| Interviewer | `claude -p` (pinned to Claude Sonnet 5.5) or `agy -p` (its default model, or one you pick), headless, conversation kept with `--resume` / `-r` | Uses your existing CLI login: no API key, no extra cost. Sonnet answers a turn in ~4 s |
+| Interviewer | `claude -p` (pinned to Claude Sonnet 5.5) or `agy -p` (its default model, or one you pick), headless, conversation kept with `--resume` / `-r`. Both get the prompt on stdin (agy as one `stream-json` message), so a long job plan fits. Outside drafting, agy may not run shell commands: when importing a posting it researches with its web search only | Uses your existing CLI login: no API key, no extra cost. Sonnet answers a turn in ~4 s |
 | Text to speech | [Kokoro-82M](https://github.com/hexgrad/kokoro) as ONNX ([kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)), int8 | Apache 2.0, natural voice, ~3× faster than real time on a laptop CPU |
 | Speech to text | [NVIDIA Parakeet TDT 0.6B v2](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) through [onnx-asr](https://github.com/istupakov/onnx-asr), int8 | Most accurate and fastest of those tested on this CPU: a 35 s answer in 2.5 s |
 | Page and mic | A plain web page in the browser | The browser handles the microphone, so WSL2 needs no audio setup |

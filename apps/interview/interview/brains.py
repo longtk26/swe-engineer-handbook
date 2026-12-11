@@ -12,7 +12,11 @@ from dataclasses import dataclass
 from pathlib import Path
 
 BRAINS = ("claude", "agy")
-AGY_MAX_PROMPT = 120_000  # agy takes the prompt as one argument; Linux caps one argument at 128 KiB
+# agy reads the prompt from stdin as one stream-json message: an argument would be capped at 128 KiB by Linux,
+# and the job plan (posting + the handbook's index and roadmap) outgrows that.
+# Outside drafting, agy may not run shell commands: research uses its web tools only, and a page it reads can't
+# talk it into running anything.
+AGY_NO_SHELL_SETTINGS = json.dumps({"permissions": {"deny": ["command(*)"]}})
 # Headless agy can't ask before running a shell command: one it isn't sure about (a pipe such as
 # `find … | sort`, or `grep … || true; echo`) is denied and the turn ends with an empty reply. When drafting,
 # allow these read-only ones, and resume the conversation a few times when it still trips over one.
@@ -88,7 +92,7 @@ def ask(
     if brain == "claude":
         cmd, stdin = _claude_cmd(model, system, session, schema, tools), prompt
     elif brain == "agy":
-        cmd, stdin = _agy_cmd(prompt, model, system, session, schema, tools), None
+        cmd, stdin = _agy_cmd(model, session, schema, tools), _agy_input(prompt, system, session)
     else:
         raise BrainError(f"unknown brain {brain!r}: use one of {', '.join(BRAINS)}")
     if not shutil.which(cmd[0]):
@@ -157,30 +161,41 @@ def _claude_result(proc: subprocess.CompletedProcess) -> tuple[str | dict, str |
     return d.get("structured_output") or d.get("result") or "", d.get("session_id")
 
 
-def _agy_cmd(prompt, model, system, session, schema, tools) -> list[str]:
+def _agy_input(prompt: str, system: str | None, session: str | None) -> str:
     if system and not session:
         # agy has no system-prompt flag: the first turn carries the instructions, and the
         # conversation keeps them for the following turns.
         prompt = f"{system}\n\n---\n\n{prompt}"
-    if len(prompt.encode()) > AGY_MAX_PROMPT:
-        raise BrainError("prompt too long for agy; shorten the job description or use claude")
-    cmd = ["agy", "--output-format", "json"]
+    return json.dumps({"event": "user", "message": {"content": prompt}}) + "\n"
+
+
+def _agy_cmd(model, session, schema, tools) -> list[str]:
+    # -p= with --input-format stream-json: the prompt is the one message on stdin
+    cmd = ["agy", "--input-format", "stream-json", "--output-format", "stream-json", "-p="]
     if tools == "edit":
         cmd += ["--mode", "accept-edits", "--settings", AGY_EDIT_SETTINGS]
+    else:
+        cmd += ["--settings", AGY_NO_SHELL_SETTINGS]
     if session:
         cmd += ["-r", session]
     if schema:
         cmd += ["--json-schema", json.dumps(schema)]
     if model:
         cmd += ["--model", model]
-    return cmd + [f"-p={prompt}"]  # attached with =, so a prompt starting with "-" isn't read as a flag
+    return cmd
 
 
-def _agy_result(proc: subprocess.CompletedProcess) -> tuple[str, str | None]:
-    try:
-        d = json.loads(proc.stdout)
-    except json.JSONDecodeError as e:
-        raise BrainError(f"agy failed: {(proc.stderr or proc.stdout).strip()[:500]}") from e
+def _agy_result(proc: subprocess.CompletedProcess) -> tuple[str | dict, str | None]:
+    d = None
+    for line in proc.stdout.splitlines():  # step updates, then the result event last
+        try:
+            event = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(event, dict) and event.get("event") == "result":
+            d = event.get("result") or {}
+    if d is None:
+        raise BrainError(f"agy failed: {(proc.stderr or proc.stdout).strip()[-500:]}")
     if d.get("status") != "SUCCESS":
         raise BrainError(f"agy error: {d.get('error') or d.get('response') or 'unknown'}"[:500])
     if not (d.get("response") or "").strip() and d.get("denied_actions"):
@@ -190,4 +205,4 @@ def _agy_result(proc: subprocess.CompletedProcess) -> tuple[str, str | None]:
             f"agy stopped: it needed a tool headless mode can't approve ({denied}). {proc.stderr.strip()}"[:500],
             d.get("conversation_id") or None,
         )
-    return d.get("response") or "", d.get("conversation_id") or None
+    return d.get("structured_output") or d.get("response") or "", d.get("conversation_id") or None
