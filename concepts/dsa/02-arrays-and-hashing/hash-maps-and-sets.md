@@ -135,6 +135,7 @@ console.log(countPairs([1, 5, 3, 3, 1], 4)); // 4: (1,3) four ways
 - [Binary search](../06-binary-search/binary-search.md): O(log n) lookup in sorted data, for when order, ranges or "closest" matter.
 - [Fast and slow pointers](../07-linked-list/fast-and-slow-pointers.md): detecting a cycle in O(1) space instead of a set of visited nodes.
 - [Combining a hash map and a linked list](../07-linked-list/combining-a-hash-map-and-a-linked-list.md): O(1) lookup plus O(1) reordering, as in an LRU cache.
+- [Tries](../09-tries/tries.md): a tree of maps, one per letter, for prefix questions a hash set can't answer.
 
 ## References
 

@@ -186,6 +186,7 @@ When the trie no longer fits on one server, shard it by prefix.
 - [Message brokers: queues and event streams](../../backend/12-message-brokers/message-brokers-queues-and-event-streams.md): carrying search logs to a streaming job for trending queries.
 - [Back-of-the-envelope estimation](../01-foundations/back-of-the-envelope-estimation.md): working out requests per second from users and keystrokes.
 - [Web crawler](web-crawler.md): another design built around an offline pipeline feeding an online service.
+- [Tries](../../dsa/09-tries/tries.md): how a trie stores words and answers prefix questions, with code in Python and TypeScript.
 
 ## References
 
