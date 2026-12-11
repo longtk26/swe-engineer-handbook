@@ -1,0 +1,15 @@
+{
+  "function": "count_substrings",
+  "signature": {"py": "def count_substrings(s: str) -> int", "ts": "function countSubstrings(s: string): number"},
+  "cases": [
+    {"args": ["abba"], "expected": 6},
+    {"args": ["racecar"], "expected": 10},
+    {"args": ["q"], "expected": 1},
+    {"args": ["aaaa"], "expected": 10},
+    {"args": ["abab"], "expected": 6},
+    {"args": ["xyzzyx"], "expected": 9},
+    {"args": ["abcdefg"], "expected": 7},
+    {"args": ["bcabacabbaccccccbcaacccbbbcaaccacabacbabbaabbcabbbbaaabbccbaacbbbbbbbcbacbabbccacccbaabcabacccbaacccbbaccbbacbcbabaaabbccbcbbcacbbccccacbbcbcabcbacaacbaacaacccbcbbacbbcabcbbccbcabacbaacaaacacbaacbabacaaaaccccbaccacbbbbbcbbbaacbaaaacaabaccbbcacababbbccbaccaaaaccabccacaaccbabcaccbbbbcccabbbcbcbcbaaacbcacbcaabcacaaccabbccccaccaccbaabbacbaababcccbccbcbcabaaacbaccababccaabcaabbacccabbcaccababababaabbcabbbbacbabaaacaacabaabbabcaabababbaacabbabcbccababacabcaaabcacaacabaaaaaabbabbcabbbaaaccabacccccbababbacbbabbbcccacbabbbbaacbabbacbbbbbbaaabcbbabbacaccaaabcbaacaacabaaabbabacaacbacbacbcaaccabbbacbbcccbcabcbaccbaabacaabcaccabacbacbbccbbacbcbabcaaaaabaabbbbabbcbbabbcbcbaaccccbbcaabacbbbacaacaabbbcccbabcababaaaaababaccacbcbabcaacabaacbcbcbbbbccaccbbabacbabbaccbaabcabbabcbabbbcaabacccbacbbbcbbbaccbbababaacbacabccabcaacacbcbaacbabbccbccacaacaccaccccaabbbcccabacaacbbabbbcbbaacbaacabcbbcacccbcaacbabcbcbacbaabbbccbcbcabcbccbcabbabbcccabcacacccbccbbabbbabbacaabbbcbcbccbbababbaaaccaacaaaccbbaabacccbcabbc"], "expected": 1959},
+    {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"], "expected": 500500}
+  ]
+}

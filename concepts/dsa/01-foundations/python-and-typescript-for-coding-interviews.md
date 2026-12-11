@@ -157,6 +157,7 @@ console.log([...counts].sort((a, b) => b[1] - a[1]).slice(0, 2)); // [ [ 'go', 3
 - [Combining a hash map and a linked list](../07-linked-list/combining-a-hash-map-and-a-linked-list.md): OrderedDict and an insertion-ordered Map as ready-made LRU caches.
 - [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): how heapq and a TypeScript heap class work inside, and what each operation costs.
 - [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): breadth-first search with `collections.deque` and a head-index queue.
+- [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): `functools.cache` and a `Map` memo used for top-down DP.
 
 ## References
 

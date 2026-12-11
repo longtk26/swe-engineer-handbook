@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 27 draft · 0 needs-rewrite · 18 not-started (45 pages)
+**Progress:** 0 approved · 29 draft · 0 needs-rewrite · 16 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -145,8 +145,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Dynamic programming basics | Pattern | Overlapping subproblems, memoisation, tabulation, state and transition, space optimisation | ⬜ not-started |
-| 1-D dynamic programming patterns | Pattern | Take or skip, ways to decode, unbounded and 0/1 knapsack on one array, longest increasing subsequence, palindromes | ⬜ not-started |
+| [Dynamic programming basics](14-1d-dynamic-programming/dynamic-programming-basics.md) | Pattern | Overlapping subproblems, memoisation, tabulation, state and transition, space optimisation | 📝 draft |
+| [1-D dynamic programming patterns](14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md) | Pattern | Take or skip, ways to decode, unbounded and 0/1 knapsack on one array, longest increasing subsequence, palindromes | 📝 draft |
 
 ### 15 2-D Dynamic Programming
 

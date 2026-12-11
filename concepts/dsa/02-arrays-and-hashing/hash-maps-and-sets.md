@@ -139,6 +139,7 @@ console.log(countPairs([1, 5, 3, 3, 1], 4)); // 4: (1,3) four ways
 - [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): a value-to-position map that rebuilds a tree from two traversals in O(n).
 - [Binary search trees](../08-trees/binary-search-trees.md): ordered lookups in O(log n), the trade-off against a hash map's O(1) without order.
 - [Backtracking](../11-backtracking/backtracking.md): sets of used columns, diagonals and cells for O(1) constraint checks.
+- [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): a word set for O(1) piece checks when splitting a string.
 
 ## References
 

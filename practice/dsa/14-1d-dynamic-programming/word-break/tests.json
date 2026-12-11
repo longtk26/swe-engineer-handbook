@@ -1,0 +1,16 @@
+{
+  "function": "word_break",
+  "signature": {"py": "def word_break(s: str, word_dict: list[str]) -> bool", "ts": "function wordBreak(s: string, wordDict: string[]): boolean"},
+  "cases": [
+    {"args": ["sunflowerseed", ["sun", "flower", "seed", "flow", "sunflower", "ers"]], "expected": true},
+    {"args": ["applepies", ["apple", "pie", "apples"]], "expected": false},
+    {"args": ["abab", ["ab"]], "expected": true},
+    {"args": ["a", ["b"]], "expected": false},
+    {"args": ["aaaaaaa", ["aaa", "aaaa"]], "expected": true},
+    {"args": ["cart", ["car", "ca", "rt"]], "expected": true},
+    {"args": ["dogsled", ["dog", "dogs", "led", "sle"]], "expected": true},
+    {"args": ["flowflowerssunflowerseedrainbowflowrainbowbowseedersflowerersarchwaysunwayrainbowrainbowseedrainbowwayersrainerssunflowerflowerrainbowflowrainbowflowarchseedbowbowrainbowarchseedbowsunflowersunflowerersflowerrainbowersflowsunflowerarchflowerrainbowarchwaywayerssunarchwaywayarchwayarchwaysun", ["sun", "flower", "seed", "flow", "sunflower", "ers", "rain", "bow", "rainbow", "arch", "way", "archway"]], "expected": true},
+    {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab", ["a", "aa", "aaa", "aaaa", "aaaaa", "aaaaaa", "aaaaaaa", "aaaaaaaa", "aaaaaaaaa", "aaaaaaaaaa"]], "expected": false},
+    {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", ["aa", "aaaa", "aaaaaa", "aaaaaaaa", "aaaaaaaaaa", "aaaaaaaaaaaa", "aaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaa", "b"]], "expected": true}
+  ]
+}

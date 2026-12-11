@@ -1,0 +1,15 @@
+{
+  "function": "climb_stairs",
+  "signature": {"py": "def climb_stairs(n: int) -> int", "ts": "function climbStairs(n: number): number"},
+  "cases": [
+    {"args": [4], "expected": 5},
+    {"args": [1], "expected": 1},
+    {"args": [2], "expected": 2},
+    {"args": [3], "expected": 3},
+    {"args": [6], "expected": 13},
+    {"args": [10], "expected": 89},
+    {"args": [20], "expected": 10946},
+    {"args": [40], "expected": 165580141},
+    {"args": [45], "expected": 1836311903}
+  ]
+}

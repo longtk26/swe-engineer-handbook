@@ -142,6 +142,7 @@ def tree_sum(root) -> int:        # depth-first, without recursion
 - [Tries](../09-tries/tries.md): recursive search for wildcard patterns and grid words, and deep tries that hit Python's recursion limit.
 - [Recursion on trees](../08-trees/recursion-on-trees.md): what each call receives and returns on a tree, and a global best for paths.
 - [Backtracking](../11-backtracking/backtracking.md): recursion that tries every choice, undoes it and prunes dead branches.
+- [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): memoisation grown into a method: state, recurrence, base cases, top-down and bottom-up.
 
 ## References
 
