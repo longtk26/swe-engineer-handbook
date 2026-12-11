@@ -227,6 +227,7 @@ console.log(closest([2, 9, 15, 30], 40)); // 30
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `bisect` in Python and what TypeScript lacks.
 - [Two pointers](../03-two-pointers/two-pointers.md): the other common way to use sorted order, and the O(m + n) search in a matrix with sorted rows and columns.
 - [Tries](../09-tries/tries.md): prefix lookups in O(L), compared with binary search on a sorted list of words.
+- [Binary search trees](../08-trees/binary-search-trees.md): the same halving idea kept in a structure that also allows fast inserts.
 
 ## References
 

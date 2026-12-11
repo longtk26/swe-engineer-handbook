@@ -1,0 +1,16 @@
+{
+  "function": "is_balanced",
+  "adapters": ["tree"],
+  "signature": {"py": "def is_balanced(root: TreeNode | None) -> bool", "ts": "function isBalanced(root: TreeNode | null): boolean"},
+  "cases": [
+    {"args": [[8, 4, 12, 2, 6]], "expected": true},
+    {"args": [[8, 4, 12, 2, 6, null, null, 1]], "expected": false},
+    {"args": [[]], "expected": true},
+    {"args": [[3]], "expected": true},
+    {"args": [[1, 2, 3, 4, null, null, 5, 6, null, null, 7]], "expected": false},
+    {"args": [[1, 2, null, 3]], "expected": false},
+    {"args": [[5, 3, 8, 2, 4, 7, 9, 1]], "expected": true},
+    {"args": [{"$range": [0, 30000]}], "expected": true},
+    {"args": [{"$concat": [{"$range": [0, 1023]}, [-1], {"$repeat": [null, 1023]}, [-2]]}], "expected": false}
+  ]
+}

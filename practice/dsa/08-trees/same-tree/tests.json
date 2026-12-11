@@ -1,0 +1,16 @@
+{
+  "function": "is_same_tree",
+  "adapters": ["tree", "tree"],
+  "signature": {"py": "def is_same_tree(p: TreeNode | None, q: TreeNode | None) -> bool", "ts": "function isSameTree(p: TreeNode | null, q: TreeNode | null): boolean"},
+  "cases": [
+    {"args": [[3, 1, 8, null, 2], [3, 1, 8, null, 2]], "expected": true},
+    {"args": [[3, 1, 8, null, 2], [3, 1, 8, 2]], "expected": false},
+    {"args": [[6, 2], [6, 3]], "expected": false},
+    {"args": [[], []], "expected": true},
+    {"args": [[4], []], "expected": false},
+    {"args": [[1, 1], [1, null, 1]], "expected": false},
+    {"args": [[0, -5, 5], [0, -5, 5]], "expected": true},
+    {"args": [{"$range": [0, 20000]}, {"$range": [0, 20000]}], "expected": true},
+    {"args": [{"$range": [0, 20000]}, {"$concat": [{"$range": [0, 19999]}, [-1]]}], "expected": false}
+  ]
+}

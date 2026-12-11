@@ -195,6 +195,8 @@ The same shape shows up elsewhere:
 - [Recursion and the call stack](../01-foundations/recursion-and-the-call-stack.md): the stack every program uses for function calls, and when to replace it with your own.
 - [Arrays and strings](../02-arrays-and-hashing/arrays-and-strings.md): the dynamic array under a stack, and why appending is O(1) amortised.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): the stack, queue and other built-ins side by side.
+- [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): pre-order and in-order traversal with your own stack instead of recursion.
+- [Recursion on trees](../08-trees/recursion-on-trees.md): replacing the call stack with your own stack of (node, state) pairs.
 
 ## References
 

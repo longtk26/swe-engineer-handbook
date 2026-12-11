@@ -1,0 +1,17 @@
+{
+  "function": "is_subtree",
+  "adapters": ["tree", "tree"],
+  "signature": {"py": "def is_subtree(root: TreeNode | None, sub_root: TreeNode | None) -> bool", "ts": "function isSubtree(root: TreeNode | null, subRoot: TreeNode | null): boolean"},
+  "cases": [
+    {"args": [[10, 6, 15, 3, 8, null, 20], [6, 3, 8]], "expected": true},
+    {"args": [[10, 6, 15, 3, 8, null, 20, null, null, 7], [6, 3, 8]], "expected": false},
+    {"args": [[4, 2, 9], [4, 2, 9]], "expected": true},
+    {"args": [[4, 2, 9], [9]], "expected": true},
+    {"args": [[4, 2, 9], [4]], "expected": false},
+    {"args": [[2, 2, 2, null, 2], [2, null, 2]], "expected": true},
+    {"args": [[1, 2, 3], [2, 3]], "expected": false},
+    {"args": [[5], [5]], "expected": true},
+    {"args": [{"$repeat": [1, 16383]}, {"$repeat": [1, 31]}], "expected": true},
+    {"args": [{"$repeat": [1, 16383]}, {"$repeat": [1, 32]}], "expected": false}
+  ]
+}

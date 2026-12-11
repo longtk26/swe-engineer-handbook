@@ -395,6 +395,7 @@ Small additions to the node answer other common questions:
 - [Binary search](../06-binary-search/binary-search.md): prefix checks on a sorted list, a lighter alternative when the words don't change.
 - [Recursion and the call stack](../01-foundations/recursion-and-the-call-stack.md): the depth-first search behind wildcard matching and the grid walk, and Python's recursion limit.
 - [Search autocomplete](../../system-design/03-case-studies/search-autocomplete.md): a trie at scale, with the top suggestions cached at each node.
+- [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): the general tree walks a trie search builds on.
 
 ## References
 

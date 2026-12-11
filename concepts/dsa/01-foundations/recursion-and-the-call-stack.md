@@ -140,6 +140,7 @@ def tree_sum(root) -> int:        # depth-first, without recursion
 - [Stacks](../05-stack/stacks.md): the same last-in, first-out structure, used directly to match brackets or replace recursion.
 - [Linked lists](../07-linked-list/linked-lists.md): recursive reversal uses one stack frame per node.
 - [Tries](../09-tries/tries.md): recursive search for wildcard patterns and grid words, and deep tries that hit Python's recursion limit.
+- [Recursion on trees](../08-trees/recursion-on-trees.md): what each call receives and returns on a tree, and a global best for paths.
 
 ## References
 

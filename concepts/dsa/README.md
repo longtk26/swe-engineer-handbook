@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 22 draft · 0 needs-rewrite · 23 not-started (45 pages)
+**Progress:** 0 approved · 25 draft · 0 needs-rewrite · 20 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -100,9 +100,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Binary trees and traversals | Data structure | Pre-order, in-order, post-order, level order (BFS), building and serialising trees | ⬜ not-started |
-| Binary search trees | Data structure | BST property, search, insert, validation with bounds, in-order gives sorted order | ⬜ not-started |
-| Recursion on trees | Pattern | Passing state down, returning values up, a global best, height and diameter | ⬜ not-started |
+| [Binary trees and traversals](08-trees/binary-trees-and-traversals.md) | Data structure | Pre-order, in-order, post-order, level order (BFS), building and serialising trees | 📝 draft |
+| [Binary search trees](08-trees/binary-search-trees.md) | Data structure | BST property, search, insert, validation with bounds, in-order gives sorted order | 📝 draft |
+| [Recursion on trees](08-trees/recursion-on-trees.md) | Pattern | Passing state down, returning values up, a global best, height and diameter | 📝 draft |
 
 ### 09 Tries
 

@@ -293,6 +293,7 @@ In an interview, say up front that TypeScript has no heap and that you'll write 
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): why a tree of height log n gives O(log n) operations.
 - [Monotonic deque](../04-sliding-window/monotonic-deque.md): for the maximum of a sliding window, a deque beats a heap.
 - [Frequency counting and bucket sort](../02-arrays-and-hashing/frequency-counting-and-bucket-sort.md): top k by count, with buckets or a heap.
+- [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): the complete binary tree a heap is, stored in an array.
 
 ## References
 
