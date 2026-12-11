@@ -141,6 +141,7 @@ The steps are the same; the expectations grow.
 - [Back-of-the-envelope estimation](back-of-the-envelope-estimation.md): the numbers for step 1.
 - [Scaling from one server to millions of users](scaling-from-one-server-to-millions-of-users.md): the usual starting shape for step 2.
 - [Solving a problem out loud](../../dsa/01-foundations/solving-a-problem-out-loud.md): the same habit of clarifying, proposing and checking in, for coding interviews.
+- [Rate limiter](../02-building-blocks/rate-limiter.md): the framework applied to a full design.
 
 ## References
 

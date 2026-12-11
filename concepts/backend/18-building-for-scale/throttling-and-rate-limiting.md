@@ -301,6 +301,7 @@ Without `nodelay`, NGINX queues burst requests and releases them at a strict `10
 - [Caching basics](../04-caching/caching-basics.md): protecting the database during a cache outage or avalanche, plus shared patterns like TTLs, jitter and fail-open timeouts.
 - Server-side caching: Redis and Memcached (section 04, not written yet): Redis data structures, atomic Lua scripts and memory management.
 - Web servers compared (section 05, not written yet): enforcing edge rate limits in NGINX, Caddy and other reverse proxies.
+- [Rate limiter](../../system-design/02-building-blocks/rate-limiter.md): the whole system around these algorithms, as a design interview answer.
 
 ## References
 

@@ -210,6 +210,7 @@ If the answers are "moderate load, several transactional operations, new questio
 - The CAP theorem (section 16, not written yet): why distributed copies force a choice between consistency and availability during a network partition.
 - Search engines: Elasticsearch and Solr (section 14, not written yet): the store for full-text search.
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): choosing the database when it moves to its own server.
+- [Key-value store](../../system-design/02-building-blocks/key-value-store.md): how a distributed key-value store works inside.
 
 ## References
 

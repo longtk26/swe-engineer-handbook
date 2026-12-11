@@ -354,6 +354,7 @@ Include a **schema version**, **tenant/scope**, **entity**, and **ID** in every 
 - [Circuit breakers](../18-building-for-scale/circuit-breakers.md): failing fast when a cache slows down, paired with short timeouts and bounded fallback concurrency.
 - Graceful degradation (section 18, not written yet): serving reduced responses under overload or dependency failure.
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): where the cache sits as a system grows.
+- [Consistent hashing](../../system-design/02-building-blocks/consistent-hashing.md): spreading keys over cache servers so adding one doesn't empty the cache.
 
 ## References
 

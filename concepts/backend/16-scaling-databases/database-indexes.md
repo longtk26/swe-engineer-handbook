@@ -272,6 +272,7 @@ Before dropping any row with `idx_scan = 0`: confirm stats weren't reset recentl
 - [Data replication](data-replication.md): scaling read traffic and adding failover once indexing on one server isn't enough.
 - Sharding (this section, not written yet): splitting writes and storage horizontally across servers once one primary hits its limit.
 - Search engines: Elasticsearch and Solr (section 14, not written yet): inverted indexes built specifically for full-text search at scale.
+- [Unique ID generator](../../system-design/02-building-blocks/unique-id-generator.md): choosing primary keys that insert well at scale.
 
 ## References
 

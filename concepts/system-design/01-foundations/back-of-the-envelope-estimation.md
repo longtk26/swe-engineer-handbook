@@ -157,6 +157,7 @@ Assumptions, agreed with the interviewer:
 - [Scaling from one server to millions of users](scaling-from-one-server-to-millions-of-users.md): the steps these numbers tell you to take.
 - [A framework for system design interviews](a-framework-for-system-design-interviews.md): where the estimate goes in the interview.
 - [Big-O: time and space complexity](../../dsa/01-foundations/big-o-time-and-space-complexity.md): the same habit of reasoning in orders of magnitude, for algorithms.
+- [Unique ID generator](../02-building-blocks/unique-id-generator.md): powers of two for sizing each part of an ID.
 
 ## References
 

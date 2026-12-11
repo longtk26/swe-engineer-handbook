@@ -164,6 +164,10 @@ Replicas spread reads, but every write still goes to one primary, and one machin
 - [SQL vs NoSQL: when to use which](../../backend/17-nosql-databases/sql-vs-nosql.md): choosing the database in step 2.
 - [Monoliths, SOA and microservices](../../backend/13-architectural-patterns/monoliths-soa-and-microservices.md): splitting the web tier into services once it grows.
 - [Observability: instrumentation, monitoring and telemetry](../../backend/18-building-for-scale/observability.md): logs and metrics across many servers.
+- [Consistent hashing](../02-building-blocks/consistent-hashing.md): keeping resharding small.
+- [Key-value store](../02-building-blocks/key-value-store.md): sharding and replication combined in one store.
+- [Unique ID generator](../02-building-blocks/unique-id-generator.md): IDs that still work once the database is sharded.
+- [Rate limiter](../02-building-blocks/rate-limiter.md): shared counters for a stateless web tier.
 
 ## References
 

@@ -349,6 +349,7 @@ A circuit breaker you cannot see is a silent outage waiting to happen:
 - Service mesh (section 13, not written yet): moving connection limits, retries, timeouts and outlier detection into sidecar proxies like Envoy.
 - [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): why network calls between services turn local slowdowns into cascading failures.
 - Database failure modes (section 09, not written yet): handling database timeouts, connection pool exhaustion and failover.
+- [Rate limiter](../../system-design/02-building-blocks/rate-limiter.md): failing fast when the limiter's counter store is slow.
 
 ## References
 

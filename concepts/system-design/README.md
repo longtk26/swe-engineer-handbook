@@ -9,7 +9,7 @@ How to design a large system from a vague prompt: grow it from one server, size 
 
 The order follows *System Design Interview – An Insider's Guide* (Alex Xu, volume 1): the foundations first (chapters 1–3), then the building blocks later designs reuse (chapters 4–7), then full case studies (chapters 8–15). Read the sections in order the first time. Building blocks and case studies are **design pages**: each one follows the four steps of an interview (scope, high-level design, deep dive, wrap-up), so reading one rehearses the interview. The parts these designs are made of, such as caches, replication and message brokers, are explained in the [Backend](../backend/) track; design pages say how a part is used and link there for how it works.
 
-**Progress:** 0 approved · 3 draft · 0 needs-rewrite · 12 not-started (15 pages)
+**Progress:** 0 approved · 7 draft · 0 needs-rewrite · 8 not-started (15 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the topics a page includes.
 
@@ -18,7 +18,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | # | Section | Pages | What it's about |
 |---|---|---|---|
 | 01 | [Foundations](01-foundations/) | 3 | Scaling from one server to millions of users, back-of-the-envelope estimation, and a framework for the interview |
-| 02 | Building blocks | 4 | A rate limiter, consistent hashing, a key-value store and a unique ID generator |
+| 02 | [Building blocks](02-building-blocks/) | 4 | A rate limiter, consistent hashing, a key-value store and a unique ID generator |
 | 03 | Case studies | 8 | Eight full designs, from a URL shortener to file storage with sync |
 
 ## Concepts by section
@@ -39,10 +39,10 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Rate limiter | Building block | Where the limiter runs, rules, counters in a shared store, race conditions, response headers, many data centres | ⬜ not-started |
-| Consistent hashing | Building block | Rehashing problem, hash ring, virtual nodes, adding and removing servers | ⬜ not-started |
-| Key-value store | Building block | Partitioning, replication, quorum reads and writes, vector clocks, failure detection, hinted handoff, anti-entropy | ⬜ not-started |
-| Unique ID generator | Building block | Auto-increment across servers, UUIDs, ticket server, Snowflake-style IDs, clock skew | ⬜ not-started |
+| [Rate limiter](02-building-blocks/rate-limiter.md) | Building block | Where the limiter runs, rules, counters in a shared store, race conditions, response headers, many data centres | 📝 draft |
+| [Consistent hashing](02-building-blocks/consistent-hashing.md) | Building block | Rehashing problem, hash ring, virtual nodes, adding and removing servers | 📝 draft |
+| [Key-value store](02-building-blocks/key-value-store.md) | Building block | Partitioning, replication, quorum reads and writes, vector clocks, failure detection, hinted handoff, anti-entropy | 📝 draft |
+| [Unique ID generator](02-building-blocks/unique-id-generator.md) | Building block | Auto-increment across servers, UUIDs, ticket server, Snowflake-style IDs, clock skew | 📝 draft |
 | Rate-limiting algorithms | Building block | Token bucket, leaky bucket, fixed and sliding windows | ↪ Backend 18 Throttling and rate limiting |
 | The CAP theorem | Building block | Consistency, availability, partition tolerance | ↪ Backend 16 The CAP theorem |
 

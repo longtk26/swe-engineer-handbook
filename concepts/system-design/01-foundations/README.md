@@ -38,4 +38,4 @@ Read in this order: scaling first, for the architecture most designs start from;
 
 ## After this section
 
-- 02 Building blocks (not written yet): a rate limiter, consistent hashing, a key-value store and a unique ID generator.
+- [02 Building blocks](../02-building-blocks/): a rate limiter, consistent hashing, a key-value store and a unique ID generator.
