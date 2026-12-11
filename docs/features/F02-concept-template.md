@@ -32,6 +32,8 @@ A page starts with a small block of details (frontmatter), then has these sectio
 
 Each section folder also has an overview page from [templates/section.md](../../templates/section.md): a short introduction, a diagram, and the section's concepts grouped as on the roadmap.
 
+**Design pages.** The System Design track's building blocks and case studies use [templates/design.md](../../templates/design.md) instead. Its parts follow the four steps of a design interview (requirements, estimation, API and data model, high-level design, deep dives, bottlenecks, a 45-minute plan, follow-up questions), and it keeps TL;DR, Self-check, Related and References like a concept page ([F09](F09-system-design-and-design-interviews.md)).
+
 ## Rules
 
 - Never drop TL;DR, Self-check or Related. Other sections stay only when they help the reader: Pitfalls appear only where readers really make mistakes, so basic knowledge pages have none (owner's decision, 2026-12-04).

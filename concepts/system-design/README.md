@@ -1,0 +1,67 @@
+---
+title: System Design track
+track: system-design
+---
+
+# System Design track
+
+How to design a large system from a vague prompt: grow it from one server, size it with rough numbers, pick between options and say why, and present the result in a 45-minute interview.
+
+The order follows *System Design Interview – An Insider's Guide* (Alex Xu, volume 1): the foundations first (chapters 1–3), then the building blocks later designs reuse (chapters 4–7), then full case studies (chapters 8–15). Read the sections in order the first time. Building blocks and case studies are **design pages**: each one follows the four steps of an interview (scope, high-level design, deep dive, wrap-up), so reading one rehearses the interview. The parts these designs are made of, such as caches, replication and message brokers, are explained in the [Backend](../backend/) track; design pages say how a part is used and link there for how it works.
+
+**Progress:** 0 approved · 0 draft · 0 needs-rewrite · 15 not-started (15 pages)
+
+Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the topics a page includes.
+
+## Sections
+
+| # | Section | Pages | What it's about |
+|---|---|---|---|
+| 01 | Foundations | 3 | Scaling from one server to millions of users, back-of-the-envelope estimation, and a framework for the interview |
+| 02 | Building blocks | 4 | A rate limiter, consistent hashing, a key-value store and a unique ID generator |
+| 03 | Case studies | 8 | Eight full designs, from a URL shortener to file storage with sync |
+
+## Concepts by section
+
+### 01 Foundations
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Scaling from one server to millions of users | Foundations | Single server, load balancer, database replication, cache, CDN, stateless web tier, multiple data centres, message queue, logging and metrics, sharding | ⬜ not-started |
+| Back-of-the-envelope estimation | Foundations | Powers of two, latency numbers, availability nines, QPS, storage, bandwidth | ⬜ not-started |
+| A framework for system design interviews | Foundations | The four steps and their time budget, what the interviewer looks for, red flags | ⬜ not-started |
+| Caching | Foundations | Cache-aside, eviction, invalidation | ↪ Backend 04 Caching basics |
+| Data replication | Foundations | Leader and followers, replication lag, failover | ↪ Backend 16 Data replication |
+| Sharding | Foundations | Shard keys, resharding, hot keys | ↪ Backend 16 Sharding |
+| Message queues | Foundations | Queues, event streams, decoupling producers and consumers | ↪ Backend 12 Message brokers: queues and event streams |
+
+### 02 Building blocks
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| Rate limiter | Building block | Where the limiter runs, rules, counters in a shared store, race conditions, response headers, many data centres | ⬜ not-started |
+| Consistent hashing | Building block | Rehashing problem, hash ring, virtual nodes, adding and removing servers | ⬜ not-started |
+| Key-value store | Building block | Partitioning, replication, quorum reads and writes, vector clocks, failure detection, hinted handoff, anti-entropy | ⬜ not-started |
+| Unique ID generator | Building block | Auto-increment across servers, UUIDs, ticket server, Snowflake-style IDs, clock skew | ⬜ not-started |
+| Rate-limiting algorithms | Building block | Token bucket, leaky bucket, fixed and sliding windows | ↪ Backend 18 Throttling and rate limiting |
+| The CAP theorem | Building block | Consistency, availability, partition tolerance | ↪ Backend 16 The CAP theorem |
+
+### 03 Case studies
+
+| Concept | Group | Covers | Status |
+|---|---|---|---|
+| URL shortener | Case study | Hash plus collision check, base-62 IDs, 301 vs 302 redirects, caching hot links | ⬜ not-started |
+| Web crawler | Case study | URL frontier, politeness, priority, robots.txt, duplicate content, crawler traps | ⬜ not-started |
+| Notification system | Case study | Push, SMS and email providers, a queue per channel, retries, deduplication, templates, user settings | ⬜ not-started |
+| News feed | Case study | Publishing and reading a feed, fanout on write vs on read, celebrity accounts, feed cache | ⬜ not-started |
+| Chat system | Case study | One-to-one and group chat, stateful chat servers, message IDs, sync across devices, online presence | ⬜ not-started |
+| Search autocomplete | Case study | Trie with cached top suggestions, collecting query data, updating the trie, sharding | ⬜ not-started |
+| Video streaming platform | Case study | Upload, transcoding pipeline, CDN, streaming protocols, cost, errors | ⬜ not-started |
+| File storage and sync | Case study | Block storage, delta sync, metadata database, conflicts, change notifications, file revisions | ⬜ not-started |
+| Real-time data | Case study | Polling, server-sent events, WebSockets | ↪ Backend 15 Real-time data: polling, server-sent events and WebSockets |
+| Search engines | Case study | Inverted index, full-text search | ↪ Backend 14 Search engines: Elasticsearch and Solr |
+
+## Notes
+
+- **One home per topic.** Rows marked ↪ are parts the Backend track explains in depth. The rate limiter is split on purpose: the Backend page explains the algorithms, and the design page covers running a limiter across many servers.
+- Section folders are created when a section is written.

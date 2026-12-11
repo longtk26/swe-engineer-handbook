@@ -4,7 +4,7 @@ My personal handbook of software engineering knowledge: the concepts I've learne
 
 ## Tracks
 
-Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) roadmap: an ordered list of **sections**, and inside each section, one page per **concept**. The **Basics** track holds the topics every role shares, so start there. The **DSA** track prepares for coding interviews: it follows the [NeetCode roadmap](https://neetcode.io/roadmap), and each section ends with the problems to solve.
+Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) roadmap: an ordered list of **sections**, and inside each section, one page per **concept**. The **Basics** track holds the topics every role shares, so start there. The **DSA** track prepares for coding interviews: it follows the [NeetCode roadmap](https://neetcode.io/roadmap), and each section ends with the problems to solve. The **System Design** track prepares for design interviews: it follows the book *System Design Interview* (Alex Xu, volume 1), and its design pages are laid out like an interview answer.
 
 | Track | Based on | Status |
 |---|---|---|
@@ -14,6 +14,7 @@ Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) road
 | [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: section 01 approved; sections 02, 03, 04, 06, 09, 12, 16, 17 and 18 started |
 | [DevOps](concepts/devops/) | [roadmap.sh/devops](https://roadmap.sh/devops) | In progress: section 15 approved |
 | [DSA](concepts/dsa/) | [neetcode.io/roadmap](https://neetcode.io/roadmap) | In progress: sections 01–03 drafted; problems for sections 02 and 03 ready to run; coding and system design interview modes in `make interview` |
+| [System Design](concepts/system-design/) | *System Design Interview*, vol. 1 (Alex Xu) | Indexed; no section written yet |
 
 ## How to read it
 
@@ -43,7 +44,7 @@ swe-engineer-handbook/
 ├── README.md            this page
 ├── CLAUDE.md            writing rules for Claude (and any agent)
 ├── concepts/<track>/    the handbook itself, one folder per track
-├── templates/           page templates: concept, section, feature
+├── templates/           page templates: concept, design, section, feature
 ├── apps/                the website: api/ (Go) and web/ (Next.js), and the interview app
 ├── practice/dsa/        DSA problems with tests: make dsa p=two-sum
 ├── Makefile             make be / make fe run the website locally

@@ -7,12 +7,12 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | Path | What |
 |---|---|
 | `README.md` | Home: tracks, how to read, status legend |
-| `concepts/<track>/` | One folder per track: `basics` (topics every role shares), `ai`, `backend`, `frontend`, `devops`, `dsa` (coding interviews, [F08](docs/features/F08-dsa-and-coding-interviews.md)) |
+| `concepts/<track>/` | One folder per track: `basics` (topics every role shares), `ai`, `backend`, `frontend`, `devops`, `dsa` (coding interviews, [F08](docs/features/F08-dsa-and-coding-interviews.md)), `system-design` (design interviews, [F09](docs/features/F09-system-design-and-design-interviews.md)) |
 | `concepts/<track>/README.md` | The track's sections in order, with a progress table |
 | `concepts/<track>/NN-<section>/` | One folder per section, numbered in roadmap order |
 | `concepts/<track>/NN-<section>/README.md` | Section overview + diagram |
 | `concepts/<track>/NN-<section>/<concept>.md` | One page per concept |
-| `templates/` | `concept.md`, `section.md`, `feature.md`: copy these, never start from a blank page |
+| `templates/` | `concept.md`, `design.md` (System Design building blocks and case studies), `section.md`, `feature.md`: copy these, never start from a blank page |
 | `docs/features/` | How the handbook works, one page per feature, indexed in `README.md` |
 | `PRODUCT.md`, `DESIGN.md` | Design standard for the website: who it's for and what it can do; tokens and rules for how it looks |
 | `apps/api/` | Go Gin API that reads the Markdown and serves it under `/api/v1` ([F06](docs/features/F06-handbook-website.md)) |
@@ -40,6 +40,7 @@ Claude Code doesn't load the skills in `.agents/skills/` on its own. Before star
 - **English, plain and human.** Short sentences, everyday words, technical terms kept as they are. Explain a term the first time it appears or link to its page.
 - **Follow the roadmap's structure, not its text.** The section order and concept list come from the track's roadmap.sh roadmap. The explanations are written new. Never copy roadmap.sh topic text or any other source; link to it under References instead. The owner's changes win over the roadmap: the AI track skips the roadmap's Introduction and adds a Transformers page to How LLMs Work; version control (Git, repository hosting) is left out of the handbook; the Backend track leaves out the roadmap's Frontend Basics, Backend Languages and AI in Development blocks, the general Relational Databases/SQL page and Migrations, and its Relational Databases section goes deep into how the main databases differ inside; CI/CD basics, containers, container orchestration and Kubernetes live in the DevOps track, and pages about orchestration stay tool-neutral, with Kubernetes on its own page. Database pages cover PostgreSQL, MySQL and Oracle only: the owner has no experience with MariaDB, SQL Server or SQLite, so pages don't mention them.
 - **DSA track.** The [NeetCode roadmap](https://neetcode.io/roadmap) sets the section order and the NeetCode 150 sets the problems; section 01 Foundations is the owner's addition. Code on DSA pages is in Python and TypeScript, Python first. Problems live in a table in each section README, never as pages; restate a problem in new words and link to LeetCode, never copy its statement, examples or editorial. Claude never writes the owner's solutions (`solution.py`, `solution.ts`) and never marks a problem solved; test cases are checked against a reference solution kept outside the repository. Details: [F08](docs/features/F08-dsa-and-coding-interviews.md).
+- **System Design track.** The book *System Design Interview* (Alex Xu, volume 1) sets the section order and which designs are covered; explanations, examples and diagrams are written new, never copied from its text, figures or tables, and each page cites its chapter under References. The PDF never enters git. Foundations pages use the concept template; building blocks and case studies use `templates/design.md`. A part the Backend track explains is linked, not explained again. Details: [F09](docs/features/F09-system-design-and-design-interviews.md).
 - **Fast to understand.** Every section of a page helps the reader understand the concept quickly. There is no "My experience" section.
 - **Never invent the owner's experience.** Don't write anecdotes, projects or opinions in their name anywhere.
 - **Products share a page.** When a roadmap group lists tools or vendors (vector databases, observability tools, model providers), write one comparison page for the group, not one page per product.
@@ -80,7 +81,7 @@ Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is in
 
 - Conventional Commits: `<type>(<scope>): <summary>`, imperative, lowercase, no period, at most 72 characters.
   - Types: `docs` (handbook content), `feat` (a new handbook feature), `chore`, `fix`, `refactor`.
-  - Scopes: `basics`, `ai`, `backend`, `frontend`, `devops`, `dsa` (content tracks), `features`, `templates`, `repo`, `api` and `web` (the website apps in `apps/`).
+  - Scopes: `basics`, `ai`, `backend`, `frontend`, `devops`, `dsa`, `system-design` (content tracks), `features`, `templates`, `repo`, `api` and `web` (the website apps in `apps/`).
   - Example: `docs(ai): draft section 02 how llms work`.
 - One section or one feature per commit. Commit only when the owner asks.
 - **No watermark.** Commit messages and PR descriptions have no `Co-Authored-By: Claude …` trailer, no "Generated with Claude Code" line, and no emoji signature or other AI attribution.
