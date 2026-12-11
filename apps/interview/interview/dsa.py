@@ -173,10 +173,11 @@ def stub(spec: dict, lang: str) -> str:
         else:
             body = "\n".join(f'export {s} {{\n  throw new Error("not implemented");\n}}\n' for s in sigs)
     used = [t for t in NODE_TYPES if re.search(rf"\b{t}\b", body)]
+    future = "from __future__ import annotations\n\n" if lang == "py" and " | " in body else ""  # for Python < 3.10
     if not used:
-        return body
+        return future + body
     if lang == "py":
-        return f"from adapters import {', '.join(used)}\n\n\n{body}"
+        return f"{future}from adapters import {', '.join(used)}\n\n\n{body}"
     return f'import {{ {", ".join(used)} }} from "{PRACTICE / "adapters.ts"}";\n\n{body}'
 
 

@@ -81,6 +81,8 @@ def stub(spec: dict, lang: str, title: str) -> str:
     used = [t for t in NODE_TYPES if re.search(rf"\b{t}\b", body)]
     if lang == "py":
         head = f'"""{title}: see problem.md."""\n\n'
+        if " | " in body:  # `ListNode | None` in a signature needs this before Python 3.10
+            head += "from __future__ import annotations\n\n"
         if used:
             head += f"from adapters import {', '.join(used)}\n\n"
         return head + "\n" + body
