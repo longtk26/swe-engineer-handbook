@@ -24,11 +24,14 @@ Needs `uv`, `ffmpeg`, and `claude` or `agy` logged in. Use headphones, so the mi
 | `interview/coding_prompts.py` | The coding interview's prompts and JSON schemas |
 | `interview/dsa.py` | The DSA problem catalogue, problem folders, stubs, the phase plan, and runs through `practice/dsa/runner.py check` |
 | `interview/coding_views.py` | A coding interview's files: `solution.py` or `.ts`, `runs.md`, and `plan.md` once it's over |
+| `interview/drill.py` | The explain drill ([F08](../../docs/features/F08-dsa-and-coding-interviews.md)): a problem read aloud → one minute to think → two to explain → up to two follow-ups → four-area scores |
+| `interview/drill_prompts.py` | The explain drill's prompts and JSON schemas |
+| `interview/drill_views.py` | A drill's files: `inputs.md`, `transcript.md`, and `plan.md` and `feedback.md` once it's over |
 | `interview/design.py` | The system design interview ([F09](../../docs/features/F09-system-design-and-design-interviews.md)): cases, the brief → timed steps with the whiteboard → the six-area debrief |
 | `interview/design_prompts.py` | The system design interview's prompts and JSON schemas |
 | `interview/design_views.py` | A design interview's files: `whiteboard.excalidraw`, the notes and board in `transcript.md`, and `plan.md` once it's over |
 | `interview/whiteboard.py` | Reads an Excalidraw scene as text for the interviewer: shapes, labelled arrows, free text, and what changed |
-| `interview/rounds.py` | What the timed rounds (coding, design) share: phase times, the clock line, the per-session turn lock |
+| `interview/rounds.py` | What the timed rounds (coding, design, drill) share: phase times, the clock line, the per-session turn lock |
 | `interview/prompts.py` | Every prompt and the JSON schema each reply must match |
 | `interview/brains.py` | Runs `claude -p` or `agy -p` headless and continues the conversation (`--resume` / `-r`) |
 | `interview/speech.py` | Kokoro TTS and Parakeet STT, loaded on first use |

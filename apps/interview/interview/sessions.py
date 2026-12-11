@@ -96,6 +96,11 @@ def save(s: dict) -> None:
 
         design_views.write(d, s)
         return
+    if s.get("mode") == "drill":
+        from . import drill_views  # the explain drill's own files (F08)
+
+        drill_views.write(d, s)
+        return
     (d / "inputs.md").write_text(_inputs_md(s))
     if s.get("plan"):
         (d / "plan.md").write_text(_plan_md(s))

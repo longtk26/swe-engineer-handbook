@@ -6,12 +6,12 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from . import brains, coding, design, dsa, engine, handbook, sessions, speech
+from . import brains, coding, design, drill, dsa, engine, handbook, sessions, speech
 from .config import STATIC, Settings
 
 
 class NewSession(BaseModel):
-    mode: str = Field(pattern="^(job|handbook|coding|design)$")
+    mode: str = Field(pattern="^(job|handbook|coding|design|drill)$")
     title: str = ""
     company_name: str = ""
     company: str = ""
@@ -23,11 +23,11 @@ class NewSession(BaseModel):
     brain: str = "claude"
     model: str = ""
     voice: str = ""
-    # coding mode (F08)
-    problem_source: str = Field("studied", pattern="^(studied|unseen|specific)$")
+    # coding mode and the explain drill (F08)
+    problem_source: str = Field("studied", pattern="^(studied|solved|unseen|specific)$")
     problem: str = ""
     lang: str = Field("py", pattern="^(py|ts)$")
-    level: str = Field("medium", pattern="^(easy|medium|hard|mid|senior)$")  # coding: easy-hard; design: mid, senior
+    level: str = Field("medium", pattern="^(easy|medium|hard|mid|senior)$")  # coding and drill: easy-hard; design: mid, senior
     minutes: int = Field(45, ge=20, le=90)
     hints: bool = True
     # system design mode (F09)
@@ -35,7 +35,7 @@ class NewSession(BaseModel):
 
 
 class Turn(BaseModel):
-    event: str = Field(pattern="^(speech|run|silence|periodic|time|hint)$")
+    event: str = Field(pattern="^(speech|run|silence|periodic|time|hint|explain_start|explain)$")
     said: str = Field("", max_length=20000)
     code: str | None = Field(None, max_length=100000)  # coding
     elements: list | None = None  # system design: the whiteboard's Excalidraw elements
@@ -74,7 +74,7 @@ class Speak(BaseModel):
 def create_app(settings: Settings) -> FastAPI:
     app = FastAPI(title="Handbook interview", docs_url=None, redoc_url=None)
 
-    rounds = {"coding": coding, "design": design}  # the timed rounds, each with its own flow (F08, F09)
+    rounds = {"coding": coding, "design": design, "drill": drill}  # the timed rounds, each with its own flow (F08, F09)
 
     def get(sid: str) -> dict:
         try:
@@ -84,7 +84,7 @@ def create_app(settings: Settings) -> FastAPI:
         return rounds[s["mode"]].public(s) if s.get("mode") in rounds else s  # a round's brief stays private
 
     def flow(sid: str):
-        """The module that runs this session: coding, design, or engine for the spoken interviews."""
+        """The module that runs this session: coding, design, drill, or engine for the spoken interviews."""
         try:
             return rounds.get(sessions.load(sid).get("mode"), engine)
         except KeyError:
@@ -211,6 +211,8 @@ def create_app(settings: Settings) -> FastAPI:
     def round_turn(sid: str, body: Turn):
         if flow(sid) is design:
             return run(design.turn, sid, body.event, body.said, body.elements, body.scratch, body.quiet, settings)
+        if flow(sid) is drill:
+            return run(drill.turn, sid, body.event, body.said, settings)
         if flow(sid) is not coding:
             raise HTTPException(409, "this interview has no timed turns")
         return run(coding.turn, sid, body.event, body.said, body.code, body.quiet, settings)

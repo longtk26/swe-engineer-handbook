@@ -174,7 +174,12 @@ How it behaves:
 - **"Say it like this":** a short script of how a strong candidate would explain this problem, phase by phase. The app can read it aloud, so you hear what a clear explanation sounds like.
 - The DSA pages to review, and two or three problems with the same pattern to try next.
 
-**Explain drill.** A short mode for practising the explanation alone, without coding. You hear a problem, get one minute to think, then two minutes to explain your approach and its complexity out loud. The interviewer asks one or two follow-ups, scores the explanation and reads the "say it like this" version back. Use solved problems to keep them fresh, and unseen ones to practise spotting the pattern.
+**Explain drill.** A short mode for practising the explanation alone, without coding: the *Explain drill* tab, about six minutes a round. You hear a problem, get one minute to think, then two minutes to explain your approach and its complexity out loud. The interviewer asks one or two follow-ups, scores the explanation and reads the "say it like this" version back. Use solved problems to keep them fresh, and unseen ones to practise spotting the pattern.
+
+- **The problem:** *a problem I've solved* (until one is solved, a problem from a section whose pages are written), *unseen* (a new problem outside the NeetCode 150 at the level you pick, never one an earlier drill used), or *a specific problem*. A problem with a folder is read aloud from its `problem.md`, shortened for speech.
+- **The timers run in the page.** The app reads the problem itself, the think minute starts when it finishes, and the mic turns on for the two-minute explanation. When the time is up, or you press **Done explaining** (Ctrl+Enter), what you said goes to the interviewer, who is asked nothing before that. The app stops after the second follow-up.
+- **The scores:** four areas from 1 to 4: **pattern** (spotted and named, and why it fits), **correctness** (an approach that works, edge cases), **complexity** (time and space, justified) and **clarity** (a structure a listener can follow, within the time). Then strengths, what to improve, each follow-up with what you said and a strong answer, the "say it like this" script with **Hear it**, the pages to review, and problems with the same pattern to drill next.
+- **Saved** in `interviews/<yyyy-mm-dd>-drill-<problem>/` (`drill-unseen-<level>` for an unseen problem): `inputs.md`, `transcript.md`, `plan.md` (the brief, written only after the drill), `feedback.md` and `session.json`.
 
 **Saved sessions** go to `interviews/<yyyy-mm-dd>-coding-<problem>/` (`coding-unseen-<level>` for an unseen problem), like F07: `inputs.md` (the setup and the problem), `plan.md` (the brief, written only after the interview so the page never shows it early), `transcript.md` (with the time and phase of each line), `solution.py` or `solution.ts` (your final code), `runs.md`, `feedback.md` and `session.json`. An unseen problem also keeps the `tests.json` the interviewer wrote.
 
@@ -197,7 +202,7 @@ Each step is one review round.
 2. ~~**Build the runner**~~ (done 2026-12-10): `practice/dsa/` with `runner.py`, the harnesses and adapters for both languages, `make dsa`, `make dsa-section` and `make dsa-review`, and the nine section 02 problem folders, their tests checked against reference solutions in both languages that are kept out of the repository.
 3. **Write the pages**, one section per round: 01 Foundations first, then 02 Arrays & Hashing and 03 Two Pointers (all three drafted 2026-12-10), and so on. Problem folders for each section are added with its pages.
 4. ~~**Coding interview mode**~~ (done 2026-12-10): the *Coding interview* tab in `apps/interview` (`coding.py`, `coding_prompts.py`, `dsa.py`, `coding_views.py`): the checked brief, the editor, Run through `runner.py check`, phases and timer, hints, the four-skill debrief with "say it like this".
-5. **Explain drill.**
+5. ~~**Explain drill**~~ (done 2026-12-11): the *Explain drill* tab in `apps/interview` (`drill.py`, `drill_prompts.py`, `drill_views.py`): solved, unseen or chosen problems, the think and explain timers in the page, up to two follow-ups, the four-area scores with "say it like this" read aloud.
 6. Later: a diagram of the learn, solve and perform loop for this page; running code in the browser (Pyodide for Python) so problems can be tried on the website.
 
 **Decisions** (owner, 2026-12-10):

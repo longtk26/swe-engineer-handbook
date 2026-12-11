@@ -291,11 +291,13 @@ async function newView() {
     h("div", {}, h("label", {}, "Pages to be tested on (optional)"), tree));
   const code = codingSetup(problems);
   const design = designSetup(cases);
+  const drill = drillSetup(problems);
   const tabs = h("div", { class: "tabs" },
     h("button", { class: "on", onclick: (e) => setMode("job", e) }, "Job interview"),
     h("button", { onclick: (e) => setMode("handbook", e) }, "From my handbook"),
     h("button", { onclick: (e) => setMode("coding", e) }, "Coding interview"),
-    h("button", { onclick: (e) => setMode("design", e) }, "System design"));
+    h("button", { onclick: (e) => setMode("design", e) }, "System design"),
+    h("button", { onclick: (e) => setMode("drill", e) }, "Explain drill"));
   const spokenOnly = [];
   function setMode(m, e) {
     mode = m;
@@ -304,8 +306,9 @@ async function newView() {
     bookPane.hidden = m !== "handbook";
     code.pane.hidden = m !== "coding";
     design.pane.hidden = m !== "design";
-    spokenOnly.forEach((el) => (el.hidden = m === "coding" || m === "design"));
-    go.textContent = m === "coding" ? "Prepare the problem" : m === "design" ? "Prepare the design round" : "Plan the interview";
+    drill.pane.hidden = m !== "drill";
+    spokenOnly.forEach((el) => (el.hidden = ["coding", "design", "drill"].includes(m)));
+    go.textContent = { coding: "Prepare the problem", design: "Prepare the design round", drill: "Prepare the drill" }[m] || "Plan the interview";
   }
   const err = h("p", { class: "error" });
   const go = h("button", { class: "primary", onclick: submit }, "Plan the interview");
@@ -314,8 +317,8 @@ async function newView() {
     go.disabled = true;
     localStorage.voice = f.voice.value;
     try {
-      if (mode === "coding" || mode === "design") {
-        const s = await post("/api/sessions", { mode, ...(mode === "coding" ? code.values() : design.values()), brain: f.brain.value, model: f.model.value, voice: f.voice.value });
+      if (mode === "coding" || mode === "design" || mode === "drill") {
+        const s = await post("/api/sessions", { mode, ...{ coding: code, design, drill }[mode].values(), brain: f.brain.value, model: f.model.value, voice: f.voice.value });
         location.hash = `#/s/${s.id}`;
         return;
       }
@@ -331,7 +334,7 @@ async function newView() {
   const qBox = h("div", {}, h("label", {}, "Questions"), f.n), fuBox = h("div", {}, h("label", {}, "Follow-ups"), f.fu);
   spokenOnly.push(qBox, fuBox);
   render(
-    h("h1", {}, "New interview"), tabs, jobPane, bookPane, code.pane, design.pane,
+    h("h1", {}, "New interview"), tabs, jobPane, bookPane, code.pane, design.pane, drill.pane,
     h("h2", {}, "Settings"),
     h("div", { class: "row" },
       qBox, fuBox,
@@ -347,13 +350,19 @@ async function sessionView(id) {
     ? { planning: waitView, feedback: waitView, ready: codingPlanView, plan_failed: failView, feedback_failed: failView, interviewing: codingRoomView, done: codingReportView }
     : s.mode === "design"
       ? { planning: waitView, feedback: waitView, ready: designPlanView, plan_failed: failView, feedback_failed: failView, interviewing: designRoomView, done: designReportView }
+      : s.mode === "drill"
+        ? { planning: waitView, feedback: waitView, ready: drillPlanView, plan_failed: failView, feedback_failed: failView, interviewing: drillRoomView, done: drillReportView }
       : { planning: waitView, feedback: waitView, ready: planView, plan_failed: failView, feedback_failed: failView, interviewing: roomView, done: reportView };
   (views[s.state] || planView)(s);
 }
 
 function waitView(s) {
   const coding = s.mode === "coding";
-  const what = s.mode === "design"
+  const what = s.mode === "drill"
+    ? (s.state === "planning"
+      ? `Preparing the drill with ${s.brain}: the problem to read aloud, its follow-ups and a model explanation… (usually under a minute)`
+      : `Scoring your explanation with ${s.brain}… (usually under a minute)`)
+    : s.mode === "design"
     ? (s.state === "planning"
       ? `Preparing the design round with ${s.brain}: writing the interviewer's brief, its numbers, deep dives and a reference design… (usually 1–2 min)`
       : `Reading your whiteboard, notes and transcript, then writing your debrief with ${s.brain}… (usually under a minute)`)
@@ -416,7 +425,7 @@ async function startInterview(s, btn) {
   try {
     await navigator.mediaDevices.getUserMedia({ audio: true }).then((st) => (mic.stream = st)).catch(() => null);
     const r = await post(`/api/sessions/${s.id}/start`);
-    ({ coding: codingRoomView, design: designRoomView }[s.mode] || roomView)(await api(`/api/sessions/${s.id}`), r.say);
+    ({ coding: codingRoomView, design: designRoomView, drill: drillRoomView }[s.mode] || roomView)(await api(`/api/sessions/${s.id}`), r.say);
   } catch (e) { alert(e.message); btn.disabled = false; btn.textContent = "Start the interview"; }
 }
 
@@ -1422,5 +1431,273 @@ function designReportView(s) {
     h("div", { class: "row" },
       h("button", { onclick: () => post(`/api/sessions/${s.id}/finish`).then(() => sessionView(s.id)) }, "Write the feedback again"),
       h("button", { class: "primary", onclick: () => (location.hash = "#/new") }, "New interview")),
+  );
+}
+
+// ---- explain drill (F08) ----------------------------------------------------------------------------
+// Hear a problem, think for a minute, explain the approach out loud for two, answer one or two follow-ups.
+// The page runs the timers; the interviewer is asked only once the explanation is in.
+
+const DRILL_AREA = { pattern: "Pattern", correctness: "Correctness", complexity: "Complexity", clarity: "Clarity" };
+const DRILL_HELP = {
+  think: "Listen to the problem, then think in silence. Spot the pattern; plan a brute force and a better approach.",
+  explain: "Explain out loud: restate the problem, brute force and its cost, the better approach on the example, time and space, edge cases.",
+  follow_up: "Answer one or two follow-ups about your approach or a variant of the problem.",
+};
+
+function drillSetup(problems) {
+  const source = h("select", {},
+    h("option", { value: "solved" }, "A problem I've solved, to keep it fresh"),
+    h("option", { value: "unseen" }, "Unseen: practise spotting the pattern"),
+    h("option", { value: "specific" }, "A specific problem"));
+  const bySection = {};
+  for (const p of problems) (bySection[p.section] ||= []).push(p);
+  const problem = h("select", { disabled: true }, Object.entries(bySection).map(([sec, ps]) =>
+    h("optgroup", { label: sec }, ps.map((p) => h("option", { value: p.slug }, `${p.title} · ${p.level}${p.status.startsWith("✅") ? " · solved" : ""}`)))));
+  const level = h("select", {}, ["easy", "medium", "hard"].map((v) => h("option", { value: v, selected: v === "medium" }, v)));
+  const about = h("p", { class: "small muted" });
+  function explain() {
+    problem.disabled = source.value !== "specific";
+    level.disabled = source.value === "specific";
+    about.textContent = {
+      solved: "A problem you've solved, so the explanation stays fresh. Until you've solved one, a problem from a section whose pages are written.",
+      unseen: "The interviewer writes a problem outside the NeetCode 150 at this level: you practise spotting the pattern on something new.",
+      specific: "The problem you pick.",
+    }[source.value];
+  }
+  source.addEventListener("change", explain);
+  explain();
+  const pane = h("div", { class: "stack", hidden: true },
+    h("p", { class: "muted" }, "Practise the explanation alone, without code, in about six minutes: hear a problem, think for one minute, explain your approach and its complexity out loud for two, then answer one or two follow-ups. You get a score per area and a model explanation read back to you."),
+    h("div", { class: "row" }, h("div", { class: "grow" }, h("label", {}, "Problem"), source), h("div", { class: "grow" }, h("label", {}, "Which one"), problem), h("div", {}, h("label", {}, "Level"), level)),
+    about);
+  return {
+    pane,
+    values() { return { problem_source: source.value, problem: source.value === "specific" ? problem.value : "", level: level.value }; },
+  };
+}
+
+function drillPlanView(s) {
+  const startBtn = h("button", { class: "primary", onclick: () => startInterview(s, startBtn) }, "Start the drill");
+  render(
+    h("h1", {}, "Explain drill"),
+    h("p", {}, `${s.level} · ${s.problem_note}`),
+    h("p", { class: "muted" }, "The interviewer's brief is ready: the problem to read aloud, two follow-ups, a rubric and a model explanation for afterwards."),
+    h("h2", {}, "How it goes"),
+    h("table", {}, h("tr", {}, h("th", {}, "Step"), h("th", {}, "Time"), h("th", {}, "What you do")),
+      s.plan.phases.map((ph) => h("tr", {}, h("td", {}, ph.label), h("td", { style: "white-space:nowrap" }, ph.id === "follow_up" ? "about 3 min" : `${ph.minutes} min`), h("td", { class: "small" }, DRILL_HELP[ph.id])))),
+    h("div", { class: "card stack" },
+      h("p", { class: "small muted" }, "Use headphones. The mic turns on when the explanation starts. ", h("kbd", {}, "Ctrl"), "+", h("kbd", {}, "Enter"),
+        " moves on (start explaining, done explaining, send an answer), ", h("kbd", {}, "Alt"), "+", h("kbd", {}, "M"), " turns the mic on or off."),
+      startBtn),
+  );
+}
+
+function drillRoomView(s, sayNow) {
+  const phases = s.plan.phases, p = s.plan.problem;
+  const sinceStart = () => (Date.now() - new Date(s.started_at).getTime()) / 1000;
+  const lastLog = (s.phase_log || []).filter((e) => e.phase === s.phase).pop();
+  const st = { phase: s.phase, busy: false, speaking: false, deadline: 0, lastSpeech: 0, typed: "" };
+  const lastSay = sayNow || [...s.turns].reverse().find((t) => t.role === "interviewer")?.text || "";
+
+  const chips = h("div", { class: "phases" });
+  const clock = h("span", { class: "clock" });
+  function paint() {
+    const i = phases.findIndex((x) => x.id === st.phase);
+    chips.replaceChildren(...phases.map((x, j) => h("span", { class: `phase ${j < i ? "past" : j === i ? "now" : ""}` }, x.label)));
+    next.textContent = { think: "Start explaining", explain: "Done explaining", follow_up: "Send" }[st.phase];
+    hint.textContent = DRILL_HELP[st.phase];
+  }
+  const sayEl = h("div", { class: "say small-say" }, lastSay);
+  const who = h("div", { class: "small muted" });
+  const log = h("div", { class: "log" });
+  function addLog(role, text) { log.append(h("p", { class: role === "candidate" ? "you" : "" }, h("strong", {}, role === "candidate" ? "You: " : "Interviewer: "), text || "(nothing)")); log.scrollTop = log.scrollHeight; }
+  function speak(text, after) {
+    voice.speak(text, (on) => {
+      st.speaking = on;
+      who.textContent = on ? "Interviewer is speaking…" : "";
+      who.classList.toggle("speaking", on);
+      if (!on) after?.();
+    });
+  }
+
+  const said = h("textarea", { rows: 4, placeholder: "What you say appears here while the mic is on. You can also type." });
+  const micBtn = h("button", { class: "mic small-mic", title: "Alt+M", onclick: toggleMic }, "🎤");
+  const next = h("button", { class: "primary", title: "Ctrl+Enter", onclick: advance });
+  const autoReply = h("input", { type: "checkbox", checked: localStorage.autoReply !== "0", onchange: (e) => (localStorage.autoReply = e.target.checked ? "1" : "0") });
+  const micState = h("span", { class: "small muted" });
+  const hint = h("p", { class: "small muted" });
+  const err = h("p", { class: "error small" });
+  const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
+
+  async function toggleMic(forceOn) {
+    err.textContent = "";
+    try {
+      if (mic.on) {
+        if (forceOn === true) return;
+        const rest = await mic.stop();
+        said.value = [said.value.trim(), rest].filter(Boolean).join(" ").trim();
+        said.readOnly = false;
+        micBtn.classList.remove("rec");
+        micState.textContent = "Mic off: type, or press Alt+M to talk.";
+        return;
+      }
+      st.typed = said.value.trim();
+      await mic.start((text) => {
+        said.value = [st.typed, text].filter(Boolean).join(" ");
+        if (text) st.lastSpeech = Date.now();
+      });
+      said.readOnly = true;
+      micBtn.classList.add("rec");
+      micState.textContent = "Listening.";
+    } catch (e) {
+      mic.on = false;
+      said.readOnly = false;
+      micBtn.classList.remove("rec");
+      micState.textContent = "";
+      err.textContent = `The microphone isn't available (${e.message}): type what you would say instead.`;
+    }
+  }
+  async function takeSaid() {
+    if (!mic.on) { const t = said.value.trim(); said.value = ""; return t; }
+    const typed = st.typed;
+    st.typed = "";
+    return [typed, await mic.take()].filter(Boolean).join(" ").trim();
+  }
+
+  function startThink(seconds) { st.deadline = Date.now() + seconds * 1000; }
+  async function startExplain(seconds = 120) {
+    st.phase = "explain";
+    st.deadline = Date.now() + seconds * 1000;
+    paint();
+    voice.stop();
+    said.value = "";
+    if (mic.on) mic.clear();
+    else if (canRecord && localStorage.answerMode !== "type") await toggleMic(true);
+    post(`/api/sessions/${s.id}/turn`, { event: "explain_start" }).catch((e) => (err.textContent = e.message));
+  }
+  async function send(event) {
+    if (st.busy) return;
+    st.busy = true;
+    next.disabled = true;
+    const text = await takeSaid();
+    if (event === "speech" && !text) { st.busy = false; next.disabled = false; return; }
+    who.textContent = `${s.brain} is thinking…`;
+    err.textContent = "";
+    try {
+      const r = await post(`/api/sessions/${s.id}/turn`, { event, said: text });
+      addLog("candidate", text);
+      st.phase = r.phase; st.lastSpeech = 0; st.deadline = 0;
+      paint();
+      who.textContent = "";
+      if (r.say) { addLog("interviewer", r.say); sayEl.textContent = r.say; speak(r.say); }
+      if (r.state === "feedback") { cleanup(); setTimeout(() => sessionView(s.id), 2500); }
+    } catch (e) {
+      if (text) { said.value = [text, said.value].filter(Boolean).join(" "); if (mic.on) st.typed = text; }
+      err.textContent = e.message;
+      who.textContent = "";
+    } finally {
+      st.busy = false;
+      next.disabled = false;
+    }
+  }
+  function advance() {
+    if (st.phase === "think") return startExplain();
+    if (st.phase === "explain") return send("explain");
+    return send("speech");
+  }
+  function tick() {
+    if (st.phase === "follow_up") {
+      clock.textContent = `Follow-ups · ${mmss(sinceStart())}`;
+      clock.classList.remove("over");
+      if (!st.busy && autoReply.checked && said.value.trim() && !st.speaking && !mic.speaking() && st.lastSpeech && Date.now() - st.lastSpeech > PAUSE_MS) send("speech");
+      return;
+    }
+    if (!st.deadline) { clock.textContent = st.phase === "think" ? "Think · 1:00" : "Explain · 2:00"; return; }
+    const left = (st.deadline - Date.now()) / 1000;
+    clock.textContent = `${st.phase === "think" ? "Think" : "Explain"} · ${mmss(Math.ceil(Math.max(0, left)))} left`;
+    clock.classList.toggle("over", left < 15);
+    if (left > 0 || st.busy) return;
+    if (st.phase === "think") startExplain();
+    else send("explain");
+  }
+
+  async function finish() {
+    if (!confirm("End the drill now and get your scores?")) return;
+    try { cleanup(); voice.stop(); await post(`/api/sessions/${s.id}/finish`); sessionView(s.id); } catch (e) { err.textContent = e.message; }
+  }
+  function onKey(e) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); advance(); return; }
+    if (e.altKey && (e.key === "m" || e.key === "M" || e.code === "KeyM")) { e.preventDefault(); toggleMic(); }
+  }
+  const timer = setInterval(tick, 250);
+  function cleanup() {
+    clearInterval(timer);
+    document.removeEventListener("keydown", onKey);
+    window.removeEventListener("hashchange", cleanup);
+    if (mic.on) mic.stop();
+  }
+  document.addEventListener("keydown", onKey);
+  window.addEventListener("hashchange", cleanup);
+
+  s.turns.forEach((t) => addLog(t.role, t.text));
+  paint();
+  render(
+    h("div", { class: "row" }, h("h1", { class: "grow" }, "Explain drill", h("span", { class: "muted" }, ` · ${p.title}`)), clock,
+      h("button", { class: "danger", onclick: finish }, "End and get scores")),
+    chips,
+    h("div", { class: "card stack" }, h("div", { class: "row" }, h("strong", { class: "grow" }, "Interviewer"), h("button", { onclick: () => speak(sayEl.textContent) }, "Repeat")), sayEl, who),
+    h("details", {}, h("summary", { class: "muted" }, "The problem as text"), h("p", {}, p.spoken)),
+    h("div", { class: "card stack" },
+      hint,
+      h("div", { class: "row" }, micBtn, h("div", { class: "grow" }, said)),
+      h("div", { class: "row" }, next, h("span", { class: "grow" }), micState),
+      h("label", { class: "row small check" }, autoReply, "Send my follow-up answers when I pause"),
+      err),
+    h("details", {}, h("summary", { class: "muted" }, "Transcript so far"), log),
+  );
+  // Fresh start: the think minute begins once the problem has been read. After a reload: what's left of the step.
+  const at = sinceStart() - (lastLog ? lastLog.at : 0);
+  if (st.phase === "think") {
+    if (sayNow) speak(sayNow, () => !st.deadline && startThink(60));
+    else startThink(Math.max(5, 60 - at));
+  } else if (st.phase === "explain") startExplain(Math.max(10, 120 - at));
+  else {
+    if (lastSay) speak(lastSay);
+    if (canRecord && localStorage.answerMode !== "type") toggleMic(true);
+  }
+  if (!canRecord) micState.textContent = "Type what you would say.";
+}
+
+function drillReportView(s) {
+  const f = s.feedback, b = s.plan.brief;
+  const listen = h("button", { onclick: () => voice.speak(b.say_it_like_this) }, "🔊 Hear it");
+  render(
+    h("h1", {}, "Explain drill", h("span", { class: "muted" }, ` · ${b.title}`)),
+    h("div", { class: "card stack" }, h("div", { class: "row" }, chip(f.verdict, "done"), h("span", { class: "muted small" }, `${s.level} · ${b.pattern}`)), h("p", {}, f.overall)),
+    h("h2", {}, "Scores"),
+    h("table", {}, h("tr", {}, h("th", {}, "Area"), h("th", {}, "Score"), h("th", {}, "What you did"), h("th", {}, "What was missing")),
+      f.areas.map((a) => h("tr", {}, h("td", {}, DRILL_AREA[a.area] || a.area), h("td", { class: "score" }, `${a.score}/4`), h("td", { class: "small" }, a.did), h("td", { class: "small" }, a.missing)))),
+    h("p", { class: "small muted" }, "4 strong yes · 3 yes · 2 no · 1 strong no."),
+    h("div", { class: "row", style: "align-items:flex-start" },
+      h("div", { class: "grow" }, h("h3", {}, "Strengths"), h("ul", {}, f.strengths.map((x) => h("li", {}, x)))),
+      h("div", { class: "grow" }, h("h3", {}, "To improve"), h("ul", {}, f.improve.map((x) => h("li", {}, x))))),
+    h("div", { class: "row" }, h("h2", { class: "grow" }, "Say it like this"), listen),
+    h("div", { class: "card" }, h("p", {}, b.say_it_like_this)),
+    h("details", {}, h("summary", { class: "muted" }, "What you said"), h("p", {}, s.explanation || "(nothing)")),
+    h("h2", {}, "Follow-ups"),
+    f.follow_ups.length ? f.follow_ups.map((x) => h("div", { class: "card stack" }, h("strong", {}, x.question),
+      h("p", { class: "small" }, h("strong", {}, "You: "), x.said), h("p", { class: "small" }, h("strong", {}, "Strong: "), x.strong_answer)))
+      : h("p", { class: "muted" }, "None asked."),
+    h("details", {}, h("summary", { class: "muted" }, "The approach"),
+      h("p", {}, h("strong", {}, "Key insight: "), b.key_insight),
+      h("p", {}, h("strong", {}, "Brute force: "), b.approach.brute_force),
+      h("p", {}, h("strong", {}, "Optimal: "), b.approach.optimal, ` (${b.approach.time} time, ${b.approach.space} space)`)),
+    f.review_pages.length ? h("div", {}, h("h2", {}, "Pages to review"), h("ul", {}, f.review_pages.map((x) => h("li", {}, h("code", {}, x))))) : null,
+    f.next_problems.length ? h("div", {}, h("h2", {}, "Drill next"), h("ul", {}, f.next_problems.map((x) => h("li", {}, h("code", {}, x))))) : null,
+    h("p", { class: "muted small" }, `Saved in interviews/${s.id}/ (feedback.md, transcript.md, plan.md).`),
+    h("div", { class: "row" },
+      h("button", { onclick: () => post(`/api/sessions/${s.id}/finish`).then(() => sessionView(s.id)) }, "Score it again"),
+      h("button", { class: "primary", onclick: () => (location.hash = "#/new") }, "New drill")),
   );
 }
