@@ -307,6 +307,7 @@ The matrix is the same graph, with 9 standing for the pairs that have no edge.
 - [Sorting algorithms](../01-foundations/sorting-algorithms.md): the O(E log E) sort that Kruskal starts with.
 - [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): undirected weighted graphs, stored with each edge in both nodes' lists.
 - [Union-find](../12-graphs/union-find.md): the structure behind Kruskal's cycle check.
+- [Greedy algorithms](../16-greedy/greedy-algorithms.md): when a choice made once and never undone is safe.
 
 ## References
 

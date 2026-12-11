@@ -296,6 +296,7 @@ In an interview, say up front that TypeScript has no heap and that you'll write 
 - [Binary trees and traversals](../08-trees/binary-trees-and-traversals.md): the complete binary tree a heap is, stored in an array.
 - [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): Dijkstra, a min-heap with lazy deletion of outdated distances.
 - [Minimum spanning trees: Prim and Kruskal](../13-advanced-graphs/minimum-spanning-trees-prim-and-kruskal.md): Prim's algorithm, a min-heap of the edges leaving a growing tree.
+- [Greedy algorithms](../16-greedy/greedy-algorithms.md): taking the best choice at each step, which a heap often supplies.
 
 ## References
 

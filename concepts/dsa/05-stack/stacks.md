@@ -199,6 +199,7 @@ The same shape shows up elsewhere:
 - [Recursion on trees](../08-trees/recursion-on-trees.md): replacing the call stack with your own stack of (node, state) pairs.
 - [Backtracking](../11-backtracking/backtracking.md): the search behind building balanced bracket strings, one choice at a time.
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): an explicit stack in place of recursion for depth-first search.
+- [Greedy algorithms](../16-greedy/greedy-algorithms.md): brackets with wildcards, checked by tracking the lowest and highest open count.
 
 ## References
 

@@ -167,6 +167,7 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): costs in two variables, such as O(V + E).
 - [Union-find](../12-graphs/union-find.md): amortized near-constant cost, averaged over many operations.
 - [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): graph costs such as O((V + E) log V) and O(V · E).
+- [Kadane's algorithm](../16-greedy/kadanes-algorithm.md): an O(n) scan in place of the O(n²) check of every subarray.
 
 ## References
 

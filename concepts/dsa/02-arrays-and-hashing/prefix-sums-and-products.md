@@ -136,6 +136,7 @@ The four subarrays are `[1, 2]`, `[3]`, `[2, 3, -2]` and `[3, -2, 2]`.
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): trading O(n) setup for O(1) questions.
 - [Sliding window](../04-sliding-window/sliding-window.md): the one-pass alternative for subarray sums when every number is positive.
 - [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): the best subarray product, carrying the largest and smallest product ending here.
+- [Kadane's algorithm](../16-greedy/kadanes-algorithm.md): the largest subarray sum, equal to the largest prefix minus the smallest prefix before it.
 
 ## References
 

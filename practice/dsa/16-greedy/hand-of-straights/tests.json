@@ -1,0 +1,16 @@
+{
+  "function": "is_n_straight_hand",
+  "signature": {"py": "def is_n_straight_hand(hand: list[int], group_size: int) -> bool", "ts": "function isNStraightHand(hand: number[], groupSize: number): boolean"},
+  "cases": [
+    {"args": [[10, 12, 11, 4, 5, 6], 3], "expected": true},
+    {"args": [[3, 4, 4, 5, 6], 2], "expected": false},
+    {"args": [[9, 7, 8, 8, 10, 9], 3], "expected": true},
+    {"args": [[2, 4], 2], "expected": false},
+    {"args": [[42], 1], "expected": true},
+    {"args": [[1000000000, 999999999], 2], "expected": true},
+    {"args": [[1, 2, 2, 3, 3, 4, 6, 7], 4], "expected": false},
+    {"args": [[5, 5, 6, 6], 2], "expected": true},
+    {"args": [{"$range": [0, 10000]}, 4], "expected": true},
+    {"args": [{"$concat": [{"$range": [0, 4999]}, {"$range": [0, 5001]}]}, 5000], "expected": false}
+  ]
+}

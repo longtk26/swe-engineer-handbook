@@ -1,0 +1,16 @@
+{
+  "function": "check_valid_string",
+  "signature": {"py": "def check_valid_string(s: str) -> bool", "ts": "function checkValidString(s: string): boolean"},
+  "cases": [
+    {"args": ["((*)"], "expected": true},
+    {"args": [")*("], "expected": false},
+    {"args": ["(*()"], "expected": true},
+    {"args": ["*"], "expected": true},
+    {"args": ["("], "expected": false},
+    {"args": ["**))"], "expected": true},
+    {"args": ["(((**"], "expected": false},
+    {"args": ["***************************************************************************************************("], "expected": false},
+    {"args": ["((((((((((((((((((((((((((((((((((*********************************)))))))))))))))))))))))))))))))))"], "expected": true},
+    {"args": ["*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*(*("], "expected": false}
+  ]
+}

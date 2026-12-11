@@ -309,6 +309,7 @@ console.log(cheapestWithin(4, flights, 0, 3, 2), cheapestWithin(4, flights, 0, 3
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): reading costs such as O((V + E) log V) and O(V · E).
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): BFS, the shortest path when every edge costs the same, and the reachability check used when binary searching a minimax path.
 - [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): turning a list of edges into an adjacency list of (neighbour, weight) pairs.
+- [Greedy algorithms](../16-greedy/greedy-algorithms.md): the general idea behind Dijkstra's closest-first choice.
 
 ## References
 

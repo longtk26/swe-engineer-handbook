@@ -292,6 +292,7 @@ console.log(Array.from({ length: 7 }, (_, k) => frogRoutes(k + 1)).join(" ")); /
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): counting states times work per state.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `functools.cache` in Python and a `Map` as a memo in TypeScript.
 - [Backtracking](../11-backtracking/backtracking.md): trying every choice; when the same partial state comes back, a cache turns it into DP.
+- [Greedy algorithms](../16-greedy/greedy-algorithms.md): committing to one choice per step instead of trying them all, and how to tell when that is safe.
 
 ## References
 

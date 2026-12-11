@@ -320,6 +320,7 @@ console.log(findPath(grid, "ROSES")); // null
 - [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): subset sums and splitting a string, counted or decided without listing every answer.
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): DFS on graphs, which marks nodes visited for good instead of undoing each step.
 - [Eulerian paths](../13-advanced-graphs/eulerian-paths.md): rebuilding an itinerary in O(E) with Hierholzer instead of backtracking at dead ends.
+- [Greedy algorithms](../16-greedy/greedy-algorithms.md): committing to one choice per step when it is provably safe, instead of trying them all.
 
 ## References
 

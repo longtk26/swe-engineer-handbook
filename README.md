@@ -13,7 +13,7 @@ Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) road
 | [Frontend](concepts/frontend/) | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Indexed; no section written yet |
 | [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: section 01 approved; sections 02, 03, 04, 06, 09, 12, 16, 17 and 18 started |
 | [DevOps](concepts/devops/) | [roadmap.sh/devops](https://roadmap.sh/devops) | In progress: section 15 approved |
-| [DSA](concepts/dsa/) | [neetcode.io/roadmap](https://neetcode.io/roadmap) | In progress: sections 01–14 drafted; problems for sections 02–14 ready to run; coding and system design interview modes in `make interview` |
+| [DSA](concepts/dsa/) | [neetcode.io/roadmap](https://neetcode.io/roadmap) | In progress: sections 01–14, 16–17 and 19 drafted; problems for sections 02–14, 16–17 and 19 ready to run; coding and system design interview modes in `make interview` |
 | [System Design](concepts/system-design/) | *System Design Interview*, vol. 1 (Alex Xu) | In progress: sections 01–03 drafted (all 15 pages) |
 
 ## How to read it

@@ -135,6 +135,7 @@ print(group_by_letters(["tea", "eat", "tan", "nat", "bat"]))
 - [Sliding window](../04-sliding-window/sliding-window.md): letter counts updated as one letter enters and one leaves a window.
 - [Top k and two heaps](../10-heap-priority-queue/top-k-and-two-heaps.md): the heap of size k, the O(n log k) answer to top k.
 - [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): how the heap behind heapq.nlargest works.
+- [Greedy algorithms](../16-greedy/greedy-algorithms.md): counts in a hash map, used to form runs of consecutive values from the smallest card up.
 
 ## References
 

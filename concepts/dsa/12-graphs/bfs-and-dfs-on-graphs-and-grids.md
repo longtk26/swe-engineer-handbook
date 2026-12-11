@@ -505,6 +505,7 @@ For a shortest path between two known ends, **bidirectional BFS** searches from 
 - [Backtracking](../11-backtracking/backtracking.md): a DFS over choices that undoes each one on the way back.
 - [Shortest paths: Dijkstra and Bellman-Ford](../13-advanced-graphs/shortest-paths-dijkstra-and-bellman-ford.md): shortest paths when edges have different weights, where BFS no longer works.
 - [Web crawler](../../system-design/03-case-studies/web-crawler.md): breadth-first search over the web's links at scale.
+- [Greedy algorithms](../16-greedy/greedy-algorithms.md): the fewest-jumps problem, solved level by level like a BFS.
 
 ## References
 

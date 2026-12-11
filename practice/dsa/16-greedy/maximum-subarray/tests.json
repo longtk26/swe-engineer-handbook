@@ -1,0 +1,16 @@
+{
+  "function": "max_sub_array",
+  "signature": {"py": "def max_sub_array(nums: list[int]) -> int", "ts": "function maxSubArray(nums: number[]): number"},
+  "cases": [
+    {"args": [[4, -6, 3, -1, 5, -9, 2]], "expected": 7},
+    {"args": [[-5, -2, -8]], "expected": -2},
+    {"args": [[7]], "expected": 7},
+    {"args": [[0, 0]], "expected": 0},
+    {"args": [[-1, 0, -1]], "expected": 0},
+    {"args": [[2, -1, 2, -1, 2]], "expected": 4},
+    {"args": [[3, -2, 3, -10, 4]], "expected": 4},
+    {"args": [[-10000, 10000, -10000]], "expected": 10000},
+    {"args": [{"$range": [-10000, 10001]}], "expected": 50005000},
+    {"args": [{"$concat": [{"$repeat": [5, 20000]}, {"$repeat": [-6, 10000]}, {"$repeat": [4, 20000]}, {"$repeat": [-10000, 10]}, {"$repeat": [2, 25000]}]}], "expected": 120000}
+  ]
+}

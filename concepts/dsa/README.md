@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 36 draft · 0 needs-rewrite · 9 not-started (45 pages)
+**Progress:** 0 approved · 38 draft · 0 needs-rewrite · 7 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -160,8 +160,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Greedy algorithms | Pattern | Local choices, exchange arguments, furthest reach, last occurrence | ⬜ not-started |
-| Kadane's algorithm | Algorithm | Maximum subarray, resetting a running sum | ⬜ not-started |
+| [Greedy algorithms](16-greedy/greedy-algorithms.md) | Pattern | Local choices, exchange arguments, furthest reach, last occurrence | 📝 draft |
+| [Kadane's algorithm](16-greedy/kadanes-algorithm.md) | Algorithm | Maximum subarray, resetting a running sum | 📝 draft |
 
 ### 17 Intervals
 

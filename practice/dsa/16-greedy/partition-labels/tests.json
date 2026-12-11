@@ -1,0 +1,15 @@
+{
+  "function": "partition_labels",
+  "signature": {"py": "def partition_labels(s: str) -> list[int]", "ts": "function partitionLabels(s: string): number[]"},
+  "cases": [
+    {"args": ["abcabdeffe"], "expected": [5, 1, 4]},
+    {"args": ["xyz"], "expected": [1, 1, 1]},
+    {"args": ["a"], "expected": [1]},
+    {"args": ["aaaa"], "expected": [4]},
+    {"args": ["abccbaxx"], "expected": [6, 2]},
+    {"args": ["qwertyq"], "expected": [7]},
+    {"args": ["mnmopqpo"], "expected": [3, 5]},
+    {"args": ["abbbbbababbaaabbbabaabaaabbbabbbbabbbacccccccccccccccccccdddddddddddddddddddefefeefefefffffeefeffefefefeeeffeefffegghggggghggghghgggggggghhhghhhhhgggghgiiiiiiiiiiiiiiiiiiijjjjjjjjjjjjjjjjjjjllkkklklkllklkkkllklkllklklklllkkllklkmnmnmmnmnmnmnmmnnnnmmmnmmmmnnmmnmnmmmmooooooooooooooooooopppppppppppppppppppqrqqrrrqrqqqqqrrqqqqqqrqrqqqrqqqqqqrqrsstttststtttstsssttssttsttsstststststsuuuuuuuuuuuuuuuuuuuvvvvvvvvvvvvvvvvvvvxwwwwwxxwwwwwxwxxwxxxwwwxxxxxwxxxxwwwxyzzzzyzyzyyyzyyzzyzyzyzzzzyyyyyzyyyzyyyzzzyy"], "expected": [38, 19, 19, 38, 38, 19, 19, 38, 38, 19, 19, 38, 38, 19, 19, 38, 44]},
+    {"args": ["zabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwxyabcdefghijklmnopqrstuvwz"], "expected": [500]}
+  ]
+}
