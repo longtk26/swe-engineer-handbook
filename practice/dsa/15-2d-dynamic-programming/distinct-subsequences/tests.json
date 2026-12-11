@@ -1,0 +1,16 @@
+{
+  "function": "num_distinct",
+  "compare": "exact",
+  "signature": {"py": "def num_distinct(s: str, t: str) -> int", "ts": "function numDistinct(s: string, t: string): number"},
+  "cases": [
+    {"args": ["bananas", "ban"], "expected": 3},
+    {"args": ["aaa", "aa"], "expected": 3},
+    {"args": ["abc", "abcd"], "expected": 0},
+    {"args": ["x", "y"], "expected": 0},
+    {"args": ["same", "same"], "expected": 1},
+    {"args": ["abab", "ab"], "expected": 3},
+    {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaa"], "expected": 273438880},
+    {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaab"], "expected": 0},
+    {"args": ["bbcacccababaccccbabcabccccaabacacaabbcccccccaacaaaaacbcaaccbcaaabbacababccccacbccbbbcccabaaaaababbccbcbaababccabcbabcbcabbababacbcbaacabbbccccabbccabcbaccbcababcabcbbbbcaacacbbcaccccababccbbaacbacaabcababaabcbaccbcacabacbbaccaabaccbcbabcaccacbaaaaaccaaaccbbaacaabcbccbbbbabcacbcacaabccaccbacccccabacbaccbacabcbcaccbbcccaaaacaabbabacabcabbccaaabcbacbaacbbcbcaacbcaacabbbcbacbacaaabcccbbaabababbbabbccaccacbcabbbbbabbcaacbbbbbbabbaaabcbabaaaaccabcbabbbcbcaaaabccabbcbccaaabcbaabbbcaacaaccaabcabbacbabaaccbcbcabcbcacababacbbabacccacbcccbcacbbcaacccbcccbcbbbabbcbcbabccbbbbbacabcbaaababaccccbcbbcbcbbacaccaccacbabcbabcbcacaabcbbaccbacabaababbcbacacccaccacacabaccbabbbbcaabcabbaaacabccaaabbcbaccbaccbbbcaaabacabbccbabbccbcbccbcbabacaaabbbbaccaccabaabbbbbbccccccccabbaccaabcbcbcbbaccaccababaacbacbbcaaccacccacbbaacbbbccaccacaaacccabcacbcbacbbaaaabababcccbcabbaabaaccbaccbbbcbccabbccababccacaabbbabbcaacbaabcaacacbccbacbccbccbacaabbccbbacbbbbccccaccaacbcccabbacccacbabccbaabacaacbacabbbacbcaacaaacbbbabacabc", "abca"], "expected": 513350225}
+  ]
+}

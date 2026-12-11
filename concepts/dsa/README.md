@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 40 draft · 0 needs-rewrite · 5 not-started (45 pages)
+**Progress:** 0 approved · 43 draft · 0 needs-rewrite · 2 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -152,9 +152,9 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Grid and two-sequence DP | Pattern | Paths in a grid, longest common subsequence, edit distance, matching | ⬜ not-started |
-| Knapsack problems | Pattern | 0/1 knapsack, unbounded knapsack, counting the ways, target sums | ⬜ not-started |
-| Interval and state-machine DP | Pattern | dp over ranges, the last choice in a range, states such as holding or cooling down | ⬜ not-started |
+| [Grid and two-sequence DP](15-2d-dynamic-programming/grid-and-two-sequence-dp.md) | Pattern | Paths in a grid, longest common subsequence, edit distance, matching | 📝 draft |
+| [Knapsack problems](15-2d-dynamic-programming/knapsack-problems.md) | Pattern | 0/1 knapsack, unbounded knapsack, counting the ways, target sums | 📝 draft |
+| [Interval and state-machine DP](15-2d-dynamic-programming/interval-and-state-machine-dp.md) | Pattern | dp over ranges, the last choice in a range, states such as holding or cooling down | 📝 draft |
 
 ### 16 Greedy
 

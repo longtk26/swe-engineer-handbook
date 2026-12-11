@@ -361,6 +361,7 @@ subsets = [list(c) for k in range(4) for c in combinations([1, 2, 3], k)]
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): O(2ⁿ) and O(n!), and which input sizes they allow.
 - [Recursion and the call stack](../01-foundations/recursion-and-the-call-stack.md): the recursion depth these searches use.
 - [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): every subset of n items as an integer from 0 to 2ⁿ − 1, listed with one loop.
+- [Knapsack problems](../15-2d-dynamic-programming/knapsack-problems.md): counting the subsets with a given sum instead of listing them.
 
 ## References
 

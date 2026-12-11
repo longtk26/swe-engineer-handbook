@@ -1,0 +1,16 @@
+{
+  "function": "change",
+  "compare": "exact",
+  "signature": {"py": "def change(amount: int, coins: list[int]) -> int", "ts": "function change(amount: number, coins: number[]): number"},
+  "cases": [
+    {"args": [6, [1, 2, 4]], "expected": 6},
+    {"args": [7, [2, 4]], "expected": 0},
+    {"args": [0, [5]], "expected": 1},
+    {"args": [10, [10]], "expected": 1},
+    {"args": [10, [2, 3, 5]], "expected": 4},
+    {"args": [1, [2]], "expected": 0},
+    {"args": [100, [99, 1]], "expected": 2},
+    {"args": [5000, [3, 7, 11, 13, 17]], "expected": 520590378},
+    {"args": [4999, [4, 9, 16, 25, 36, 49]], "expected": 1097204711}
+  ]
+}

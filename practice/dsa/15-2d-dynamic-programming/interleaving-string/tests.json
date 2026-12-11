@@ -1,0 +1,17 @@
+{
+  "function": "is_interleave",
+  "compare": "exact",
+  "signature": {"py": "def is_interleave(s1: str, s2: str, s3: str) -> bool", "ts": "function isInterleave(s1: string, s2: string, s3: string): boolean"},
+  "cases": [
+    {"args": ["dog", "cat", "dcoagt"], "expected": true},
+    {"args": ["ab", "ab", "abba"], "expected": false},
+    {"args": ["ab", "ab", "aabb"], "expected": true},
+    {"args": ["", "", ""], "expected": true},
+    {"args": ["", "x", "x"], "expected": true},
+    {"args": ["a", "b", "abc"], "expected": false},
+    {"args": ["a", "", "b"], "expected": false},
+    {"args": ["abc", "abd", "abdabc"], "expected": true},
+    {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaab"], "expected": false},
+    {"args": ["aaaaaabbbbbaababaabaabbaabbaabbabaabbabbaababbbbabbbabbbbabaaaaababaabbbabaabaabbaabbbbbaabbabbababa", "aaabbbaabaaabaabababbaaaaaabaabbbbbababaabaaabbabaabbaabbbaaabbbbaaababbbbbabbabbbbbaabaaaababaabbbb", "aaaaaaaaabbbbbbabbaaabbaaaabbaaaabbaabababbabaabbaaaaabababaabaaabbbabbbbbbaaabbabaabaaababbbbbabaaabbbbbaaabbbbabbbbaaaaaaaabbabbbbaaabaabbabbabbbbbabbaaabaabbbbbababbbbababaabbbaabbabaaabaababaabbbb"], "expected": true}
+  ]
+}

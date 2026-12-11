@@ -1,0 +1,17 @@
+{
+  "function": "find_target_sum_ways",
+  "compare": "exact",
+  "signature": {"py": "def find_target_sum_ways(nums: list[int], target: int) -> int", "ts": "function findTargetSumWays(nums: number[], target: number): number"},
+  "cases": [
+    {"args": [[2, 1, 1, 3], 1], "expected": 3},
+    {"args": [[5], -5], "expected": 1},
+    {"args": [[4, 4], 1], "expected": 0},
+    {"args": [[0, 0, 0], 0], "expected": 8},
+    {"args": [[1], 2], "expected": 0},
+    {"args": [[1000], -1000], "expected": 1},
+    {"args": [[3, 1, 2], 0], "expected": 2},
+    {"args": [[1, 2, 3], 7], "expected": 0},
+    {"args": [{"$repeat": [1, 40]}, 0], "expected": 137846528820},
+    {"args": [[34, 39, 38, 37, 12, 17, 15, 33, 40, 5, 33, 31, 15, 25, 10, 20, 26, 11, 25, 14, 20, 16, 23, 31, 25, 7, 5, 28, 5, 7, 34, 9, 12, 26, 7, 12, 14, 21, 5, 23], 36], "expected": 5807990261}
+  ]
+}

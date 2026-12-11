@@ -294,6 +294,9 @@ console.log(Array.from({ length: 7 }, (_, k) => frogRoutes(k + 1)).join(" ")); /
 - [Backtracking](../11-backtracking/backtracking.md): trying every choice; when the same partial state comes back, a cache turns it into DP.
 - [Greedy algorithms](../16-greedy/greedy-algorithms.md): committing to one choice per step instead of trying them all, and how to tell when that is safe.
 - [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): counting the bits of 0..n with the recurrence bits[i] = bits[i >> 1] + (i & 1).
+- [Grid and two-sequence DP](../15-2d-dynamic-programming/grid-and-two-sequence-dp.md): the same recipe with two indices, over a grid or two strings.
+- [Knapsack problems](../15-2d-dynamic-programming/knapsack-problems.md): the full items-by-capacity table behind the one-array knapsacks, and counting ways.
+- [Interval and state-machine DP](../15-2d-dynamic-programming/interval-and-state-machine-dp.md): tables over ranges, and an extra index for a state such as holding a share.
 
 ## References
 

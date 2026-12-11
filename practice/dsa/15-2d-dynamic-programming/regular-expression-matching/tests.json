@@ -1,0 +1,17 @@
+{
+  "function": "is_match",
+  "compare": "exact",
+  "signature": {"py": "def is_match(s: str, p: str) -> bool", "ts": "function isMatch(s: string, p: string): boolean"},
+  "cases": [
+    {"args": ["seee", "se*"], "expected": true},
+    {"args": ["cab", "c.b"], "expected": true},
+    {"args": ["cab", "c*b"], "expected": false},
+    {"args": ["ab", ".*"], "expected": true},
+    {"args": ["aaa", "a*a"], "expected": true},
+    {"args": ["ab", ".*c"], "expected": false},
+    {"args": ["abcd", "d*abc.*"], "expected": true},
+    {"args": ["b", "a*b*c*"], "expected": true},
+    {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaab", "a*a*a*a*a*a*a*a*a*a*a*a*a*a*a*"], "expected": false},
+    {"args": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "a*a*a*a*a*a*a*a*a*a*a*a*a*a*aa"], "expected": true}
+  ]
+}

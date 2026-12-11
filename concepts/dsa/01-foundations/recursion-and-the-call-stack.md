@@ -146,6 +146,7 @@ def tree_sum(root) -> int:        # depth-first, without recursion
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): deep recursive flood fills that hit the limit, and the same search with an explicit stack.
 - [Topological sort](../12-graphs/topological-sort.md): a recursive DFS with three states that finds cycles.
 - [Eulerian paths](../13-advanced-graphs/eulerian-paths.md): Hierholzer's algorithm, recursive with one frame per edge, or a loop with a stack.
+- [Grid and two-sequence DP](../15-2d-dynamic-programming/grid-and-two-sequence-dp.md): top-down DP with two indices, and the recursion limit it runs into.
 
 ## References
 

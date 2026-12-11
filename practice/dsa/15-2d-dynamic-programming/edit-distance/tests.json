@@ -1,0 +1,17 @@
+{
+  "function": "min_distance",
+  "compare": "exact",
+  "signature": {"py": "def min_distance(word1: str, word2: str) -> int", "ts": "function minDistance(word1: string, word2: string): number"},
+  "cases": [
+    {"args": ["love", "movie"], "expected": 2},
+    {"args": ["sunny", "snowy"], "expected": 3},
+    {"args": ["table", ""], "expected": 5},
+    {"args": ["", ""], "expected": 0},
+    {"args": ["a", "a"], "expected": 0},
+    {"args": ["ab", "ba"], "expected": 2},
+    {"args": ["", "abc"], "expected": 3},
+    {"args": ["kayak", "yak"], "expected": 2},
+    {"args": ["ceeaedceabeebabaaebeedcdeeccaadaaaacdebddadeebbcbbcacaebebbdaddbbdbebbdcbdacaddabebbabceaaddcdcebdbdbbcecdbbbaccbadecadbcbedaaebaccacbceaacbcabadeecedceeaceaeaabcaadcecababcbdbebecaeccdeaabcecdeadededebeadeddcbabaabcdbbeaccdeccddbccbaaeceadcbaddeeaaccaddacaedeceadecececbedababedcdecbdabaddeadcecbececbbbbddbddbdaccbbbadbcedeedebccdebaccaebebecccdaaaacadedbcacabeaebbdebaebdeacaeedccdecebcbeaaadbccceadbacedeaebdbabacdeccaebbbbbbbbeeaecdbcaebeeceadadbcadccdddebacdddceedcecddaaeadccbbaeeddbeaddcdaaeb", "bbccaebcbddcbddcdcacadaebaedbaaaeaeedaddccaddedaaeaeaaabedaacbdadebdbaabdeadacbeadabbebabadbbbbdaedcbebbdeaaeeeabaeeeabedabdcedebbacbaaadacbedbbacedaebbdcdbeddbbbceeedbeedccbdebcbbecacdcccddabdadeebebeaddbdbeedadbcbabdabcdebeeaaddcecbcbdcadedaeddebcababeaadcdedbbddaccbdaeecdbadbebbabbcaadaaceeabbbeababddecaaeebdcdaebdbcadbbabbddcaddeaebbedabadddeeecdececbdedbbebdbaaeaeeadbbdaceceadecbdbebdaaeedbadcebbeeceedaaaabebeeecbbbdcadaaccdeaaaedcceeddcdcebebebacdeedccabdbebadebcecddccbddbbeeebddeabccebecd"], "expected": 300},
+    {"args": ["yzzyyzyyxxxxxzxxzxzyyxzyzxzzyyzyzyyyyyyzzxyzyxxzzyyyyxzyzyyyyzxzxyyxyxxxzxyyyxyzyxyyxzzzzyxyyxxxyzzyzxzzxzxyyxzyxyxzxzyxxyzzyzzyyyyzzyyzyyzyxxzzxxyzyyzxzzxzxyzyxzxxzxxxzxxyyzzyxxyzyzzyyzxyxxzyyyyxyzyyxxxyzxzxxxyzxxxzxyyzxzyyxxzzxzyzzzzyyxzzyxxzxxzzxzzzyxxxxzxzzxzyyxxxyyyxzxxzzxyzyzxyzyyxzyyzzxyxyxyzxxyyyzzxxzzzxyzyxzxxxzxxzzxzxzyyzzxzyzyxzzxzyzyyzzxxyzyzzyyzzyyzxyzzxzyxzzzzyyyzzxyyyxzxzxzxyxyzzyyxyyxyxxzyyxyyyyzxzzzyxzzyxyxyyzyyzzxzxyyzxxzxxzzzyy", "yyyzxzxxyzxzyxxzyzyxxyxxyxzxyzyxyxxxzyxxxzyxyzyxzxxyxxzyzzyxzzxyzzxzxzzyxyyzzyyxzyxyzzzyzxzxxxzzxzxzzzyyxxyxxxzzzxzzyxyzzyyxzxxzzyzzzzyyzyxxyzxxxyzyzxxxyxzzxxzyxzxzxyzxzyxyyyyzyxyyzxzzzyyyyxzxzxxzzyzyyxxyxyxzzxyyxzxxzyxzxzxzyxyzxzxzzxzyyyyzxxyzyxzxzzzxxyxzyzyzyzyyyzyzxxzyyxyzxyzyxyxxyyzyyyyzzyxzyxzy"], "expected": 206}
+  ]
+}

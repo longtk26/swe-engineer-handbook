@@ -1,0 +1,17 @@
+{
+  "function": "longest_common_subsequence",
+  "compare": "exact",
+  "signature": {"py": "def longest_common_subsequence(text1: str, text2: str) -> int", "ts": "function longestCommonSubsequence(text1: string, text2: string): number"},
+  "cases": [
+    {"args": ["stone", "longest"], "expected": 3},
+    {"args": ["river", "river"], "expected": 5},
+    {"args": ["cat", "dog"], "expected": 0},
+    {"args": ["a", "a"], "expected": 1},
+    {"args": ["a", "b"], "expected": 0},
+    {"args": ["aaaa", "aa"], "expected": 2},
+    {"args": ["abcabcab", "cbacba"], "expected": 4},
+    {"args": ["zyxwv", "vwxyz"], "expected": 1},
+    {"args": ["gatgtattgggtattcgctcataatgatgtattcagatacccaaaattccgtgaggaacatcattacctgagtacatagacagtcaaactcgagagcggtccgaaatagactatcatgcgttatatgtagttccagaacaccaggatttacgcgaaagatttgtaatggggttatagagctcgaactgtcccaagtggcatcacgggagcgttggagtttagaagagttttcaattctaataataagaggtcacctaaacatccaatttttctgcgtgtgctttcccgaagttggatgttgatggtcacgattatcggatattaactctaagcctgcatcagtcagtgcacgacgtcgttcggtaacctgctccccggcggtggggggccggttctttgccctttgtcctatgaacatacagtactaactgcgcagtggccaccgatctgaaggtctcagctatctatcgagcgccgaaagtaatcaactaggagcccgggttactccggacccggcaaactgaatgtgatggttgttatgccattataaacacctgcaacgctgtaccacccgggtttccgttcgcgcgcgatatatat", "acttcctgaattaccctgcgctcacgcgatgataggtataagtcatctcaattaaatatggctaccatatattccccagtgaggcctggcaggactacgaaatactgacactgcgcatgggggcattagggaatgctcctctcgtatgtgcgatatcccgcacatcccaggaggtacgtgacacacgtcgaggtcggaccactacctctatactctgagacgcactcatcggtgtagccaatgtaagccaccgactaggggctagagaattgtcgtagccagttctgggtcttgaaacgaatccattaacggcacgtaaaaaagcacaatggttagagcaacaggcaccgcaaggtcactattctttattgcaattctggacctagaaatcctattgctcgtggtgggtgccggcgtgggtacttcggtacagcacgacagacccaccggcaactacatttcatctatttatcaggattgggaacggccctcgtaccgcacttgctactcactcatttgaggagtgtgctcgtacgagggtgagaacattaagagcgtccctagtagacaagtggttcttacttaagtgccgtttctctt"], "expected": 383},
+    {"args": ["fyccgsazinrzlvepdbsaillybtyctbhbdmocnwrvzebktrhwyethqgnjlujqnjogtcigrvmkpbxcgzeoacsplghaqqapjrbvcnldxwmqhpkavecjpqnrzokqxbgnypdlhmvswfrpcennisaelzeuahrwxumowiuryqfxgslxpziaxzjtaojmicssyxfsltaxnhmrdrsvrizeikksuzozwwtpxhhnyoesamlaaxqalyntrzepxsoslbdmrnbcoqizxsiattslroqvlutqemzamwlwqudqiretqzmcaaltwxtreegoakrmermrmfveejgxwfhasxvladruljmlgtadspnolikuomwkmcvozcuzmxquxcibmkiusnogtlfjxudtfyxgvngfojkcswrkmvoweddrekittyxiytgbjdbkczyeqxtlodnjqovlufbxxxflsqppfrhzbirqvatwqcsegahnpokpbfxaizjqyvfgvbbaxbozfhsmxfhqydjyxpmzyzylzbmpjvnntgxycrwhjzhiqmgfqeljmyjekfejhurlykdpnyyvkitmtkmrzdepcwmcbbvkzvzfcgxlyzbsscwnlgyubfjcnwglvzimqozboblngjclcfyuavmslhboaxakbbjhkfjzdxgusnjrioeolswdcckgcqvnwkknnarryjgokjizmrbiovgo", "ugwlyrwvqlrxfnfxctwdphfsupraquttnawbryktejbayfwlybdwuguyplendbrcyvhqhkpsevihzzznlxruuqvkqyphtjocgbjlsvluimnyvdctroativmwegvzwrhiovgopvjabyxvsqmxinjyhhnktaghwhdkzbhvixrtiqklayqmoisbidvlutuvurypmqgsgaxymfelzqzzbpeiuuxjmzfenzatnzpybjolpwtpcdypiamvurnavmlaopetjojibrpzqmihwzfcnfgrmvygatgbjyorybdhqfoxpwtbsikcwvelfkdwxhtvvseojtdjpdubfpcxqcnbeqziqcxptdakfgjfufnipaqidfsfjazcoyioyccybdzlecbhlqtvqqfkxfbssaxnvwotskchzezabzxvarubjwfsauimragtbnrflmrwwqgxvffbfbfaivdgihthneazbkqxvulxxkjnlwwmzmbtsabztbxxtftliwre"], "expected": 183}
+  ]
+}

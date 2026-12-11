@@ -475,6 +475,9 @@ console.log(bestProduct([2, -3, -2, 4, 0, -1])); // 48
 - [Greedy algorithms](../16-greedy/greedy-algorithms.md): why "biggest coin first" fails where the knapsack DP works.
 - [Kadane's algorithm](../16-greedy/kadanes-algorithm.md): the best subarray sum, the "best ending here" idea kept in one variable.
 - [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): shifts, masks and BigInt behind the bitset subset sum.
+- [Grid and two-sequence DP](../15-2d-dynamic-programming/grid-and-two-sequence-dp.md): the same recipe with two indices, over a grid or two strings.
+- [Knapsack problems](../15-2d-dynamic-programming/knapsack-problems.md): the full items-by-capacity table behind the one-array knapsacks, and counting ways.
+- [Interval and state-machine DP](../15-2d-dynamic-programming/interval-and-state-machine-dp.md): tables over ranges, and an extra index for a state such as holding a share.
 
 ## References
 
