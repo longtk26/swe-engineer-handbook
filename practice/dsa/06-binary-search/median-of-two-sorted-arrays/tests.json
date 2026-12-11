@@ -1,0 +1,17 @@
+{
+  "function": "find_median_sorted_arrays",
+  "compare": "float",
+  "signature": {"py": "def find_median_sorted_arrays(nums1: list[int], nums2: list[int]) -> float", "ts": "function findMedianSortedArrays(nums1: number[], nums2: number[]): number"},
+  "cases": [
+    {"args": [[1, 4, 9, 15], [2, 6, 7, 12, 20]], "expected": 7.0},
+    {"args": [[3, 8], [5, 10]], "expected": 6.5},
+    {"args": [[], [4]], "expected": 4.0},
+    {"args": [[2, 9], []], "expected": 5.5},
+    {"args": [[1, 2, 3], [10, 11, 12]], "expected": 6.5},
+    {"args": [[5, 5, 5], [5, 5]], "expected": 5.0},
+    {"args": [[-9, -1], [-4]], "expected": -4.0},
+    {"args": [[100], [1, 2, 3, 4]], "expected": 3.0},
+    {"args": [{"$range": [0, 2000, 2]}, {"$range": [1, 2000, 2]}], "expected": 999.5},
+    {"args": [{"$range": [-1000000, -999000]}, {"$range": [0, 999]}], "expected": -999001.0}
+  ]
+}

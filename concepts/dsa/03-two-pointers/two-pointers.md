@@ -170,6 +170,7 @@ The three pairs are −1 with each of 1, 1 and 2. In TypeScript, `sort()` and `t
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): why an O(n) scan after an O(n log n) sort is O(n log n) in total.
 - [Sliding window](../04-sliding-window/sliding-window.md): two same-direction pointers that bound a range, grown on the right and shrunk on the left.
 - [Monotonic stack](../05-stack/monotonic-stack.md): another way to solve Trapping Rain Water, filling water layer by layer.
+- [Binary search](../06-binary-search/binary-search.md): the other main way to use sorted order, finding one value in O(log n).
 
 ## References
 

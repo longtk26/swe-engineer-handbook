@@ -1,0 +1,16 @@
+{
+  "function": "min_eating_speed",
+  "signature": {"py": "def min_eating_speed(piles: list[int], h: int) -> int", "ts": "function minEatingSpeed(piles: number[], h: number): number"},
+  "cases": [
+    {"args": [[5, 9, 2], 6], "expected": 3},
+    {"args": [[12, 7, 30, 4], 4], "expected": 30},
+    {"args": [[12, 7, 30, 4], 100], "expected": 1},
+    {"args": [[1], 1], "expected": 1},
+    {"args": [[1000000000], 2], "expected": 500000000},
+    {"args": [[1000000000, 1000000000], 3], "expected": 1000000000},
+    {"args": [[3, 6, 7, 11], 8], "expected": 4},
+    {"args": [[9, 9, 9], 7], "expected": 5},
+    {"args": [{"$repeat": [1000000000, 10000]}, 10000], "expected": 1000000000},
+    {"args": [{"$range": [1, 10001]}, 20000], "expected": 3334}
+  ]
+}

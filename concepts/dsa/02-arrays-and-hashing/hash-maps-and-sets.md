@@ -132,6 +132,7 @@ console.log(countPairs([1, 5, 3, 3, 1], 4)); // 4: (1,3) four ways
 - [Consistent hashing](../../system-design/02-building-blocks/consistent-hashing.md): hashing keys to servers across a cluster that changes.
 - [Web crawler](../../system-design/03-case-studies/web-crawler.md): "seen" sets and Bloom filters at web scale.
 - [Sliding window](../04-sliding-window/sliding-window.md): counts and last-seen positions kept for a moving window.
+- [Binary search](../06-binary-search/binary-search.md): O(log n) lookup in sorted data, for when order, ranges or "closest" matter.
 
 ## References
 

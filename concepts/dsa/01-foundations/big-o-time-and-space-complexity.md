@@ -154,6 +154,8 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Sliding window](../04-sliding-window/sliding-window.md): a loop inside a loop that is still O(n), because the inner pointer never moves back.
 - [Monotonic deque](../04-sliding-window/monotonic-deque.md): amortised O(1) per item, even though one step can pop many.
 - [Monotonic stack](../05-stack/monotonic-stack.md): a while loop inside a for loop that is still O(n), by amortised counting.
+- [Binary search](../06-binary-search/binary-search.md): the standard O(log n) algorithm, halving a sorted range each step.
+- [Binary search on the answer](../06-binary-search/binary-search-on-the-answer.md): O(log R) checks over a huge range of possible answers.
 
 ## References
 

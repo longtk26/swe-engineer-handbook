@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 14 draft · 0 needs-rewrite · 31 not-started (45 pages)
+**Progress:** 0 approved · 16 draft · 0 needs-rewrite · 29 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -85,8 +85,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Binary search | Algorithm | Loop invariants, lower and upper bound, rotated arrays, 2D matrices | ⬜ not-started |
-| Binary search on the answer | Pattern | Monotonic condition, minimum feasible value, partitions | ⬜ not-started |
+| [Binary search](06-binary-search/binary-search.md) | Algorithm | Loop invariants, lower and upper bound, rotated arrays, 2D matrices | 📝 draft |
+| [Binary search on the answer](06-binary-search/binary-search-on-the-answer.md) | Pattern | Monotonic condition, minimum feasible value, partitions | 📝 draft |
 
 ### 07 Linked List
 

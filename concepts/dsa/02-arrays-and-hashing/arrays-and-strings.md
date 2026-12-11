@@ -123,6 +123,7 @@ print("-".join(parts))  # ARRAY-AND-STRING
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): list and array operations in both languages.
 - [Two pointers](../03-two-pointers/two-pointers.md): two indexes into one array, changing it in place.
 - [Stacks](../05-stack/stacks.md): a dynamic array used only at its end, with O(1) push and pop.
+- [Binary search](../06-binary-search/binary-search.md): O(log n) search that relies on O(1) lookup by index in a sorted array.
 
 ## References
 

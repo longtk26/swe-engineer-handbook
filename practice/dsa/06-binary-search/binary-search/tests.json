@@ -1,0 +1,16 @@
+{
+  "function": "search",
+  "signature": {"py": "def search(nums: list[int], target: int) -> int", "ts": "function search(nums: number[], target: number): number"},
+  "cases": [
+    {"args": [[3, 7, 9, 14, 18, 25, 31, 40, 47, 52], 31], "expected": 6},
+    {"args": [[-8, -2, 4, 10], 5], "expected": -1},
+    {"args": [[6], 6], "expected": 0},
+    {"args": [[6], 2], "expected": -1},
+    {"args": [[1, 4, 9], 1], "expected": 0},
+    {"args": [[1, 4, 9], 9], "expected": 2},
+    {"args": [[-20, -11, -3], -25], "expected": -1},
+    {"args": [[2, 5], 8], "expected": -1},
+    {"args": [{"$range": [-9999, 10000, 2]}, 9999], "expected": 9999},
+    {"args": [{"$range": [-9999, 10000, 2]}, 0], "expected": -1}
+  ]
+}

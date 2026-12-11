@@ -152,6 +152,8 @@ console.log([...counts].sort((a, b) => b[1] - a[1]).slice(0, 2)); // [ [ 'go', 3
 - [Frequency counting and bucket sort](../02-arrays-and-hashing/frequency-counting-and-bucket-sort.md): `Counter` and `defaultdict` at work.
 - [Monotonic deque](../04-sliding-window/monotonic-deque.md): `collections.deque` at both ends, and the head-index array in TypeScript.
 - [Stacks](../05-stack/stacks.md): the list or array as a stack, and what popping an empty one does in each language.
+- [Binary search](../06-binary-search/binary-search.md): `bisect_left` and `bisect_right` in Python, and writing the loop in TypeScript.
+- [Binary search on the answer](../06-binary-search/binary-search-on-the-answer.md): `bisect` with `key` over a `range` of candidate answers.
 
 ## References
 

@@ -1,0 +1,16 @@
+{
+  "function": "find_min",
+  "signature": {"py": "def find_min(nums: list[int]) -> int", "ts": "function findMin(nums: number[]): number"},
+  "cases": [
+    {"args": [[22, 28, 35, 2, 6, 9, 13, 17]], "expected": 2},
+    {"args": [[40, 3, 8, 12, 19, 24, 27, 31]], "expected": 3},
+    {"args": [[1, 5, 8, 11]], "expected": 1},
+    {"args": [[7]], "expected": 7},
+    {"args": [[9, 4]], "expected": 4},
+    {"args": [[4, 9]], "expected": 4},
+    {"args": [[6, 10, 15, -3]], "expected": -3},
+    {"args": [[-1, -7, -5, -4]], "expected": -7},
+    {"args": [{"$concat": [{"$range": [2, 5000, 2]}, {"$range": [-4999, 1, 2]}]}], "expected": -4999},
+    {"args": [{"$concat": [{"$range": [-4998, 5000, 2]}, [-5000]]}], "expected": -5000}
+  ]
+}
