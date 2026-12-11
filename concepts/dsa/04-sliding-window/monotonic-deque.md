@@ -159,6 +159,8 @@ The answer is `[2, 3, 4]`. Here the window has no fixed size, so an index expire
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `collections.deque` in Python, and a queue with a head index in TypeScript.
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): amortised cost, when one step can be slow but the total stays O(n).
 - [Monotonic stack](../05-stack/monotonic-stack.md): the same keep-it-in-order idea with one open end, for next greater and next smaller.
+- [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): the heap alternative for window maximums, and lazy deletion.
+- [Top k and two heaps](../10-heap-priority-queue/top-k-and-two-heaps.md): top k and running medians, where a heap fits and a deque doesn't.
 
 ## References
 

@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 20 draft · 0 needs-rewrite · 25 not-started (45 pages)
+**Progress:** 0 approved · 22 draft · 0 needs-rewrite · 23 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -114,8 +114,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Heaps and priority queues | Data structure | Binary heap, push and pop, heapify, min-heap vs max-heap | ⬜ not-started |
-| Top k and two heaps | Pattern | Heap of size k, k-way merge, two heaps for a median | ⬜ not-started |
+| [Heaps and priority queues](10-heap-priority-queue/heaps-and-priority-queues.md) | Data structure | Binary heap, push and pop, heapify, min-heap vs max-heap | 📝 draft |
+| [Top k and two heaps](10-heap-priority-queue/top-k-and-two-heaps.md) | Pattern | Heap of size k, k-way merge, two heaps for a median | 📝 draft |
 
 ### 11 Backtracking
 

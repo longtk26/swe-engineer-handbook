@@ -158,6 +158,7 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Binary search on the answer](../06-binary-search/binary-search-on-the-answer.md): O(log R) checks over a huge range of possible answers.
 - [Linked lists](../07-linked-list/linked-lists.md): O(k) to reach the k-th node, O(1) to insert next to a node you hold.
 - [Fast and slow pointers](../07-linked-list/fast-and-slow-pointers.md): two O(n) phases with O(1) extra space.
+- [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): O(log n) operations from a tree of height log n, and why heapify is O(n).
 
 ## References
 

@@ -308,6 +308,7 @@ The dummy matters when `left` is 1: then `before` is the dummy, and the new head
 - [Recursion and the call stack](../01-foundations/recursion-and-the-call-stack.md): why recursive reversal uses O(n) stack space.
 - [Sorting algorithms](../01-foundations/sorting-algorithms.md): merge sort, whose merge step is the merge loop above.
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): why reaching the k-th node is O(k).
+- [Top k and two heaps](../10-heap-priority-queue/top-k-and-two-heaps.md): k-way merge with a heap, the way to merge k sorted lists in O(N log k).
 
 ## References
 

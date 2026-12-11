@@ -155,6 +155,7 @@ console.log([...counts].sort((a, b) => b[1] - a[1]).slice(0, 2)); // [ [ 'go', 3
 - [Binary search](../06-binary-search/binary-search.md): `bisect_left` and `bisect_right` in Python, and writing the loop in TypeScript.
 - [Binary search on the answer](../06-binary-search/binary-search-on-the-answer.md): `bisect` with `key` over a `range` of candidate answers.
 - [Combining a hash map and a linked list](../07-linked-list/combining-a-hash-map-and-a-linked-list.md): OrderedDict and an insertion-ordered Map as ready-made LRU caches.
+- [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): how heapq and a TypeScript heap class work inside, and what each operation costs.
 
 ## References
 

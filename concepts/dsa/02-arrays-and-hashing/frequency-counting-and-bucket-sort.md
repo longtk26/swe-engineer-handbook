@@ -133,6 +133,8 @@ print(group_by_letters(["tea", "eat", "tan", "nat", "bat"]))
 - [Sorting algorithms](../01-foundations/sorting-algorithms.md): counting sort, and why O(n log n) is the limit for comparison sorts.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `Counter`, `defaultdict`, `heapq` and their TypeScript equivalents.
 - [Sliding window](../04-sliding-window/sliding-window.md): letter counts updated as one letter enters and one leaves a window.
+- [Top k and two heaps](../10-heap-priority-queue/top-k-and-two-heaps.md): the heap of size k, the O(n log k) answer to top k.
+- [Heaps and priority queues](../10-heap-priority-queue/heaps-and-priority-queues.md): how the heap behind heapq.nlargest works.
 
 ## References
 

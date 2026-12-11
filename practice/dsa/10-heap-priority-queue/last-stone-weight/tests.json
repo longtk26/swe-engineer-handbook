@@ -1,0 +1,15 @@
+{
+  "function": "last_stone_weight",
+  "signature": {"py": "def last_stone_weight(stones: list[int]) -> int", "ts": "function lastStoneWeight(stones: number[]): number"},
+  "cases": [
+    {"args": [[4, 9, 3, 6]], "expected": 2},
+    {"args": [[5, 5]], "expected": 0},
+    {"args": [[7]], "expected": 7},
+    {"args": [[1, 1000]], "expected": 999},
+    {"args": [[1, 1, 1]], "expected": 1},
+    {"args": [[3, 3, 3, 3]], "expected": 0},
+    {"args": [[10, 4, 6, 2, 8]], "expected": 2},
+    {"args": [[1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000, 1000]], "expected": 0},
+    {"args": [[679, 210, 44, 754, 210, 941, 757, 222, 404, 952, 882, 911, 520, 734, 664, 450, 659, 965, 963, 811, 216, 271, 870, 654, 949, 769, 391, 174, 188, 407]], "expected": 1}
+  ]
+}

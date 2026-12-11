@@ -1,0 +1,16 @@
+{
+  "function": "least_interval",
+  "signature": {"py": "def least_interval(tasks: list[str], n: int) -> int", "ts": "function leastInterval(tasks: string[], n: number): number"},
+  "cases": [
+    {"args": [["X", "X", "X", "Y", "Y", "Z"], 2], "expected": 7},
+    {"args": [["P", "P", "Q", "Q", "R", "R"], 1], "expected": 6},
+    {"args": [["A", "A", "A"], 3], "expected": 9},
+    {"args": [["M"], 100], "expected": 1},
+    {"args": [["K", "K", "J", "K"], 0], "expected": 4},
+    {"args": [["A", "A", "B", "B"], 3], "expected": 6},
+    {"args": [["A", "A", "A", "B", "B", "B", "C", "C", "C", "D", "D"], 2], "expected": 11},
+    {"args": [{"$repeat": ["A", 10000]}, 100], "expected": 1009900},
+    {"args": [{"$concat": [{"$repeat": ["A", 384]}, {"$repeat": ["B", 384]}, {"$repeat": ["C", 384]}, {"$repeat": ["D", 384]}, {"$repeat": ["E", 384]}, {"$repeat": ["F", 384]}, {"$repeat": ["G", 384]}, {"$repeat": ["H", 384]}, {"$repeat": ["I", 384]}, {"$repeat": ["J", 384]}, {"$repeat": ["K", 384]}, {"$repeat": ["L", 384]}, {"$repeat": ["M", 384]}, {"$repeat": ["N", 384]}, {"$repeat": ["O", 384]}, {"$repeat": ["P", 384]}, {"$repeat": ["Q", 384]}, {"$repeat": ["R", 384]}, {"$repeat": ["S", 384]}, {"$repeat": ["T", 384]}, {"$repeat": ["U", 384]}, {"$repeat": ["V", 384]}, {"$repeat": ["W", 384]}, {"$repeat": ["X", 384]}, {"$repeat": ["Y", 384]}, {"$repeat": ["Z", 384]}]}, 50], "expected": 19559},
+    {"args": [{"$concat": [{"$repeat": ["A", 400]}, {"$repeat": ["B", 400]}, {"$repeat": ["C", 400]}, {"$repeat": ["D", 400]}, {"$repeat": ["E", 400]}, {"$repeat": ["F", 400]}, {"$repeat": ["G", 400]}, {"$repeat": ["H", 400]}, {"$repeat": ["I", 400]}, {"$repeat": ["J", 400]}, {"$repeat": ["K", 400]}, {"$repeat": ["L", 400]}, {"$repeat": ["M", 400]}, {"$repeat": ["N", 400]}, {"$repeat": ["O", 400]}, {"$repeat": ["P", 400]}, {"$repeat": ["Q", 400]}, {"$repeat": ["R", 400]}, {"$repeat": ["S", 400]}, {"$repeat": ["T", 400]}, {"$repeat": ["U", 400]}, {"$repeat": ["V", 400]}, {"$repeat": ["W", 400]}, {"$repeat": ["X", 400]}, {"$repeat": ["Y", 400]}]}, 3], "expected": 10000}
+  ]
+}
