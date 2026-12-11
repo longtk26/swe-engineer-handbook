@@ -1,0 +1,219 @@
+{
+  "id": "2026-12-11-system-design-rate-limiter",
+  "created": "2026-12-11T15:53:19",
+  "updated": "2026-12-11T15:55:48",
+  "state": "interviewing",
+  "error": "",
+  "plan": {
+    "brief": {
+      "components": [
+        "API Gateway (hosts the rate limiter on the request path, or delegates to a separate rate limit service once multiple gateways/teams share rules)",
+        "Local Rules Cache & Config Loader (in each gateway's memory, polling YAML rules from a config repository within seconds without deploys)",
+        "Sharded In-Memory Counter Store (Redis cluster of 4–8 nodes sharded by client key with consistent hashing, updated via atomic INCR+TTL or Lua scripts)",
+        "Stateless API Servers (~30 backend servers protected behind the gateway)",
+        "Metrics & Logging Pipeline (records rejections per rule, check latency, and Redis errors/timeouts; supports shadow-mode rule rollouts)"
+      ],
+      "curveballs": [
+        "Hot key / whale client: One very busy API key sends a huge burst of traffic, overwhelming the single Redis shard that owns its key. Look for recognizing that consistent hashing maps one key to one shard, and proposing a local token allowance for that client or splitting its key across shards.",
+        "Ten times the traffic and multi-region expansion: Peak load grows to 1,000,000 req/s across two regions. Look for per-region Redis clusters with limits split by traffic share (avoiding 100 ms+ cross-region round trips), local token allowances on gateways for soft API limits to cut Redis QPS, adding shards, and moving to a dedicated rate limit service shared across gateways."
+      ],
+      "deep_dives": [
+        {
+          "area": "Shared counters, race conditions, and sharding",
+          "good": "Explains why local per-server counters fail with 30 stateless servers (a client can send up to 30× the limit) and why sticky routing creates uneven load and breaks on node changes. Spots the read-then-write race condition where two gateways both read 99 and allow extra requests. Chooses a shared Redis cluster sharded by client key via consistent hashing (4–8 nodes for throughput and failover) with one atomic operation per check (INCR with expiry or a Lua script). Notes local token allowances (batching tokens per server) as the trade-off for 10× traffic on soft API limits while keeping exact atomic checks for login."
+        },
+        {
+          "area": "Rate-limiting algorithms and placement",
+          "good": "Weighs placement options (app middleware library, API gateway, separate rate limit service) and places the check in the gateway so rejected requests never hit API servers, noting a dedicated service makes sense once multiple gateways or teams share rules. Compares algorithms on memory and bursts: token bucket (two numbers, allows short bursts), leaky bucket (queue smoothing for slow downstreams), fixed window counter (one counter, 2× boundary burst), sliding window log (exact timestamps, high memory), and sliding window counter (two counters, accurate approximation). Picks token bucket for the general API and sliding window counter (or log for very small strict caps) for login."
+        },
+        {
+          "area": "Failure handling, multi-region operation, and safe rollouts",
+          "good": "Sets short timeouts (tens of ms) and a circuit breaker on Redis checks so a degraded counter store cannot take down the API. Distinguishes failure modes: fail open for the general API (with a coarse in-memory fallback per gateway to blunt floods) and fail closed for login and expensive endpoints. Avoids cross-region Redis calls (>100 ms) by keeping a counter store per region with limits split by traffic share (or noting async replication's eventual consistency), observing that login IPs mostly hit one region. Recommends shadow-mode rollouts for new rules and monitoring rejections per rule, check latency, and Redis errors/timeouts."
+        }
+      ],
+      "estimates": [
+        "Peak counter operations: 100,000 req/s × 2 rules/req = 200,000 ops/s. Since one Redis node handles ~100,000 simple ops/s, one node is insufficient; shard across 4–8 Redis nodes for growth headroom and losing a node.",
+        "Counter memory footprint: 2 million active clients × 2 rules × 2 counters (current and previous window) × 100 bytes ≈ 800 MB. Fits easily in RAM, so sharding is driven by throughput rather than memory size.",
+        "Why not store a full request log: Keeping up to 1,000 timestamps per client (e.g., for an hourly limit) across 2 million clients takes gigabytes instead of ~800 MB, so exact logs only make sense for small, strict limits."
+      ],
+      "flows": [
+        "Allowed request: Client hits the API gateway -> gateway extracts client identity (API key for authenticated routes, IP for anonymous routes like login) and matches rules from its local cache -> gateway executes one atomic check-and-update per rule on the owning Redis shard -> under the limit, gateway forwards the request to an API server and returns rate-limit headers in the response.",
+        "Rejected request: Gateway matches rules in its local cache -> atomic Redis check reports over-limit -> gateway immediately replies HTTP 429 Too Many Requests with Retry-After, X-RateLimit-Limit, and X-RateLimit-Remaining without calling the API servers, and increments rejection metrics/logs.",
+        "Rule update & rollout: Engineers commit updated rule definitions (initially in shadow mode to count/log hypothetical rejections) to the config repository -> a background loader in each gateway picks up the changes within seconds and refreshes the local rules cache with no deploy needed."
+      ],
+      "non_functional": [
+        "Latency: The rate-limit check must add at most a couple of milliseconds to each request.",
+        "Availability: High availability—a failing or slow rate limiter must not take the public API down with it (fail open for general API with coarse local fallback; fail closed for login/expensive endpoints).",
+        "Accuracy / Consistency: Hard accuracy for login limits (never exceed 5/min); soft accuracy for general API limits (a few percent overshoot briefly is acceptable).",
+        "Memory & Durability: Low memory footprint (compact counters with short TTLs, not copies of every request); counters are ephemeral in-memory state where briefly resetting counts on shard failover is acceptable."
+      ],
+      "numbers": [
+        {
+          "name": "Total users",
+          "value": "10 million"
+        },
+        {
+          "name": "Peak request rate",
+          "value": "100,000 requests/second"
+        },
+        {
+          "name": "API servers",
+          "value": "About 30 stateless API servers"
+        },
+        {
+          "name": "Rules checked per request",
+          "value": "2 on average (e.g., per API key and per endpoint)"
+        },
+        {
+          "name": "Active clients in any 1-minute window",
+          "value": "2 million"
+        },
+        {
+          "name": "Memory per counter key (including name and expiry)",
+          "value": "~100 bytes (rule of thumb)"
+        },
+        {
+          "name": "Throughput per Redis node",
+          "value": "~100,000 simple operations/second (rule of thumb)"
+        }
+      ],
+      "pages": [
+        "concepts/system-design/02-building-blocks/rate-limiter.md",
+        "concepts/backend/18-building-for-scale/throttling-and-rate-limiting.md",
+        "concepts/system-design/02-building-blocks/consistent-hashing.md",
+        "concepts/backend/18-building-for-scale/circuit-breakers.md",
+        "concepts/backend/18-building-for-scale/observability.md",
+        "concepts/backend/04-caching/caching-basics.md",
+        "concepts/system-design/02-building-blocks/key-value-store.md",
+        "concepts/system-design/01-foundations/back-of-the-envelope-estimation.md",
+        "concepts/system-design/01-foundations/a-framework-for-system-design-interviews.md"
+      ],
+      "prompt": "Let's design a rate limiter to protect our public API. How would you approach it?",
+      "reference_design": "The rate limiter runs inside the API gateway in front of about 30 stateless API servers so rejected traffic is blocked at the edge before reaching application capacity. Rate-limit rules live in a configuration repository and are loaded into each gateway's local memory within seconds, keeping rule lookups off the network path and enabling updates without deploys. Counters are stored in a Redis cluster of 4 to 8 nodes sharded by client key using consistent hashing, because 100,000 peak requests per second checking two rules each require 200,000 counter operations per second—more than one Redis node can handle even though total counter memory is only about 800 MB. On each request, the gateway identifies the client by API key or IP address, matches rules from its local cache, and sends one atomic operation (INCR with expiry or a Lua script) per rule to the owning Redis shard. Atomic updates prevent the read-then-write race condition that would otherwise let concurrent requests across gateways slip past the limit. Requests under the limit are forwarded to the API servers with rate-limit headers attached, while over-limit requests immediately receive 429 Too Many Requests with Retry-After, X-RateLimit-Limit, and X-RateLimit-Remaining and emit a rejection metric. A token bucket is used for the general API because it needs only two numbers per key and allows legitimate short bursts, whereas a sliding window counter enforces strict login limits accurately without the gigabyte memory cost of storing every timestamp. To keep Redis issues from cascading into an API outage, the gateway enforces short timeouts and a circuit breaker, failing open with a coarse local in-memory fallback for the general API and failing closed for login and expensive endpoints. Across multiple regions, each region operates its own Redis cluster with limits split by traffic share to avoid 100 ms+ cross-region hops on the request path. New rules are tested in shadow mode before enforcement, monitoring tracks rejections, latency, and Redis errors, and at ten times the traffic (or for hot keys) gateways add local token allowances and can move to a dedicated rate limit service.",
+      "rubric": {
+        "communication": "Drives the conversation through requirements, design, and trade-offs without waiting to be prompted at every step, thinks out loud when weighing options (such as local vs. shared counters or fail-open vs. fail-closed), and adapts cleanly to hints or curveballs.",
+        "deep_dive": "Identifies the shared-counter race condition and solves it with atomic Redis operations (INCR/Lua), justifies algorithm choices for both bursty API traffic and strict login limits, designs timeouts/circuit breakers with endpoint-appropriate fail-open/fail-closed rules, and handles multi-region or hot-key constraints thoughtfully.",
+        "estimation": "Computes 200k counter ops/s from 100k peak RPS × 2 rules and concludes Redis must be sharded (4–8 nodes) for throughput, estimates ~800 MB counter RAM (showing memory is not the bottleneck), and explains why full timestamp logs do not scale for large limits.",
+        "high_level_design": "Places the rate limiter in the API gateway with a local rules cache refreshed from a config repo and a sharded Redis counter store, and clearly walks through allowed requests, 429 rejections with headers, and dynamic rule reloads.",
+        "scoping": "Clarifies server-side enforcement, limiting keys (API key, user ID, IP per endpoint), 429 response and retry headers, and hard vs. soft accuracy requirements while explicitly scoping out edge DDoS mitigation and monthly billing quotas.",
+        "time_management": "Spends roughly 5 minutes on scoping and estimation, 10 minutes on the high-level architecture, 25 minutes on core deep dives (shared counters/races, algorithms, failure modes/multi-region), and 5 minutes wrapping up operational risks like hot keys, shadow mode, and monitoring."
+      },
+      "scope_in": [
+        "Server-side rate limiting protecting the public API (gateway or separate service is the candidate's choice).",
+        "Flexible rules keyed by API key, user ID, or IP address per endpoint (e.g., 100 writes/min per API key on POST /orders; 5 attempts/min per IP on POST /login).",
+        "HTTP 429 Too Many Requests response when limited, with Retry-After, X-RateLimit-Limit, and X-RateLimit-Remaining headers.",
+        "Mixed accuracy: hard limits for login (never exceed 5/min) and soft limits for general API endpoints (short burst slightly over the limit is fine).",
+        "Dynamic rule updates from configuration without redeploying the API or gateway."
+      ],
+      "scope_out": [
+        "Network-level DDoS / flood protection (handled upstream by the CDN or edge firewall).",
+        "Monthly billing quotas and usage metering (counted asynchronously from logs, not per request).",
+        "Client-side rate-limiting or retry SDKs."
+      ],
+      "title": "Rate limiter"
+    },
+    "phases": [
+      {
+        "id": "scope",
+        "label": "Understand and scope",
+        "minutes": 8
+      },
+      {
+        "id": "high_level",
+        "label": "High-level design",
+        "minutes": 12
+      },
+      {
+        "id": "deep_dive",
+        "label": "Deep dive",
+        "minutes": 20
+      },
+      {
+        "id": "wrap_up",
+        "label": "Wrap-up",
+        "minutes": 5
+      }
+    ],
+    "page": "concepts/system-design/02-building-blocks/rate-limiter.md"
+  },
+  "brain_session": "0c26aeb3-cc3e-4f70-8d9b-15a62a0bd222",
+  "q_index": 0,
+  "follow_ups": 0,
+  "turns": [
+    {
+      "role": "interviewer",
+      "text": "Hi, I'm Alex, and I'll be running your system design interview today. Let's design a rate limiter to protect our public API. How would you approach it?",
+      "at": 0,
+      "phase": "scope",
+      "event": "start"
+    }
+  ],
+  "assessments": {},
+  "feedback": null,
+  "mode": "design",
+  "title": "System design: Rate limiter",
+  "company_name": "",
+  "company": "",
+  "job_description": "",
+  "source_url": "",
+  "focus": [],
+  "num_questions": 8,
+  "max_follow_ups": 2,
+  "brain": "agy",
+  "model": "",
+  "voice": "af_heart",
+  "problem_source": "studied",
+  "problem": "",
+  "lang": "py",
+  "level": "mid",
+  "minutes": 45,
+  "hints": true,
+  "case": "rate-limiter",
+  "case_title": "Rate limiter",
+  "case_seed": "a rate limiter that protects an API",
+  "case_note": "the rate limiter case from the book",
+  "started_at": "2026-12-11T15:55:05",
+  "phase": "scope",
+  "phase_log": [
+    {
+      "phase": "scope",
+      "at": 0
+    }
+  ],
+  "notes": [],
+  "board": [
+    {
+      "id": "r5QK-lTT8I4rZXRh24EBK",
+      "type": "rectangle",
+      "x": 347.86328125,
+      "y": 166.41015625,
+      "width": 62.02734375,
+      "height": 125.671875,
+      "angle": 0,
+      "strokeColor": "#1e1e1e",
+      "backgroundColor": "transparent",
+      "fillStyle": "solid",
+      "strokeWidth": 2,
+      "strokeStyle": "solid",
+      "roughness": 1,
+      "opacity": 100,
+      "groupIds": [],
+      "frameId": null,
+      "roundness": {
+        "type": 3
+      },
+      "seed": 1584855345,
+      "version": 13,
+      "versionNonce": 905172913,
+      "isDeleted": false,
+      "boundElements": null,
+      "updated": 1796979331426,
+      "link": null,
+      "locked": false
+    }
+  ],
+  "scratch": "",
+  "board_sent": [],
+  "scratch_sent": "",
+  "opening": "Hi, I'm Alex, and I'll be running your system design interview today. Let's design a rate limiter to protect our public API. How would you approach it?"
+}
