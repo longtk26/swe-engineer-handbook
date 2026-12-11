@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 10 draft · 0 needs-rewrite · 35 not-started (45 pages)
+**Progress:** 0 approved · 12 draft · 0 needs-rewrite · 33 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -71,8 +71,8 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Sliding window | Pattern | Fixed-size window, variable-size window, counts inside the window | ⬜ not-started |
-| Monotonic deque | Pattern | Deque kept in order, window maximum and minimum | ⬜ not-started |
+| [Sliding window](04-sliding-window/sliding-window.md) | Pattern | Fixed-size window, variable-size window, counts inside the window | 📝 draft |
+| [Monotonic deque](04-sliding-window/monotonic-deque.md) | Pattern | Deque kept in order, window maximum and minimum | 📝 draft |
 
 ### 05 Stack
 

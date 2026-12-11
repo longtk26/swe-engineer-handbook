@@ -1,0 +1,15 @@
+{
+  "function": "max_profit",
+  "signature": {"py": "def max_profit(prices: list[int]) -> int", "ts": "function maxProfit(prices: number[]): number"},
+  "cases": [
+    {"args": [[4, 9, 2, 6, 1, 5]], "expected": 5},
+    {"args": [[8, 6, 5, 3]], "expected": 0},
+    {"args": [[7]], "expected": 0},
+    {"args": [[3, 3, 3]], "expected": 0},
+    {"args": [[2, 10]], "expected": 8},
+    {"args": [[5, 2, 9, 1, 6]], "expected": 7},
+    {"args": [[0, 10000]], "expected": 10000},
+    {"args": [{"$concat": [{"$range": [10000, 0, -1]}, {"$range": [0, 10001]}]}], "expected": 10000},
+    {"args": [{"$repeat": [5, 100000]}], "expected": 0}
+  ]
+}

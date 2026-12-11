@@ -134,6 +134,7 @@ The four subarrays are `[1, 2]`, `[3]`, `[2, 3, -2]` and `[3, -2, 2]`.
 - [Arrays and strings](arrays-and-strings.md): the arrays prefix sums are built over.
 - [Hash maps and sets](hash-maps-and-sets.md): the map of running sums for counting subarrays.
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): trading O(n) setup for O(1) questions.
+- [Sliding window](../04-sliding-window/sliding-window.md): the one-pass alternative for subarray sums when every number is positive.
 
 ## References
 

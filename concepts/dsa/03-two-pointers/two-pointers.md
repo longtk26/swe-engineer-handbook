@@ -168,6 +168,7 @@ The three pairs are −1 with each of 1, 1 and 2. In TypeScript, `sort()` and `t
 - [Hash maps and sets](../02-arrays-and-hashing/hash-maps-and-sets.md): the alternative when the input isn't sorted and the original indexes matter.
 - [Sorting algorithms](../01-foundations/sorting-algorithms.md): the O(n log n) step in "sort, then two pointers".
 - [Big-O: time and space complexity](../01-foundations/big-o-time-and-space-complexity.md): why an O(n) scan after an O(n log n) sort is O(n log n) in total.
+- [Sliding window](../04-sliding-window/sliding-window.md): two same-direction pointers that bound a range, grown on the right and shrunk on the left.
 
 ## References
 

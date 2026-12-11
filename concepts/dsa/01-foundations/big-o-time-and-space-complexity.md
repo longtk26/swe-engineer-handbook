@@ -151,6 +151,8 @@ The trade-off is typical: the faster solutions spend O(n) memory to save time. S
 - [Prefix sums and products](../02-arrays-and-hashing/prefix-sums-and-products.md): O(n) setup for O(1) range questions.
 - [Two pointers](../03-two-pointers/two-pointers.md): an O(n²) pair search turned into an O(n) scan.
 - [Back-of-the-envelope estimation](../../system-design/01-foundations/back-of-the-envelope-estimation.md): orders of magnitude for traffic and storage in system design.
+- [Sliding window](../04-sliding-window/sliding-window.md): a loop inside a loop that is still O(n), because the inner pointer never moves back.
+- [Monotonic deque](../04-sliding-window/monotonic-deque.md): amortised O(1) per item, even though one step can pop many.
 
 ## References
 

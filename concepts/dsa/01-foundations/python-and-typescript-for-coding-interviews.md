@@ -150,6 +150,7 @@ console.log([...counts].sort((a, b) => b[1] - a[1]).slice(0, 2)); // [ [ 'go', 3
 - [Arrays and strings](../02-arrays-and-hashing/arrays-and-strings.md): lists, arrays and strings in depth.
 - [Hash maps and sets](../02-arrays-and-hashing/hash-maps-and-sets.md): how `dict`, `set`, `Map` and `Set` work inside.
 - [Frequency counting and bucket sort](../02-arrays-and-hashing/frequency-counting-and-bucket-sort.md): `Counter` and `defaultdict` at work.
+- [Monotonic deque](../04-sliding-window/monotonic-deque.md): `collections.deque` at both ends, and the head-index array in TypeScript.
 
 ## References
 

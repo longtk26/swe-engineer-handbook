@@ -132,6 +132,7 @@ print(group_by_letters(["tea", "eat", "tan", "nat", "bat"]))
 - [Arrays and strings](arrays-and-strings.md): letters as array indexes.
 - [Sorting algorithms](../01-foundations/sorting-algorithms.md): counting sort, and why O(n log n) is the limit for comparison sorts.
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `Counter`, `defaultdict`, `heapq` and their TypeScript equivalents.
+- [Sliding window](../04-sliding-window/sliding-window.md): letter counts updated as one letter enters and one leaves a window.
 
 ## References
 
