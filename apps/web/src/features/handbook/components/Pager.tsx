@@ -12,7 +12,7 @@ type PagerProps = {
 export function Pager({ previous, next }: PagerProps) {
   if (!previous && !next) return null;
   return (
-    <nav aria-label="Previous and next page" className="mx-auto mt-16 grid w-full max-w-[66ch] gap-3 sm:grid-cols-2">
+    <nav aria-label="Previous and next page" className="reading-column mt-16 grid gap-3 sm:grid-cols-2">
       {previous ? <PagerLink label="Previous" page={previous} /> : <span aria-hidden />}
       {next ? <PagerLink label="Next" page={next} align="end" /> : <span aria-hidden />}
     </nav>

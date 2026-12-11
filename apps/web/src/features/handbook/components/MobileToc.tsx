@@ -14,7 +14,7 @@ export function MobileToc({ headings }: MobileTocProps) {
   if (headings.length < 3) return null;
 
   return (
-    <nav aria-label="On this page" className="mx-auto mb-6 max-w-[66ch] xl:hidden">
+    <nav aria-label="On this page" className="reading-column mb-6 xl:hidden">
       <details className="group rounded-lg border border-border bg-card">
         <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-2.5 text-label-md font-medium text-foreground touch-target [&::-webkit-details-marker]:hidden">
           <List className="size-4 text-muted-foreground" aria-hidden />

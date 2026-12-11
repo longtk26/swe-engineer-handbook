@@ -40,7 +40,7 @@ export function PageHeader({
   const hasQuickLinks = Boolean(quickLinks && quickLinks.length > 0);
 
   return (
-    <header className={cn("mx-auto mb-8 w-full", width === "wide" ? "max-w-[82ch]" : "max-w-[66ch]")}>
+    <header className={cn("mb-8", width === "wide" ? "mx-auto w-full max-w-[82ch]" : "reading-column")}>
       {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
       <h1 className="font-heading text-display-lg font-semibold text-balance">{title}</h1>
       {(hasMeta || hasQuickLinks) && (

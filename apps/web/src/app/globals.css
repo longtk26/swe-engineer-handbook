@@ -196,6 +196,17 @@
 }
 
 /* Touch targets (DESIGN.md Layout): navigation is at least 48px tall on touch screens. */
+/*
+ * The article's 66ch column for blocks outside the prose (header, mobile "On this page", pager, edit link).
+ * ch depends on font size, so it is measured at the body size the prose uses; children set their own sizes.
+ */
+@utility reading-column {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 66ch;
+  font-size: var(--text-body-lg);
+}
+
 @utility touch-target {
   @media (pointer: coarse) {
     min-height: 48px;
@@ -205,7 +216,7 @@
 /*
  * Article content rendered from Markdown (DESIGN.md Components: prose, tldr, blockquote,
  * code-block, figure, self-check, callout-note).
- * Centered 66ch prose column with breakout up to 82ch for wide tables, code, figures and cards.
+ * Centered 66ch column. Tables, code, figures and cards share its edges; wide ones scroll inside.
  */
 @layer components {
   .prose-handbook {
@@ -217,13 +228,6 @@
     & > * {
       grid-column: 2;
       min-width: 0;
-    }
-
-    & > :is(.table-wrap, .code-block, figure.diagram, .self-check-list, ul.related-list) {
-      grid-column: 1 / -1;
-      width: 100%;
-      max-width: 82ch;
-      justify-self: center;
     }
 
     & > * + * {

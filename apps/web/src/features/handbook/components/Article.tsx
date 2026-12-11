@@ -13,8 +13,8 @@ export function Article({ sourcePath, children }: ArticleProps) {
     <>
       <article className="prose-handbook">{children}</article>
       {editHref && (
-        <p className="mx-auto mt-12 w-full max-w-[66ch] text-label-md">
-          <a href={editHref} className="text-primary underline underline-offset-3">
+        <p className="reading-column mt-12">
+          <a href={editHref} className="text-label-md text-primary underline underline-offset-3">
             Edit on GitHub
           </a>
         </p>
