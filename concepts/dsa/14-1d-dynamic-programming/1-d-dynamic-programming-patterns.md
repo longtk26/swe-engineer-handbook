@@ -474,6 +474,7 @@ console.log(bestProduct([2, -3, -2, 4, 0, -1])); // 48
 - [Backtracking](../11-backtracking/backtracking.md): subsets and cutting a string into pieces when every answer is needed, not just a count.
 - [Greedy algorithms](../16-greedy/greedy-algorithms.md): why "biggest coin first" fails where the knapsack DP works.
 - [Kadane's algorithm](../16-greedy/kadanes-algorithm.md): the best subarray sum, the "best ending here" idea kept in one variable.
+- [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): shifts, masks and BigInt behind the bitset subset sum.
 
 ## References
 

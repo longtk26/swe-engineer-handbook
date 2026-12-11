@@ -230,6 +230,7 @@ console.log(closest([2, 9, 15, 30], 40)); // 30
 - [Binary search trees](../08-trees/binary-search-trees.md): the same halving idea kept in a structure that also allows fast inserts.
 - [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): the lower bound inside the O(n log n) longest increasing subsequence.
 - [Interval problems](../17-intervals/interval-problems.md): finding where a new interval goes in a sorted list of intervals.
+- [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): why >> turns a number into a signed 32-bit integer in JavaScript.
 
 ## References
 

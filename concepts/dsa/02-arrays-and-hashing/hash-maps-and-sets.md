@@ -142,6 +142,7 @@ console.log(countPairs([1, 5, 3, 3, 1], 4)); // 4: (1,3) four ways
 - [1-D dynamic programming patterns](../14-1d-dynamic-programming/1-d-dynamic-programming-patterns.md): a word set for O(1) piece checks when splitting a string.
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): the visited set, the distance map and the map from original node to copy.
 - [Graphs and how to store them](../12-graphs/graphs-and-how-to-store-them.md): a map from each node to its list of neighbours.
+- [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): XOR finds a lonely or missing value in O(1) space, where a set needs O(n).
 
 ## References
 

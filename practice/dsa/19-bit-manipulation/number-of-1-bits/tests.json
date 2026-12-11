@@ -1,0 +1,15 @@
+{
+  "function": "hamming_weight",
+  "signature": {"py": "def hamming_weight(n: int) -> int", "ts": "function hammingWeight(n: number): number"},
+  "cases": [
+    {"args": [13], "expected": 3},
+    {"args": [256], "expected": 1},
+    {"args": [0], "expected": 0},
+    {"args": [1], "expected": 1},
+    {"args": [2147483647], "expected": 31},
+    {"args": [2147483648], "expected": 1},
+    {"args": [4294967295], "expected": 32},
+    {"args": [2863311530], "expected": 16},
+    {"args": [4294967294], "expected": 31}
+  ]
+}

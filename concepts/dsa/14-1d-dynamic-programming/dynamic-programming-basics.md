@@ -293,6 +293,7 @@ console.log(Array.from({ length: 7 }, (_, k) => frogRoutes(k + 1)).join(" ")); /
 - [Python and TypeScript for coding interviews](../01-foundations/python-and-typescript-for-coding-interviews.md): `functools.cache` in Python and a `Map` as a memo in TypeScript.
 - [Backtracking](../11-backtracking/backtracking.md): trying every choice; when the same partial state comes back, a cache turns it into DP.
 - [Greedy algorithms](../16-greedy/greedy-algorithms.md): committing to one choice per step instead of trying them all, and how to tell when that is safe.
+- [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): counting the bits of 0..n with the recurrence bits[i] = bits[i >> 1] + (i & 1).
 
 ## References
 

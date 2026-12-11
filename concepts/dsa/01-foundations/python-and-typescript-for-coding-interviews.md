@@ -160,6 +160,7 @@ console.log([...counts].sort((a, b) => b[1] - a[1]).slice(0, 2)); // [ [ 'go', 3
 - [Dynamic programming basics](../14-1d-dynamic-programming/dynamic-programming-basics.md): `functools.cache` and a `Map` memo used for top-down DP.
 - [BFS and DFS on graphs and grids](../12-graphs/bfs-and-dfs-on-graphs-and-grids.md): deque and the head-index queue driving BFS.
 - [Interval problems](../17-intervals/interval-problems.md): sorting pairs by a key in Python and with a comparator in TypeScript.
+- [Bit manipulation](../19-bit-manipulation/bit-manipulation.md): Python's unbounded integers versus TypeScript's 32-bit bitwise operators and >>>.
 
 ## References
 
