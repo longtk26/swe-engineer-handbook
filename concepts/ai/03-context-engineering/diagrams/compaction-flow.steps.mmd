@@ -1,0 +1,28 @@
+flowchart TD
+  A[Tool output arrives] --> B[Cap the output]
+  B --> C[Append to history]
+  C --> D{Over high-water mark?}
+  D -- no --> M[Call model as is]
+  D -- yes --> E[Mask old tool results]
+  E --> F{Under low-water mark?}
+  F -- yes --> G[Send masked view]
+  F -- no --> H[Summarise older turns]
+  H --> I[Send system + summary + recent turns]
+  C -. every message .-> J[Full transcript on disk]
+
+  classDef step fill:#EEF4FF,stroke:#9DB8F2,color:#1F2937
+  classDef decision fill:#FFF6E0,stroke:#E8C36A,color:#1F2937
+  classDef data fill:#F3EEFF,stroke:#B9A6F0,color:#1F2937
+  classDef result fill:#E7F6EC,stroke:#8BCB9F,color:#1F2937
+  classDef rework fill:#FFF0E5,stroke:#F0B48A,color:#1F2937
+  class A,B,C step
+  class D,F decision
+  class E,H rework
+  class J data
+  class M,G,I result
+
+  %% step: A,B | Cap each tool output as it arrives
+  %% step: C,D,M | Append it; under the high-water mark, call the model
+  %% step: E,F,G | Over it: mask old results, stop if under low-water
+  %% step: H,I | Still too big: summarise older turns, send the short view
+  %% step: J | The full transcript stays on disk; only the view shrinks

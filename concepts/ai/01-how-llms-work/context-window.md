@@ -96,6 +96,12 @@ if count.input_tokens > INPUT_BUDGET:
 - [Training and inference](training-and-inference.md): why long inputs delay the first token.
 - [Common terminology](common-terminology.md): context engineering, RAG and agents, which all manage the context window.
 - [Transformers](transformers.md): the network design that reads the tokens and predicts the next one.
+- [Context compaction](../03-context-engineering/context-compaction.md): pruning stale tool outputs and summarising older turns to keep long sessions inside the window.
+- [Building an agent by hand](../10-ai-agents/building-an-agent-by-hand.md): how an agent loop manages growing context, tool outputs and compaction.
+- [Multi-agent systems](../10-ai-agents/multi-agent-systems.md): isolating noisy sub-tasks in separate context windows so the lead agent stays focused.
+- [What is MCP](../11-model-context-protocol/what-is-mcp.md): how connecting MCP servers adds tool schemas and tool outputs into the context window.
+- [Prompt injection](../12-ai-safety-and-ethics/prompt-injection.md): why sharing one context window between instructions and untrusted data creates prompt-injection risks.
+- [Cost and latency monitoring](../13-llm-observability/cost-and-latency-monitoring.md): measuring how growing multi-turn context drives TTFT, prompt-cache hit rates and quadratic input token costs.
 
 ## References
 

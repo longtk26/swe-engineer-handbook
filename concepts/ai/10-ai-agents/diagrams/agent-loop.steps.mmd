@@ -1,0 +1,32 @@
+---
+config:
+  layout: elk
+---
+flowchart LR
+  Assemble["Assemble request<br/>prefix + history"] --> Model["Call stateless<br/>model API"]
+  Model --> Stop{"Inspect<br/>stop_reason"}
+  Stop -- end_turn --> Done["Return final<br/>answer"]
+  Stop -- budget / loop cap --> Abort["Stop cleanly &<br/>report state"]
+  Stop -- tool_use --> Exec["Validate, approve<br/>& run tools"]
+  Exec --> Append["Cap output &<br/>append tool_result"]
+  Append -- next turn --> Assemble
+
+  classDef step fill:#EEF4FF,stroke:#9DB8F2,color:#1F2937
+  classDef model fill:#F3EEFF,stroke:#B9A6F0,color:#1F2937
+  classDef decision fill:#FFF6E0,stroke:#E8C36A,color:#1F2937
+  classDef result fill:#E7F6EC,stroke:#8BCB9F,color:#1F2937
+  classDef rework fill:#FFF0E5,stroke:#F0B48A,color:#1F2937
+  classDef ext fill:#F2F4F7,stroke:#B8C0CC,color:#1F2937
+  class Assemble,Append step
+  class Model model
+  class Stop decision
+  class Done result
+  class Abort rework
+  class Exec ext
+
+  %% step: Assemble | Build the request: static prefix plus append-only history
+  %% step: Model | Call the stateless model API and stream its reply
+  %% step: Stop | Branch on stop_reason, never on the model's prose
+  %% step: Exec | On tool_use: validate args, approve and run the tools
+  %% step: Append | Cap outputs, append tool_result by ID and loop back
+  %% step: Done,Abort | Exit on end_turn with the answer, or stop on a cap

@@ -104,6 +104,8 @@ Gemini has its own `countTokens` method. Don't use one provider's tokenizer to e
 - [Training and inference](training-and-inference.md): why output tokens are slower and pricier than input tokens.
 - [Common terminology](common-terminology.md): short definitions of related terms.
 - [Transformers](transformers.md): the network design that reads the tokens and predicts the next one.
+- [Context compaction](../03-context-engineering/context-compaction.md): managing token budgets in long-running sessions through pruning and summarisation.
+- [Cost and latency monitoring](../13-llm-observability/cost-and-latency-monitoring.md): tracking uncached, cached, output and reasoning token buckets to measure and control LLM spend.
 
 ## References
 

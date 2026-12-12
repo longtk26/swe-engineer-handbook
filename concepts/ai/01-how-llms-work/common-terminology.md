@@ -95,6 +95,8 @@ How the terms fit together in a typical "chat with your documents" feature:
 - [Context and the context window](context-window.md)
 - [Tokens](tokens.md)
 - [Transformers](transformers.md)
+- [Context compaction](../03-context-engineering/context-compaction.md): pruning and summarising long histories to stay within the context window.
+- [Building an agent by hand](../10-ai-agents/building-an-agent-by-hand.md): how the agent loop and harness work in code.
 
 ## References
 

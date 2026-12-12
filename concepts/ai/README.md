@@ -10,7 +10,7 @@ How to build products on top of AI models: how LLMs work, how to prompt them and
 
 The order follows the [AI Engineer roadmap](https://roadmap.sh/ai-engineer). Read the sections in order the first time; later, jump to any page.
 
-**Progress:** 9 approved · 0 draft · 0 needs-rewrite · 83 not-started (92 pages)
+**Progress:** 9 approved · 6 draft · 0 needs-rewrite · 77 not-started (92 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on another page. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -20,17 +20,17 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 |---|---|---|---|
 | 01 | [How LLMs Work](01-how-llms-work/) | 8 | Key terms, tokens, transformers, context, sampling, training, inference: the basics everything else builds on |
 | 02 | Prompt Engineering | 8 | Writing instructions a model follows well, and how apps talk to models |
-| 03 | Context Engineering | 12 | Choosing and managing everything the model sees, not only the prompt |
+| 03 | [Context Engineering](03-context-engineering/) | 12 | Choosing and managing everything the model sees, not only the prompt |
 | 04 | Types of Models | 6 | Pre-trained, closed, open and self-hosted models, and where to get them |
 | 05 | Choosing the Right Model | 5 | Comparing models and the APIs used to call them |
 | 06 | Embeddings | 2 | Turning text into numbers that capture meaning |
 | 07 | Embedding Models | 2 | The models that make embeddings, and how to pick one |
 | 08 | Vector Databases | 4 | Storing embeddings and finding the closest ones fast |
 | 09 | RAG | 7 | Answering from your own documents: chunk, retrieve, generate |
-| 10 | AI Agents | 6 | Models that use tools in a loop to finish a task |
-| 11 | Model Context Protocol (MCP) | 6 | The standard way to connect models to tools and data |
-| 12 | AI Safety and Ethics | 6 | Prompt injection, privacy, bias, moderation and safe defaults |
-| 13 | LLM Observability | 4 | Seeing what your AI app does in production |
+| 10 | [AI Agents](10-ai-agents/) | 6 | Models that use tools in a loop to finish a task |
+| 11 | [Model Context Protocol (MCP)](11-model-context-protocol/) | 6 | The standard way to connect models to tools and data |
+| 12 | [AI Safety and Ethics](12-ai-safety-and-ethics/) | 6 | Prompt injection, privacy, bias, moderation and safe defaults |
+| 13 | [LLM Observability](13-llm-observability/) | 4 | Seeing what your AI app does in production |
 | 14 | [LLM Evaluations](14-llm-evaluations/) | 5 | Measuring whether outputs are good |
 | 15 | Regression Testing | 1 | Making sure a change doesn't make things worse |
 | 16 | Multimodal AI | 7 | Images, video and audio, in and out |
@@ -76,7 +76,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Context evaluation | Fundamentals | | ⬜ not-started |
 | RAG and dynamic filters | Context Eng. Techniques | | ⬜ not-started |
 | Memory systems | Context Eng. Techniques | Memory Systems, State & Historical Context | ⬜ not-started |
-| Context compaction | Context Eng. Techniques | | ⬜ not-started |
+| [Context compaction](03-context-engineering/context-compaction.md) | Context Eng. Techniques | | 📝 draft |
 | Long-context processing | Context Eng. Techniques | | ⬜ not-started |
 | Multi-agent context: sharing and isolation | Context Eng. Techniques | Multi-agent Context Sharing, Context Isolation | ⬜ not-started |
 | Context failure modes | Context Eng. Techniques | | ⬜ not-started |
@@ -146,15 +146,15 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Agent use cases | AI Agents | Agents Usecases | ⬜ not-started |
 | ReAct | AI Agents | ReAct Prompting, ReAct (03) | ⬜ not-started |
 | Tools and function calling | AI Agents | | ↪ 02 Function calling |
-| Multi-agent systems | AI Agents | Multi-agents | ⬜ not-started |
-| Building an agent by hand | Building AI Agents | Manual Implementation | ⬜ not-started |
+| [Multi-agent systems](10-ai-agents/multi-agent-systems.md) | AI Agents | Multi-agents | 📝 draft |
+| [Building an agent by hand](10-ai-agents/building-an-agent-by-hand.md) | Building AI Agents | Manual Implementation | 📝 draft |
 | Agent SDKs compared | Building AI Agents | OpenAI AgentKit & Agent SDK, Claude Agent SDK, Vertex AI Agent Builder, Google ADK | ⬜ not-started |
 
 ### 11 Model Context Protocol (MCP)
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| What is MCP | Core Components | MCP Host, MCP Client, MCP Server | ⬜ not-started |
+| [What is MCP](11-model-context-protocol/what-is-mcp.md) | Core Components | MCP Host, MCP Client, MCP Server | 📝 draft |
 | MCP data and transport layers | Core Components | Data Layer, Transport Layer | ⬜ not-started |
 | MCP skills and apps | Core Components | Skills, Apps | ⬜ not-started |
 | Building an MCP server | Core Components | | ⬜ not-started |
@@ -165,7 +165,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| Prompt injection | Understanding AI Safety Issues | Prompt Injection Attacks | ⬜ not-started |
+| [Prompt injection](12-ai-safety-and-ethics/prompt-injection.md) | Understanding AI Safety Issues | Prompt Injection Attacks | 📝 draft |
 | Security and privacy | Understanding AI Safety Issues | Security and Privacy Concerns | ⬜ not-started |
 | Bias and fairness | Understanding AI Safety Issues | | ⬜ not-started |
 | Content moderation | Safety Best Practices | Content Moderation APIs | ⬜ not-started |
@@ -177,7 +177,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 | Concept | Group | Covers | Status |
 |---|---|---|---|
 | Tracing and logging | LLM Observability | | ⬜ not-started |
-| Cost and latency monitoring | LLM Observability | | ⬜ not-started |
+| [Cost and latency monitoring](13-llm-observability/cost-and-latency-monitoring.md) | LLM Observability | | 📝 draft |
 | Production monitoring | LLM Observability | | ⬜ not-started |
 | Observability tools compared | Observability Tools | LangSmith, Langfuse, Helicone, Arize AI | ⬜ not-started |
 

@@ -29,7 +29,7 @@ Grouped as on the roadmap.
 
 ## Before this section
 
-- 13 LLM Observability (not written yet): seeing what your AI app does in production.
+- [13 LLM Observability](../13-llm-observability/): seeing what your AI app does in production.
 
 ## After this section
 

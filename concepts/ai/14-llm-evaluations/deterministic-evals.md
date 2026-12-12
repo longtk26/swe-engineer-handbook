@@ -203,6 +203,11 @@ Graders for agents run at scale: thousands of tasks, several trials each, in par
 
 - [Training and inference](../01-how-llms-work/training-and-inference.md): reinforcement learning on checkable tasks uses a verifier's score as the reward.
 - [Fine-tuning](../01-how-llms-work/fine-tuning.md): reinforcement fine-tuning needs an automatic grader, and every fine-tune needs an evaluation set.
+- [Context compaction](../03-context-engineering/context-compaction.md): keeping long agent sessions within budget while preserving protocol invariants and task constraints that evals verify.
+- [Building an agent by hand](../10-ai-agents/building-an-agent-by-hand.md): the agent loop and harness whose runs and final state deterministic evals grade.
+- [Multi-agent systems](../10-ai-agents/multi-agent-systems.md): grading final merged outcomes, verifying parallel changes and enforcing budgets across coordinated agents.
+- [Prompt injection](../12-ai-safety-and-ethics/prompt-injection.md): measuring attack success rate and deterministic sandbox/policy boundaries against injected tool outputs and files.
+- [Cost and latency monitoring](../13-llm-observability/cost-and-latency-monitoring.md): combining pass rate with token spend and latency to measure cost per solved task.
 - Model-based evals (section 14, not written yet): grading with an LLM when no rule can decide.
 - Human evals (section 14, not written yet): people as the ground truth for the other graders.
 - Evaluation metrics (section 14, not written yet): accuracy, precision, recall and other ways to sum up scores.
