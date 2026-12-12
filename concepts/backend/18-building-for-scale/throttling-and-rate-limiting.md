@@ -302,6 +302,7 @@ Without `nodelay`, NGINX queues burst requests and releases them at a strict `10
 - Server-side caching: Redis and Memcached (section 04, not written yet): Redis data structures, atomic Lua scripts and memory management.
 - Web servers compared (section 05, not written yet): enforcing edge rate limits in NGINX, Caddy and other reverse proxies.
 - [Rate limiter](../../system-design/02-building-blocks/rate-limiter.md): the whole system around these algorithms, as a design interview answer.
+- [Cost and latency monitoring](../../ai/13-llm-observability/cost-and-latency-monitoring.md): applying token buckets, concurrency limits and jittered backoff to LLM provider RPM/TPM quotas and per-tenant spend caps.
 
 ## References
 

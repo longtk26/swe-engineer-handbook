@@ -318,7 +318,8 @@ Suppose an alert fires: *p99 latency on `POST /api/v1/orders` jumped from 150 ms
 - Graceful degradation and Backpressure and load shifting (this section, not written yet): resilience patterns whose triggers and health are driven by metrics and alerts.
 - Profiling database performance (section 09, not written yet): digging into slow queries once a trace points at the database.
 - Infrastructure monitoring, Log management and Observability tools compared (DevOps track, sections 13, 14 and 16, not written yet): comparing Prometheus, Grafana, Jaeger, Loki, Elastic Stack, Datadog and OpenTelemetry deployments.
-- LLM Observability (AI track, section 13, not written yet): tracing prompts, token cost and model latency in AI-powered services.
+- [Cost and latency monitoring](../../ai/13-llm-observability/cost-and-latency-monitoring.md): extending OTel metrics, traces and cardinality discipline to LLM streaming latency (TTFT, TPOT, ITL), token buckets, prompt caching and GPU saturation.
+- Tracing and logging and Production monitoring (AI track, section 13, not written yet): prompt/tool traces and ongoing quality monitoring in AI-powered services.
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): logs and metrics once there are many servers.
 
 ## References

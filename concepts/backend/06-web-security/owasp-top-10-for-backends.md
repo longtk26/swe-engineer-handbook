@@ -330,6 +330,7 @@ When designing an endpoint or reviewing a pull request:
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): structured logging, scrubbing secrets and PII, and alerting on anomalies.
 - [CI/CD basics](../../devops/11-ci-cd-tools/ci-cd-basics.md): hardening build and deploy pipelines with OIDC, pinned dependencies, protected environments and supply chain checks (A03).
 - [Throttling and rate limiting](../18-building-for-scale/throttling-and-rate-limiting.md): protecting login, OTP and expensive endpoints from brute force, credential stuffing and resource exhaustion.
+- [Prompt injection](../../ai/12-ai-safety-and-ethics/prompt-injection.md): how LLM prompt injection differs from SQL and OS command injection, and why agent harnesses enforce boundaries outside the model.
 - Hashing passwords (this section, not written yet): how Argon2id, scrypt and bcrypt work inside, salts and work factors.
 - HTTPS and TLS (this section, not written yet): encrypting traffic in transit and verifying server identity.
 - Server security (this section, not written yet): hardening hosts, secrets management, headers and least privilege at the OS and network layer.

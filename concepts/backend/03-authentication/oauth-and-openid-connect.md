@@ -361,7 +361,7 @@ The token's `sub` is the job's own client ID, not a user. In Go, `golang.org/x/o
 - SAML (not written yet): the older, XML-based way to do enterprise single sign-on.
 - [OWASP Top 10 for backends](../06-web-security/owasp-top-10-for-backends.md): broken access control, authentication failures, SSRF and other backend security risks.
 - HTTPS and TLS (section 06, not written yet): every OAuth call depends on it.
-- What is MCP (AI track, section 11, not written yet): tool servers that use this authorization model.
+- [What is MCP](../../ai/11-model-context-protocol/what-is-mcp.md): tool servers that use this authorization model.
 
 ## References
 
