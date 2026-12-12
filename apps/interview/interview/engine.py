@@ -3,12 +3,11 @@
 import threading
 from urllib.parse import urlparse
 
-from . import brains, handbook, prompts, sessions
-from .config import CLI_HOME, REPO, Settings
+from . import brains, handbook, pages, prompts, sessions
+from .config import CLI_HOME, Settings
 
 INTERVIEW_TIMEOUT = 240
 PLAN_TIMEOUT = 600
-DRAFT_TIMEOUT = 1800
 
 
 def _model(s: dict, settings: Settings) -> str:
@@ -167,16 +166,12 @@ def _draft_now(sid: str, i: int, settings: Settings) -> None:
     s = sessions.load(sid)
     gap = s["plan"]["gaps"][i]
     try:
-        reply = brains.ask(
+        result = pages.write(
             s["brain"],
             prompts.draft_page(gap, s.get("title", ""), s.get("company_name", "")),
-            cwd=REPO,
             model=_model(s, settings),
-            schema=prompts.DRAFT_SCHEMA,
-            tools="edit",
-            timeout=DRAFT_TIMEOUT,
         )
-        path = (reply.data or {}).get("path") or gap["path"]
+        path = result.path or gap["path"]
         if not handbook.exists(path):
             raise brains.BrainError(f"no page was written at {path}")
     except brains.BrainError as e:
@@ -186,7 +181,7 @@ def _draft_now(sid: str, i: int, settings: Settings) -> None:
     with sessions.update(sid) as s:
         g = s["plan"]["gaps"][i]
         old = g["path"]
-        g.update(status="drafted", path=path, summary=(reply.data or {}).get("summary", ""))
+        g.update(status="drafted", path=path, summary=result.summary, notes=result.notes)
         for q in s["plan"]["questions"]:  # questions on this topic now use the new page as their reference
             q["pages"] = [path if p == old else p for p in q.get("pages", [])]
 

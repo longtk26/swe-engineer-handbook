@@ -20,11 +20,12 @@ How the handbook works. Each feature has its own page, written in plain language
 
 ## Where we are
 
-Updated 2026-12-11. The plan the owner set on 2026-12-11 is complete: the interview work first (F09, then the F08 explain drill), then the missing DSA pages.
+Updated 2026-12-12. The plan the owner set on 2026-12-11 is complete: the interview work first (F09, then the F08 explain drill), then the missing DSA pages. On 2026-12-12 the owner set a new page style (F02, F04): problem before concept, short blocks, a diagram with an **In short:** summary on every page, and a step-by-step GIF for a process that's hard to follow in words. It lives in the `handbook-writing` skill for both Claude Code and agy. `make redraft` rewrites a page with either CLI, and `make diagrams` renders diagrams and GIFs.
 
 - **Done:** DSA track: all 19 sections drafted (45 pages to review) and all 150 problems with tests, checked against reference solutions in Python and TypeScript that stay out of the repository. The runner works on macOS and with Python 3.9. Interview app: coding interview, system design interview with the Excalidraw whiteboard (run `make interview-setup` once more to download it), and the explain drill. System Design track: all three sections drafted (15 pages to review), and every design case in the interview app takes its brief from its page.
 - **Not tried yet:** the coding, design and drill modes with a real voice through the mic, and a full 45-minute round. The drill was checked end to end with a stand-in interviewer only.
-- **Next:** review the drafts (60 pages across DSA and System Design), solve the problems, then the ideas below.
+- **Rewritten in the new style:** the six AI pages the Bosch interview drafted (context compaction, prompt injection, cost and latency monitoring by claude; building an agent by hand, multi-agent systems, what is MCP by agy), each about 1,600 words, down from about 3,500, with diagrams.
+- **Next:** review those six AI drafts and the older drafts (60 pages across DSA and System Design), solve the problems, then the ideas below. Pages from before 2026-12-12 keep "Why it matters" until they are next rewritten.
 
 ## How the features fit together
 

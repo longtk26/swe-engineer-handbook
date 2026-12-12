@@ -22,14 +22,17 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | `interviews/` | Saved interview sessions (plan, transcript, feedback), one folder each (F07) |
 | `Makefile` | `make run` starts everything in Docker (`compose.yaml`: Postgres, API :8090, website :3100, interviews :8765; `make stop`, `make logs`); `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3100) run the website for development; `make check`, `make test`; `make interview-setup` and `make interview` run interview practice on :8765 (off unless `INTERVIEW_ENABLED=true`); `make dsa p=<slug>` runs a DSA problem |
 | `render.yaml`, `apps/web/vercel.json`, `.github/workflows/ci.yml` | Deploy (API on Render, web on Vercel) and CI; steps in F06 "Deploy" |
-| `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json` |
+| `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json`, and the handbook's own `handbook-writing` (linked into `.claude/skills/`) |
+| `scripts/diagrams.py` | `make diagrams`: renders `diagrams/*.mmd` into `.drawio.svg`, with PNGs to check in `.diagram-check/` ([F04](docs/features/F04-diagrams.md)) |
+| `AGENTS.md` | A link to this file, so agy reads the same rules |
 
 ## Skills
 
-Claude Code doesn't load the skills in `.agents/skills/` on its own. Before starting work, read the `SKILL.md` of every skill the task touches:
+Claude Code doesn't load the skills in `.agents/skills/` on its own (only `handbook-writing`, linked into `.claude/skills/`). agy finds them there. Before starting work, read the `SKILL.md` of every skill the task touches:
 
 | Task | Skill |
 |---|---|
+| Writing or rewriting any handbook page | `handbook-writing`: problem first, short blocks, a diagram with an **In short:** summary |
 | Any diagram | `drawio` (and the Mermaid or XML reference it links to) |
 | A docs website or other Next.js code | `nextjs-skills` |
 | Go backend code or examples | `gin-skills` |
@@ -41,7 +44,9 @@ Claude Code doesn't load the skills in `.agents/skills/` on its own. Before star
 - **Follow the roadmap's structure, not its text.** The section order and concept list come from the track's roadmap.sh roadmap. The explanations are written new. Never copy roadmap.sh topic text or any other source; link to it under References instead. The owner's changes win over the roadmap: the AI track skips the roadmap's Introduction and adds a Transformers page to How LLMs Work; version control (Git, repository hosting) is left out of the handbook; the Backend track leaves out the roadmap's Frontend Basics, Backend Languages and AI in Development blocks, the general Relational Databases/SQL page and Migrations, and its Relational Databases section goes deep into how the main databases differ inside; CI/CD basics, containers, container orchestration and Kubernetes live in the DevOps track, and pages about orchestration stay tool-neutral, with Kubernetes on its own page. Database pages cover PostgreSQL, MySQL and Oracle only: the owner has no experience with MariaDB, SQL Server or SQLite, so pages don't mention them.
 - **DSA track.** The [NeetCode roadmap](https://neetcode.io/roadmap) sets the section order and the NeetCode 150 sets the problems; section 01 Foundations is the owner's addition. Code on DSA pages is in Python and TypeScript, Python first. Problems live in a table in each section README, never as pages; restate a problem in new words and link to LeetCode, never copy its statement, examples or editorial. Claude never writes the owner's solutions (`solution.py`, `solution.ts`) and never marks a problem solved; test cases are checked against a reference solution kept outside the repository. Details: [F08](docs/features/F08-dsa-and-coding-interviews.md).
 - **System Design track.** The book *System Design Interview* (Alex Xu, volume 1) sets the section order and which designs are covered; explanations, examples and diagrams are written new, never copied from its text, figures or tables, and each page cites its chapter under References. The PDF never enters git. Foundations pages use the concept template; building blocks and case studies use `templates/design.md`. A part the Backend track explains is linked, not explained again. Details: [F09](docs/features/F09-system-design-and-design-interviews.md).
-- **Fast to understand.** Every section of a page helps the reader understand the concept quickly. There is no "My experience" section.
+- **Problem before concept.** A page opens with `## The problem`: a concrete situation where the obvious approach breaks, ending with the question the concept answers. Only then the concept. Details: the `handbook-writing` skill.
+- **Fast to understand.** Every section of a page helps the reader understand the concept quickly. No paragraph over 3 sentences; steps, tables and bulleted rules instead of walls of text; a concept page stays under about 1,600 words. There is no "My experience" section.
+- **Picture, then summary.** Every concept page has at least one diagram. Each diagram is followed by a bold **In short:** line, then the details.
 - **Never invent the owner's experience.** Don't write anecdotes, projects or opinions in their name anywhere.
 - **Products share a page.** When a roadmap group lists tools or vendors (vector databases, observability tools, model providers), write one comparison page for the group, not one page per product.
 - **Use the templates, with judgement.** A concept page follows `templates/concept.md`, but a section stays only when it helps the reader. Pitfalls in particular appear only where readers really make mistakes with the topic; basic knowledge pages (such as the Internet section) have none. Never drop TL;DR, Self-check or Related.
@@ -56,17 +61,18 @@ Claude Code doesn't load the skills in `.agents/skills/` on its own. Before star
 - When the owner asks for changes, set `needs-rewrite`, rewrite, then set `draft` again.
 - After changing a page's status, update the progress table in the track's README.
 - Deliver one section per round, so each review stays small.
+- `make redraft p=<page> [brain=claude|agy] [notes="…"]` rewrites a draft or needs-rewrite page headless with either CLI, diagrams included.
 - Details: [docs/features/F03-review-workflow.md](docs/features/F03-review-workflow.md).
 
 ## Diagrams
 
-Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is installed at `/Applications/draw.io.app/Contents/MacOS/draw.io`.
+Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is installed at `/Applications/draw.io.app/Contents/MacOS/draw.io` on macOS and at `/mnt/c/Program Files/draw.io/draw.io.exe` on the WSL machine.
 
-- **When:** a flow, a pipeline, a lifecycle, a structure of parts, or a comparison with structure. A plain definition doesn't get a diagram. Every section README gets one.
+- **When:** every concept page gets at least one (the mechanism in How it works, often a "before" picture of the problem too), and every section README gets one. A flow, a pipeline, a lifecycle, a structure of parts or a comparison with structure always gets one. A process the reader must follow step by step (a loop, a request's path, a handshake) becomes a step-by-step GIF: `diagrams/<name>.steps.mmd` with `%% step: <ids> | <caption>` lines, rendered by `make diagrams` into `<name>.gif` (needs ffmpeg). At most one GIF a page; its `.steps.mmd` stays in git.
 - **Format:** `.drawio.svg` (an SVG with the editable diagram embedded). It shows as an image in Markdown preview and on GitHub, and opens for editing in draw.io.
 - **Where:** a `diagrams/` folder next to the page, e.g. `concepts/ai/10-rags/diagrams/rag-pipeline.drawio.svg`. Lowercase hyphenated names.
-- **How:** write Mermaid to a temporary `.mmd`, convert to `.drawio`, export to `.drawio.svg` with `-e --theme light` (without it, draw.io makes the SVG turn dark on dark-mode screens), then delete the `.mmd` and `.drawio`. Use XML only when Mermaid can't express it.
-- **Embed:** `![Short description](diagrams/name.drawio.svg)`, followed by one sentence saying what to notice.
+- **How:** write Mermaid to `diagrams/<name>.mmd` and run `make diagrams` (`p=<folder>` to limit it, `keep=1` to keep the `.mmd` while fixing). It converts to `.drawio`, exports `.drawio.svg` with `-e --theme light` (without it, draw.io makes the SVG turn dark on dark-mode screens), writes a PNG to `.diagram-check/`, then deletes the `.mmd` and `.drawio`. It finds draw.io on macOS, on PATH and under WSL (`/mnt/c/Program Files/draw.io/draw.io.exe`). Use XML only when Mermaid can't express it.
+- **Embed:** `![Short description](diagrams/name.drawio.svg)`, followed by **In short:** and one or two sentences saying what to notice, then the details.
 - **Show it where it's needed:** put the diagram in the page whose text needs it, even if the section overview has it too. Never write "the diagram in the section overview shows…".
 - **Colours:** by role with `classDef`, from the palette in F04 (blue steps, purple data, green results, yellow decisions, gray outside systems). For loops, try the ELK layout and keep the cleaner render.
 - **Check:** render a PNG and look at it before keeping a diagram; fix overlapping labels or crossing lines.

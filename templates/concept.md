@@ -12,21 +12,27 @@ last_reviewed: <YYYY-MM-DD, set by the owner on approval>
 
 > **TL;DR:** <Two or three sentences that someone could repeat in an interview.>
 
-## Why it matters
+## The problem
 
-<What problem it solves, and where you'd run into it as an engineer. A short paragraph.>
+<A concrete situation where the obvious approach breaks, with real numbers: what the engineer tries, and where it fails. Two or three short paragraphs at most (3 sentences each), often with a "before" diagram. Don't define the concept here.>
+
+<End with the question the concept answers, in italics: *How do we …?*>
 
 ## How it works
 
-<The idea explained step by step. Use a numbered list for a process and a table for a comparison. Add a diagram when there's a flow or structure:>
-
 ![<Short description>](diagrams/<name>.drawio.svg)
 
-<One sentence on what to notice in the diagram.>
+**In short:** <One or two sentences: what to notice in the picture, the core idea in plain words.>
+
+1. <The steps the picture shows, one short line each, in its order and with its labels.>
+
+### <A part of the mechanism>
+
+<One sentence on the smaller problem this part solves, then how it solves it: steps, a table for a comparison, or bullets with a bold lead-in. No paragraph over 3 sentences. Add a diagram when what connects to what would otherwise take a paragraph.>
 
 ## In practice
 
-<How it shows up in real code or real systems: a short example, a typical setting, a common default. Keep code snippets small.>
+<How it shows up in real code or real systems: a short example, a typical setting, a common default. Keep code snippets small (5–15 lines).>
 
 ## Pitfalls
 

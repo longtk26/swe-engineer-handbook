@@ -20,8 +20,8 @@ A page starts with a small block of details (frontmatter), then has these sectio
 |---|---|---|
 | Frontmatter | Title, track, section, roadmap group, roadmap link, `status`, `last_reviewed` | Claude; you set `approved` and `last_reviewed` |
 | **TL;DR** | Two or three sentences you could say in an interview | Claude |
-| **Why it matters** | The problem it solves, and where you'd run into it | Claude |
-| **How it works** | Step-by-step explanation, a diagram when there's a flow or structure | Claude |
+| **The problem** | A concrete situation where the obvious approach breaks, ending with the question the concept answers | Claude |
+| **How it works** | A diagram, a bold **In short:** summary, then short steps; each part opens with the smaller problem it solves | Claude |
 | **In practice** | How it shows up in real code or systems, with a small example | Claude |
 | **Pitfalls** | Common mistakes and how to avoid them | Claude |
 | **Self-check** | Questions to test yourself, with answers hidden in a fold-out | Claude |
@@ -36,6 +36,8 @@ Each section folder also has an overview page from [templates/section.md](../../
 
 ## Rules
 
+- **Problem before concept** (owner's decision, 2026-12-12). A concept exists because someone hit a problem, so the page shows the problem first and names the concept as the answer.
+- **Short blocks and pictures** (owner's decision, 2026-12-12). No paragraph over 3 sentences, a concept page under about 1,600 words, and at least one diagram followed by an **In short:** summary. The `handbook-writing` skill (`.agents/skills/handbook-writing/`) holds the details for both Claude Code and agy. Pages written before this rule still use **Why it matters**; they move to the new shape when they are next rewritten.
 - Never drop TL;DR, Self-check or Related. Other sections stay only when they help the reader: Pitfalls appear only where readers really make mistakes, so basic knowledge pages have none (owner's decision, 2026-12-04).
 - Page text is about the subject, never about the handbook's structure (tracks, sections).
 - No "My experience" section: every part of a page should help the reader understand the concept quickly (owner's decision, 2026-12-04).

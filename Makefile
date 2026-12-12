@@ -6,6 +6,8 @@
 # Run them in two terminals: be first, then fe.
 #   make interview   local mock interviews on http://localhost:8765 (F07; off unless INTERVIEW_ENABLED=true)
 #   make dsa p=two-sum [lang=ts]   run a DSA problem against its tests (F08)
+#   make diagrams [p=concepts/ai/10-ai-agents] [keep=1]   render diagrams/*.mmd into .drawio.svg (F04)
+#   make redraft p=<page.md> [brain=agy]   rewrite a draft page headless with claude or agy (F03)
 
 API_DIR := apps/api
 WEB_DIR := apps/web
@@ -96,4 +98,12 @@ test: ## Unit tests of the API
 build: ## Production build of the reader (needs the API running)
 	cd $(WEB_DIR) && HANDBOOK_API_URL=$(API_URL) pnpm build
 
-.PHONY: help run stop down logs be fe db migrate db-stop interview-setup interview dsa dsa-section dsa-review check test build
+diagrams: ## Render diagrams/*.mmd into .drawio.svg, PNGs to check in .diagram-check/: make diagrams [p=<path>] [keep=1]
+	python3 -I scripts/diagrams.py $(p) $(if $(keep),--keep)
+
+redraft: ## Rewrite a draft page headless, with diagrams: make redraft p=<page.md> [brain=claude|agy] [notes="..."]
+	@test -n "$(p)" || (echo "usage: make redraft p=<concepts/.../page.md> [brain=claude|agy] [notes=\"what to change\"]" && exit 1)
+	@test -d $(INTERVIEW_DIR)/.venv || (echo "run make interview-setup first" && exit 1)
+	cd $(INTERVIEW_DIR) && uv run python -m interview.redraft "$(abspath $(p))" --brain $(or $(brain),claude) $(if $(notes),--notes "$(notes)")
+
+.PHONY: help run stop down logs be fe db migrate db-stop interview-setup interview dsa dsa-section dsa-review check test build diagrams redraft

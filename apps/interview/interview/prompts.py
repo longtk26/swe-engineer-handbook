@@ -295,6 +295,20 @@ Write the debrief a hiring panel would write: honest, specific and useful for th
 Base everything only on what the candidate actually said. Reply with only the JSON object."""
 
 
+# Shared by every headless page-writing turn (draft, rewrite, diagram check).
+_HEADLESS_RULES = """Read, list and write files with your file tools. A shell command runs here only when it is one plain ls, find,
+cat, head, tail, wc, grep, sort or uniq call: pipes, ;, &&, ||, redirects, echo and true are denied, and a denied
+command ends your turn. Run checks one command at a time. Don't run git or draw.io.
+Only cite reference URLs you actually opened."""
+
+_DIAGRAM_STEP = """Draw the diagrams the skill asks for (at least one on the page): write each as Mermaid in
+   diagrams/<name>.mmd next to the page, with the skill's role colours, and embed diagrams/<name>.drawio.svg in the
+   page, followed by **In short:** and the details. When the page's main process is hard to follow in words, make
+   it a step-by-step GIF instead, as the skill shows: diagrams/<name>.steps.mmd with `%% step: <ids> | <caption>`
+   lines, embedded as diagrams/<name>.gif. You can't render them here: after your turn the app renders them and
+   shows you the PNGs (one per GIF step) to check."""
+
+
 def draft_page(gap: dict, title: str, company: str) -> str:
     return f"""Draft one new handbook concept page, so the owner can study it before a job interview.
 
@@ -303,23 +317,76 @@ Why it's needed: {gap["why"]}
 Interview: {title or "software engineer"}{f" at {company}" if company else ""}.
 
 Steps:
-1. Read CLAUDE.md and follow its writing rules and review workflow, templates/concept.md, and one approved page of
-   the same track for tone. The page gets status: draft.
-2. Write the page. Keep it about the subject; make "How it works", "In practice" and "Self-check" cover what an
-   interviewer for this role would ask.
-3. If the section folder doesn't exist yet, create its README.md from templates/section.md.
-4. Update the track README (the concept's row: link it, status draft, and the progress line) and the section
+1. Read CLAUDE.md and follow its writing rules and review workflow, .agents/skills/handbook-writing/SKILL.md (problem
+   first, short blocks, a diagram with an **In short:** summary), templates/concept.md, and one approved page of the
+   same track for tone. The page gets status: draft.
+2. Write the page. Keep it about the subject; open with the problem, and make "How it works", "In practice" and
+   "Self-check" cover what an interviewer for this role would ask, in about 900-1,600 words.
+3. {_DIAGRAM_STEP}
+4. If the section folder doesn't exist yet, create its README.md from templates/section.md, with an overview
+   diagram drawn the same way.
+5. Update the track README (the concept's row: link it, status draft, and the progress line) and the section
    README's concept table. Link related pages both ways. Adding or updating Related links on an existing page keeps
    its status, approved included. An existing page whose content you change beyond its Related section goes back
    to status: draft so the owner reviews it again: update its rows in the section and track READMEs to match. The
    progress line counts the rows as they are. Never set any page to approved; only the owner does.
-5. Leave diagrams out of this draft (the owner adds them later) and don't run git.
-Read, list and write files with your file tools. A shell command runs here only when it is one plain ls, find, cat,
-head, tail, wc, grep, sort or uniq call: pipes, ;, &&, ||, redirects, echo and true are denied, and a denied command
-ends your turn. Run checks one command at a time.
-Only cite reference URLs you actually opened.
+{_HEADLESS_RULES}
 
 When done, reply with only a JSON object: {{"path": "<the page's path>", "summary": "<one sentence>"}}."""
+
+
+def rewrite_page(path: str, notes: str = "") -> str:
+    return f"""Rewrite one handbook page so it is fast to read: {path}
+
+The current page is too long and reads as walls of text. Rewrite it in place; don't just trim it.
+
+Steps:
+1. Read CLAUDE.md (writing rules, review workflow), .agents/skills/handbook-writing/SKILL.md, templates/concept.md
+   (or templates/design.md for a design page), and the page itself.
+2. Rewrite the page to the skill's shape: TL;DR, then ## The problem (a concrete situation where the obvious
+   approach breaks, ending with the question the concept answers), then ## How it works opening with a diagram and
+   **In short:**, each ### part opening with the smaller problem it solves. No paragraph over 3 sentences; about
+   900-1,600 words in all. Keep what is correct and what an interviewer would ask; cut the rest. Keep the
+   frontmatter (status: draft), Self-check with answers, Related (its links and their links back) and References
+   (keep cited URLs; add only ones you open).
+3. {_DIAGRAM_STEP}
+4. If the section README has no diagram, add an overview diagram of its concepts the same way. Don't change other
+   pages beyond their Related links, and don't change any status except this page's (it stays draft).
+{_HEADLESS_RULES}
+{f"{chr(10)}The owner's notes for this rewrite: {notes}{chr(10)}" if notes else ""}
+When done, reply with only a JSON object: {{"path": "{path}", "summary": "<one sentence on what changed>"}}."""
+
+
+CHECK_DIAGRAMS_SCHEMA = {
+    "type": "object",
+    "properties": {"fixed": {"type": "array", "items": {"type": "string"}}},
+    "required": ["fixed"],
+}
+
+
+def check_diagrams(pngs: list[str], failed: list[str], missing: list[str]) -> str:
+    parts = []
+    if pngs:
+        listed = "\n".join(f"- {p}" for p in pngs)
+        parts.append(
+            "The app rendered your diagrams. Open each PNG with your file tools and look at it:\n"
+            f"{listed}\n"
+            "Fix a diagram whose labels overlap or are cut off, whose lines cross where they needn't, that has more\n"
+            "than about 10 boxes, or that doesn't show what its **In short:** line says: edit its .mmd source (never\n"
+            "the .drawio.svg). Try `config: layout: elk` for loops."
+        )
+    if failed:
+        parts.append("These sources failed to render; fix the Mermaid syntax:\n" + "\n".join(f"- {f}" for f in failed))
+    if missing:
+        parts.append(
+            "The page embeds these diagrams, but no source exists for them: write the matching diagrams/<name>.mmd, or\n"
+            "fix the embed:\n" + "\n".join(f"- {m}" for m in missing)
+        )
+    return (
+        "\n\n".join(parts)
+        + f"\n\n{_HEADLESS_RULES}\n\nReply with only a JSON object: "
+        + '{"fixed": ["<each .mmd you changed or wrote>"]} (an empty list when every diagram looks right).'
+    )
 
 
 EXTRACT_SCHEMA = {

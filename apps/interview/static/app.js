@@ -389,7 +389,8 @@ function planView(s) {
   const open = (p.gaps || []).filter((g) => g.status === "suggested" || g.status === "failed");
   const drafting = (p.gaps || []).some((g) => g.status === "drafting" || g.status === "queued");
   const gapRow = (g, i) => h("tr", {},
-    h("td", {}, h("strong", {}, g.title), h("div", { class: "muted small" }, g.why), g.error ? h("div", { class: "error small" }, g.error) : null),
+    h("td", {}, h("strong", {}, g.title), h("div", { class: "muted small" }, g.why), g.error ? h("div", { class: "error small" }, g.error) : null,
+      (g.notes || []).map((n) => h("div", { class: "muted small" }, `To do: ${n}`))),
     h("td", {}, h("code", {}, g.path)),
     h("td", {}, g.status === "drafting" ? h("span", {}, h("span", { class: "spinner" }), " drafting") : chip(g.status)),
     h("td", {}, g.status === "queued" ? h("button", { onclick: () => post(`/api/sessions/${s.id}/gaps/${i}/skip`).then(() => sessionView(s.id)) }, "Cancel")

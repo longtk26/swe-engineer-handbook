@@ -5,6 +5,10 @@
 *.drawio.bkp
 .$*.bkp
 *.mmd
+# ...except the source of a step-by-step GIF, kept to rebuild it (F04)
+!*.steps.mmd
+# PNGs that make diagrams renders for checking a diagram by eye
+.diagram-check/
 
 # Editors
 .vscode/
