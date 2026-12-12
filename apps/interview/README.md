@@ -12,7 +12,9 @@ make interview-setup   # once: Python env (uv), Kokoro voice (~120 MB), Parakeet
 make interview         # then open http://localhost:8765 (from Windows too, under WSL2)
 ```
 
-Needs `uv`, `ffmpeg`, and `claude` or `agy` logged in. Use headphones, so the mic doesn't pick up the interviewer's voice.
+Needs `uv`, `ffmpeg`, and `claude` or `agy` logged in.
+
+Or run it in Docker with the website: `make run` (after `make interview-setup` once, for the models, the whiteboard and `.env`). The container (`Dockerfile`, `docker-entrypoint.sh`) holds Python, ffmpeg, Node and the packages; it mounts the repository, so interviews and drafted pages land in your working folder as your user. It also mounts your `claude` and `agy` binaries with their logins (`~/.claude`, `~/.claude.json`, `~/.gemini`) and the Hugging Face cache with the speech model. In the container, code runs without the network sandbox (`unshare` isn't allowed there); time and memory limits still apply. Use headphones, so the mic doesn't pick up the interviewer's voice.
 
 ## Parts
 

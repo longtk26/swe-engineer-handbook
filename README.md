@@ -47,13 +47,13 @@ swe-engineer-handbook/
 ├── templates/           page templates: concept, design, section, feature
 ├── apps/                the website: api/ (Go) and web/ (Next.js), and the interview app
 ├── practice/dsa/        DSA problems with tests: make dsa p=two-sum
-├── Makefile             make be / make fe run the website locally
+├── Makefile             make run starts everything in Docker; make be / make fe for development
 └── docs/features/       how the handbook works, one page per feature
 ```
 
 ## Website
 
-The handbook is also a website (`apps/web` reads it through the API in `apps/api`). To run it locally, start `make be` in one terminal and `make fe` in another, then open http://localhost:3100. Details in [F06 Handbook website](docs/features/F06-handbook-website.md#run-it-locally).
+The handbook is also a website (`apps/web` reads it through the API in `apps/api`). To read it locally, run `make run`: it starts everything in Docker, the website on http://localhost:3100 and interview practice on http://localhost:8765, and `make stop` ends it. Details in [F06 Handbook website](docs/features/F06-handbook-website.md#run-it-locally).
 
 ## Features
 

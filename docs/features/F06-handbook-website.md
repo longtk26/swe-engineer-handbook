@@ -60,7 +60,11 @@ The web app renders the Markdown itself (GitHub-flavoured Markdown, code highlig
 
 ### Run it locally
 
-Needs Docker, Go, [golang-migrate](https://github.com/golang-migrate/migrate) (`brew install golang-migrate`) and pnpm. In two terminals, from the repository root:
+**To read it, with only Docker:** `make run` from the repository root (`compose.yaml`). It starts Postgres, the API, the website on http://localhost:3100, and interview practice ([F07](F07-interview-practice.md)) on http://localhost:8765, and waits until all of them answer. The first run builds the images (a few minutes); after that, the website's container rebuilds its pages from the API each time it starts (about a minute). `make logs` follows them; `make stop` ends them and keeps the database.
+
+The API container reads `concepts/` and `README.md` from your working folder when it starts, so after editing a page run `docker compose restart api web`.
+
+**To work on the code:** in two terminals, with Docker, Go, [golang-migrate](https://github.com/golang-migrate/migrate) (`brew install golang-migrate`) and pnpm:
 
 ```bash
 make be   # Postgres in Docker (port 5433), migrations, then the API on http://127.0.0.1:8090

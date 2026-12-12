@@ -1,0 +1,77 @@
+# Everything on this machine, in Docker: `make run` (it fills in the variables below), `make stop`.
+#   reader     http://localhost:3100   Next.js, built from the API when the container starts
+#   API        http://localhost:8090   Go, reads concepts/ and README.md from this folder at start
+#   interview  http://localhost:8765   F07 interview practice, with your claude and agy logins
+# These three listen on 127.0.0.1 only. The project name matches apps/api/docker-compose.yml, so make db and
+# make run share one Postgres and its data volume.
+name: swe-handbook
+
+include:
+  - apps/api/docker-compose.yml # postgres, on port 5433
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      DATABASE_URL: postgres://postgres:postgres@postgres:5432/handbook?sslmode=disable
+      ENV: production
+      LOG_FORMAT: console
+    volumes:
+      # The live content instead of the copy baked into the image: restart the api to pick up edits.
+      - ./concepts:/content/concepts:ro
+      - ./README.md:/content/README.md:ro
+    ports:
+      - "127.0.0.1:${API_PORT:-8090}:8090"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8090/health"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+
+  web:
+    build: apps/web
+    environment:
+      HANDBOOK_API_URL: http://api:8090
+    ports:
+      - "127.0.0.1:${FE_PORT:-3100}:3100"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3100').then(r => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      start_period: 10m # the production build runs first
+      retries: 3
+
+  interview:
+    build: apps/interview
+    # Your user, so the interviews and drafted pages it writes into this folder are yours.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      INTERVIEW_HOST: 0.0.0.0
+      INTERVIEW_PORT: "8765"
+      DISABLE_AUTOUPDATER: "1"
+    volumes:
+      - .:/handbook
+      # The CLIs and their logins from this machine (make run passes /dev/null for one that isn't installed).
+      - ${CLAUDE_BIN:-/dev/null}:/opt/cli/claude:ro
+      - ${AGY_BIN:-/dev/null}:/opt/cli/agy:ro
+      - ${HOME}/.claude:/home/me/.claude
+      - ${CLAUDE_JSON:-/dev/null}:/home/me/.claude.json
+      - ${HOME}/.gemini:/home/me/.gemini
+      # The Parakeet speech model, downloaded once by make interview-setup.
+      - ${HOME}/.cache/huggingface:/home/me/.cache/huggingface
+    ports:
+      - "127.0.0.1:${INTERVIEW_PORT:-8765}:8765"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/status')"]
+      interval: 3s
+      timeout: 5s
+      start_period: 2m
+      retries: 5

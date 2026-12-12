@@ -20,7 +20,7 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | `apps/interview/` | Local mock-interview app: Python, Kokoro TTS, Parakeet STT, `claude`/`agy` as the interviewer; never deployed ([F07](docs/features/F07-interview-practice.md)) |
 | `practice/dsa/` | DSA problems: `problem.md`, `tests.json` and the owner's solutions, one folder each; `runner.py` behind `make dsa` ([F08](docs/features/F08-dsa-and-coding-interviews.md), format in its `README.md`) |
 | `interviews/` | Saved interview sessions (plan, transcript, feedback), one folder each (F07) |
-| `Makefile` | `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3100) run the website locally; `make check`, `make test`; `make interview-setup` and `make interview` run interview practice on :8765 (off unless `INTERVIEW_ENABLED=true`); `make dsa p=<slug>` runs a DSA problem |
+| `Makefile` | `make run` starts everything in Docker (`compose.yaml`: Postgres, API :8090, website :3100, interviews :8765; `make stop`, `make logs`); `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3100) run the website for development; `make check`, `make test`; `make interview-setup` and `make interview` run interview practice on :8765 (off unless `INTERVIEW_ENABLED=true`); `make dsa p=<slug>` runs a DSA problem |
 | `render.yaml`, `apps/web/vercel.json`, `.github/workflows/ci.yml` | Deploy (API on Render, web on Vercel) and CI; steps in F06 "Deploy" |
 | `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json` |
 

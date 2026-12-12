@@ -1,0 +1,5 @@
+# The image needs only these: the app itself is mounted with the handbook (compose.yaml).
+*
+!pyproject.toml
+!uv.lock
+!docker-entrypoint.sh
