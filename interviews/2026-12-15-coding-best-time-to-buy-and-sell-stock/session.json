@@ -1,0 +1,893 @@
+{
+  "id": "2026-12-15-coding-best-time-to-buy-and-sell-stock",
+  "created": "2026-12-15T15:50:43",
+  "updated": "2026-12-15T16:37:04",
+  "state": "done",
+  "error": "",
+  "plan": {
+    "problem": {
+      "title": "Best Time to Buy and Sell Stock",
+      "slug": "best-time-to-buy-and-sell-stock",
+      "section": "04-sliding-window",
+      "level": "Easy",
+      "pattern": "Running minimum",
+      "leetcode": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+      "statement": "## Problem\n\nYou get a list of a stock's price on each day, in order. You may buy one share on one day and sell it on a **later** day. Return the largest profit you can make. If every possible sale loses money or breaks even, don't trade and return 0.\n\n## Examples\n\n1. Input: `prices = [4, 9, 2, 6, 1, 5]`\n   Output: `5`\n   Buy at 4 on day 0 and sell at 9 on day 1. Buying at the lowest price, 1, only gives 4.\n\n2. Input: `prices = [8, 6, 5, 3]`\n   Output: `0`\n   The price only falls, so every sale would lose money.\n\n## Constraints\n\n- 1 ≤ length of `prices` ≤ 10⁵\n- 0 ≤ each price ≤ 10⁴",
+      "visible": 2,
+      "total": 9,
+      "tests": "practice/dsa/04-sliding-window/best-time-to-buy-and-sell-stock/tests.json",
+      "spec": {
+        "function": "max_profit",
+        "signature": {
+          "py": "def max_profit(prices: list[int]) -> int",
+          "ts": "function maxProfit(prices: number[]): number"
+        }
+      }
+    },
+    "brief": {
+      "approach": {
+        "brute_force": "Try every pair of days (buy, sell) with buy < sell, compute prices[sell] - prices[buy], and track the highest profit (floored at 0). This takes O(n²) time and O(1) space, which times out for n up to 10⁵.",
+        "optimal": "Scan prices once from left to right while tracking two values: the lowest price seen so far (minPrice) and the largest profit found so far (bestProfit). If you sell on day i, the best possible buy day must be the cheapest day before i, so price - minPrice is the only candidate profit needed for day i. Whenever today's price is cheaper than minPrice, update minPrice for all future days (selling today would lose money anyway); otherwise update bestProfit if price - minPrice improves it. Because every valid buy-then-sell pair (b, s) has b < s, the optimal sell day s will always see a minPrice at most prices[b] (and equal to prices[b] for the true optimal buy day).",
+        "space": "O(1) — only two scalar variables (minPrice and bestProfit) are maintained regardless of input size.",
+        "time": "O(n) — one linear pass through prices doing O(1) work per day."
+      },
+      "clarifications": [
+        {
+          "answer": "Duplicates are allowed (e.g., [3, 3, 3] returns 0), and all prices are integers in [0, 10⁴]. Note that 0 is a valid price, so avoid falsy checks or initializing a minimum price to 0.",
+          "open": true,
+          "question": "Can prices contain duplicate values or floating-point numbers, and can a price be 0?"
+        },
+        {
+          "answer": "The constraints guarantee at least 1 day, so length 1 is definitely possible and must return 0. Guarding against an empty array by returning 0 is also good defensive practice.",
+          "open": true,
+          "question": "Could the input array be empty or contain only a single day?"
+        },
+        {
+          "answer": "No—you must buy first and sell on a strictly later day, so short-selling is not allowed.",
+          "open": false,
+          "question": "Is short-selling allowed (selling before buying)?"
+        },
+        {
+          "answer": "At most one buy and one sell. You can also make zero transactions if no profitable trade exists.",
+          "open": false,
+          "question": "Can I complete multiple buy-and-sell transactions?"
+        },
+        {
+          "answer": "Return 0, because you can choose not to trade at all rather than take a loss.",
+          "open": false,
+          "question": "If prices only decrease, should I return the smallest loss (a negative number) or 0?"
+        }
+      ],
+      "follow_ups": [
+        {
+          "answer": "Sum every positive day-to-day increase: whenever prices[i] > prices[i - 1], add prices[i] - prices[i - 1] to total profit. Any multi-day upward move telescopes into the sum of its daily gains (e.g., buying at 1 and selling at 5 equals (3 - 1) + (5 - 3)), so this greedy single pass is optimal in O(n) time and O(1) space.",
+          "question": "What if you are allowed to make as many buy-and-sell transactions as you want (holding at most one share at a time)?"
+        },
+        {
+          "answer": "The running-minimum algorithm already works in O(1) space over a stream: maintain a day counter, minPrice, and minDay. The key subtlety is keeping the candidate buy day (minDay) separate from the winning trade (bestBuyDay, bestSellDay)—update minDay whenever a new low arrives, and only copy (minDay, currentDay) into (bestBuyDay, bestSellDay) when price - minPrice strictly beats bestProfit. Otherwise a late low like 1 in [4, 9, 2, 6, 1, 5] would overwrite the winning buy day.",
+          "question": "Suppose prices arrive as an unbounded stream (you cannot store the array) and we want both the maximum profit so far and the (buyDay, sellDay) indices that produced it. How would you adapt your solution?"
+        }
+      ],
+      "hints": [
+        "In the brute-force approach, for each sell day you re-scan every earlier day to test possible buy prices. If you already know you are selling on day j, which single earlier day actually matters?",
+        "You only ever need the lowest price that appeared before day j. How can you keep track of that lowest earlier price in O(1) time as you sweep j forward from left to right?",
+        "Do one pass from left to right keeping two variables: the running minimum price seen so far and the best profit seen so far. On each day, either update the running minimum if today's price is cheaper, or check whether selling today against that running minimum improves the best profit."
+      ],
+      "pages": [
+        "concepts/dsa/01-foundations/big-o-time-and-space-complexity.md",
+        "concepts/dsa/02-arrays-and-hashing/arrays-and-strings.md",
+        "concepts/dsa/04-sliding-window/sliding-window.md",
+        "concepts/dsa/16-greedy/greedy-algorithms.md"
+      ],
+      "pattern": "Single pass with running minimum",
+      "reference": "export function maxProfit(prices: number[]): number {\n  // Fewer than two days means no valid buy-then-sell pair exists.\n  if (prices.length < 2) {\n    return 0;\n  }\n\n  let minPrice = prices[0];\n  let bestProfit = 0;\n\n  for (let day = 1; day < prices.length; day++) {\n    const price = prices[day];\n    if (price < minPrice) {\n      // A new low cannot yield a positive profit today, but it is strictly\n      // better as a buy price for every later day.\n      minPrice = price;\n    } else {\n      // The best trade selling today pairs with the lowest earlier price.\n      const profit = price - minPrice;\n      if (profit > bestProfit) {\n        bestProfit = profit;\n      }\n    }\n  }\n\n  return bestProfit;\n}",
+      "rubric": {
+        "coding": "Writes clean, idiomatic TypeScript matching the exact signature, uses descriptive names (minPrice, bestProfit), initializes safely from prices[0] (or Infinity) rather than 0, handles length < 2 cleanly, and avoids unnecessary arrays or off-by-one bugs.",
+        "communication": "Restates the problem concisely, asks targeted clarifying questions before coding (such as single-day/empty input, duplicates, and zero prices), explains the loop invariant aloud before typing, and clearly contrasts the O(n²) baseline with the O(n) solution.",
+        "problem_solving": "Quickly identifies the O(n²) brute force and spots its wasted work (recomputing the minimum earlier price per sell day); arrives at the running-minimum invariant (or equivalent sliding window) without falling into the global-min-before-max trap demonstrated by [4, 9, 2, 6, 1, 5].",
+        "verification": "Traces the code step-by-step on a non-trivial case where the global minimum comes after the optimal sell ([4, 9, 2, 6, 1, 5]) plus edge cases (single day, strictly decreasing, flat duplicates, price of 0, profit on the last day), and accurately proves O(n) time and O(1) space."
+      }
+    },
+    "phases": [
+      {
+        "id": "clarify",
+        "label": "Problem and clarify",
+        "minutes": 4
+      },
+      {
+        "id": "approach",
+        "label": "Approach",
+        "minutes": 8
+      },
+      {
+        "id": "code",
+        "label": "Code",
+        "minutes": 20
+      },
+      {
+        "id": "test",
+        "label": "Test",
+        "minutes": 5
+      },
+      {
+        "id": "follow_up",
+        "label": "Follow-up",
+        "minutes": 5
+      },
+      {
+        "id": "wrap_up",
+        "label": "Wrap-up",
+        "minutes": 3
+      }
+    ],
+    "checked": {
+      "cases": 9,
+      "attempts": 1
+    }
+  },
+  "brain_session": "50905af9-3fc7-49a1-843a-85b4ab065c93",
+  "q_index": 0,
+  "follow_ups": 0,
+  "turns": [
+    {
+      "role": "interviewer",
+      "text": "Hi, I'm Alex, and I'll be running your interview today. The problem on your screen asks for the maximum profit from buying a stock once and selling it on a later day. Go ahead and read it over, and let me know if you have any clarifying questions.",
+      "at": 0,
+      "phase": "clarify",
+      "event": "start"
+    },
+    {
+      "role": "interviewer",
+      "text": "If everything in the problem statement looks clear, let's move on to your approach. How would you go about solving this, and what time and space complexity would that have?",
+      "at": 19,
+      "phase": "approach",
+      "event": "time",
+      "action": "reply"
+    },
+    {
+      "role": "interviewer",
+      "text": "Just checking in. Feel free to think out loud whenever you're ready—what's your initial intuition for how you might tackle this?",
+      "at": 133,
+      "phase": "approach",
+      "event": "silence",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Oh I'm s I'm thinking that. The test where I can't send the file these Uh I will Lip The Our prices the way Ten by ten.",
+      "at": 207,
+      "phase": "approach",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Got it, looping through the prices array one by one. What would you do at each step of that loop?",
+      "at": 225,
+      "phase": "approach",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "I think they will Uh through the right. Right there.",
+      "at": 233,
+      "phase": "approach",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Could you walk me through what your loop would do on the first example?",
+      "at": 248,
+      "phase": "approach",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Yeah. will have two variables. If us one Yes, once you have a The first variable will start as zero. The second Well I call it plus One Then we can uh Increase the Yes. Uh Yeah.",
+      "at": 280,
+      "phase": "approach",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Okay, so the first variable starts at zero and the second starts right after it. How do those two variables move as you check the prices?",
+      "at": 294,
+      "phase": "approach",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "I'll be second. are the second valuable. Allow it to run from That to you. Oh. but this way test them all in. Always gray.",
+      "at": 308,
+      "phase": "approach",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Right, checking every pair like that would be big O of n squared time, which could get slow for up to a hundred thousand days. Can we do better than that?",
+      "at": 326,
+      "phase": "approach",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "interviewer",
+      "text": "Just checking in—what ideas are you considering to speed it up, or would you like a small hint?",
+      "at": 444,
+      "phase": "approach",
+      "event": "silence",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Could you give me a small? Things",
+      "at": 492,
+      "phase": "approach",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Sure. In the brute force approach, for any given sell day, you check every earlier day as a possible buy day. If you already decided to sell on a particular day, which single earlier day actually matters?",
+      "at": 504,
+      "phase": "approach",
+      "event": "speech",
+      "action": "hint"
+    },
+    {
+      "role": "interviewer",
+      "text": "Quick time check, we're about nine minutes in, so let's start moving into coding. Feel free to use an idea from that hint if one came to mind, or go ahead and code up your first approach to get something working.",
+      "at": 580,
+      "phase": "code",
+      "event": "time",
+      "action": "reply"
+    },
+    {
+      "role": "interviewer",
+      "text": "Just checking in—how are you feeling about getting started in the editor? Let me know if you're still thinking through the approach or if you'd like another hint.",
+      "at": 700,
+      "phase": "code",
+      "event": "silence",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "I will use the sliding window approach in this test. So I will have the less Pointer in the right point. The left will start at zero. Oh my algorithm duty Is the Uh in that's at the right altern. Uh less Then The investment. Left pointer. So I remove the left pointer equals to the right pointer. Um this the value of the rhyme at the at the roughness of index. This lacquer day. Uh is less than one. we will calculate this.",
+      "at": 880,
+      "phase": "code",
+      "event": "periodic"
+    },
+    {
+      "role": "interviewer",
+      "text": "That sounds like a solid plan—go ahead and code it up.",
+      "at": 903,
+      "phase": "code",
+      "event": "periodic",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "So here's it. Uh we will category our proceeds. Um We only chip the maximum profit. So because the rifons are only run Pass through all the values in the arrays once. So the time complexity would be. are owing. Yeah. Yeah. But Okay. Yeah. Yeah. Mm. Okay. Yeah. Yeah. Okay. Yeah. What's that? Okay. Yeah, Okay. Okay. But Yeah. Okay. I think. I think",
+      "at": 1080,
+      "phase": "code",
+      "event": "run"
+    },
+    {
+      "role": "interviewer",
+      "text": "Try tracing through that second example step by step with your left and right pointers to see where that result is coming from.",
+      "at": 1166,
+      "phase": "code",
+      "event": "run",
+      "action": "reply"
+    },
+    {
+      "role": "interviewer",
+      "text": "Take a look at what happens on the last element of eight, six, five, three. When the right pointer is at the last index, what value does it get set to inside your if statement?",
+      "at": 1284,
+      "phase": "code",
+      "event": "silence",
+      "action": "hint"
+    },
+    {
+      "role": "candidate",
+      "text": "Yeah. So I have created two variables. Uh is initial value are mass profit equals zero and the left value others. Seven two. The right console will come. goes through each uh value in the Is this right? Um We In this look I will compare two values of price left and price right. The price left, left building price right. Now we've moved the left pointer to equal to the right index. This profits of us are Name our found? Um black or in zero that we pack with it. Um I chief must be. And when the right speller moves to the end, all right, you will get the To get Ellen that's perfect. So I have done my Cool. Yeah. I don't know. Yeah.",
+      "at": 1588,
+      "phase": "code",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Thanks for walking through your code. Let's test it now—could you trace through the first example, four, nine, two, six, one, five, step by step, and then give it a run?",
+      "at": 1604,
+      "phase": "test",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Uh with the first example. Um the The less points out of his background. The far failure. And the right we also the four value in the faces, all right. And when we compare, because the prices left and prices right equally, So we get the zero profit and the mass profit now is zero. And when the right two Move to the the next one, our very least night. And because the price flat are less than the price right. So we can calculate our properties five. and our mass profit now is five And similarly, when the rise moved to the next value is true. our our price left blacker than twice right. So we Move the left pointer. equal to the right answer. So now the price is led. It is true. and the rice failure will be assessed. And similarly, because the price flap, Less than cross rise, so our profit our profit now will be four. And because the mass previous one is pi, so our mass value We have the chance to be fine. So we removed the rice well into the wine. And the must be And that will be a little Um to the one value because the prof the profit now. Uh is minus minus one. And the rice point of price but it is E adding them to high value, we will our price left. Our profit is four, so the mass profits will be five. So I have final",
+      "at": 1785,
+      "phase": "test",
+      "event": "periodic"
+    },
+    {
+      "role": "candidate",
+      "text": "which left of us is fine. Some Mm. Siri, can you have a can you hear me?",
+      "at": 1908,
+      "phase": "test",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Yes, I can hear you clearly, thanks for tracing through that example. Go ahead and press run on your final code. Also, what edge cases would you want to check against your solution?",
+      "at": 1921,
+      "phase": "test",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Oh, I have passed my test case, but I didn't see any any step I can go to the follow-up step",
+      "at": 1965,
+      "phase": "test",
+      "event": "time"
+    },
+    {
+      "role": "interviewer",
+      "text": "Sure, let's move on to the follow-up phase. Real quick first, you mentioned big O of n time earlier—what is the space complexity of your solution?",
+      "at": 1979,
+      "phase": "follow_up",
+      "event": "time",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Oh My space complexities. is uh all one because I don't I only have Uh three variable are mass profits. Less and wide. So I don't set any. uh any item always In a Hasmah or in the larger race, so the spice complexity should be all.",
+      "at": 2031,
+      "phase": "follow_up",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Makes sense. Here's a follow-up: suppose you could make as many buy and sell transactions as you want, while holding at most one share at a time—how would you adapt your approach to maximize total profit?",
+      "at": 2042,
+      "phase": "follow_up",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "interviewer",
+      "text": "Just checking in—no need to write code for this one, feel free to just talk through it. What intuition is coming to mind for multiple transactions?",
+      "at": 2161,
+      "phase": "follow_up",
+      "event": "silence",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Sorry, I still don't have any solution for that.",
+      "at": 2172,
+      "phase": "follow_up",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "No worries at all, let's try a different one. Suppose prices arrive as a stream so you can't store the whole array, and we want both the maximum profit so far and the buy and sell day indices that produced it. How would you adapt your solution?",
+      "at": 2188,
+      "phase": "follow_up",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Done. Done.",
+      "at": 2208,
+      "phase": "follow_up",
+      "event": "speech"
+    },
+    {
+      "role": "candidate",
+      "text": "Suri but I still strong understand your ideas. you make it more clear.",
+      "at": 2277,
+      "phase": "follow_up",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Sure! Imagine prices arrive one by one instead of in an array, so you can't look back at earlier prices. How would you keep track of the best profit so far along with the exact buy day and sell day that gave that profit?",
+      "at": 2288,
+      "phase": "follow_up",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "interviewer",
+      "text": "We're getting close to the end of our time, so let's wrap up the technical portion here. Before we finish, do you have any questions for me?",
+      "at": 2358,
+      "phase": "wrap_up",
+      "event": "time",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Oh, I would like to answer uh your question about How will we handle it to value comes as the stream.",
+      "at": 2382,
+      "phase": "wrap_up",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Sure, go right ahead—we still have a few minutes, I'd love to hear your idea.",
+      "at": 2393,
+      "phase": "wrap_up",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "So because I think the way that we use the sliding window. We will have two videos. T try. So if the if our Um The newcomer tree we can use One video for to track the next. Value. And another one will keep the current value. Yeah. In a profit? Yeah, the toughest uh Increase or",
+      "at": 2441,
+      "phase": "wrap_up",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Right, so you can track the lowest price so far without storing the array. What happens to your winning buy day and sell day if a new lowest price arrives late, like the one in our first example?",
+      "at": 2457,
+      "phase": "wrap_up",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Increase, we resent it as must. This machine not in three, we will move it to the current values. Um And uh in our Problem. To be self That's the way that We high handle it.",
+      "at": 2473,
+      "phase": "wrap_up",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Thanks for walking through your thoughts on that streaming case. We have just a few minutes left—do you have any questions for me before we wrap up?",
+      "at": 2486,
+      "phase": "wrap_up",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "Uh before Bravo, could you have a to answer? to to give me your ideas on your questions about streaming. Are we about to hear it?",
+      "at": 2512,
+      "phase": "wrap_up",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Sure, you keep a day counter, the lowest price so far, and the day that low appeared, all in constant space. The key trick is storing the winning buy and sell days separately, updating them only when a new profit beats the best profit so far. Any other questions before we wrap up?",
+      "at": 2528,
+      "phase": "wrap_up",
+      "event": "speech",
+      "action": "reply"
+    },
+    {
+      "role": "candidate",
+      "text": "No, for now. You can you can end How was she? Thank you.",
+      "at": 2559,
+      "phase": "wrap_up",
+      "event": "speech"
+    },
+    {
+      "role": "interviewer",
+      "text": "Thanks so much for your time today, it was great working through this problem with you. Your written feedback is on its way. Take care!",
+      "at": 2570,
+      "phase": "wrap_up",
+      "event": "speech",
+      "action": "end"
+    }
+  ],
+  "assessments": {},
+  "feedback": {
+    "improve": [
+      "Ask targeted clarifying questions before jumping into the approach and narrate your thinking continuously rather than sitting silent for 90+ seconds during approach, coding, and follow-ups.",
+      "Debug failed runs by hand-tracing the failing input through your variables instead of patching symptoms (like adding `?? 0` for a `NaN`), and avoid mutating a `for`-loop index inside the loop body.",
+      "Proactively enumerate and verify edge cases (single-day or empty array, strictly decreasing prices, flat duplicates, zero prices, profit on the final day) before moving on from testing.",
+      "Practice common greedy and streaming extensions—such as summing positive daily deltas for unlimited transactions and separating candidate state (`minDay`) from committed best state (`bestBuyDay`, `bestSellDay`)."
+    ],
+    "next_problems": [
+      "longest-substring-without-repeating-characters",
+      "container-with-most-water",
+      "maximum-product-subarray"
+    ],
+    "next_steps": [
+      "Run a 60-second opening routine on every practice problem: restate the goal, ask 2–3 clarifying questions (bounds, zeros, duplicates, empty/single-element inputs), and practice speaking a brief update every 20–30 seconds so long silences don't build up.",
+      "Practice dry-running code with a small table of loop variables (`left`, `right`, `profit`, `maxProfit`) before hitting Run and whenever a test fails, keeping `for`-loop counters unmodified inside the loop body.",
+      "After getting examples to pass, always list 4–5 edge cases aloud and spend 5 extra minutes practicing one greedy and one streaming/index-tracking variation of the same problem."
+    ],
+    "overall": "This is a lean no hire. The candidate ultimately wrote a clean O(n) time, O(1) space TypeScript solution that passed all 9/9 test cases, accurately traced the tricky `[4, 9, 2, 6, 1, 5]` example, and correctly justified both time and space complexity. However, for an Easy problem, reaching the optimal approach took nearly 15 minutes and required Hint 1, debugging a loop-counter mutation bug (`right = left + 1` inside the `for` loop) required Hint 2 and 6 runs, and there were repeated 90+ second silences with no clarifying questions or edge cases proposed. Neither follow-up was solved—the candidate had no idea for unlimited transactions and missed the key subtlety of separating candidate `minDay` from winning `(bestBuyDay, bestSellDay)` in the streaming version.",
+    "review_pages": [
+      "concepts/dsa/01-foundations/solving-a-problem-out-loud.md",
+      "concepts/dsa/04-sliding-window/sliding-window.md",
+      "concepts/dsa/16-greedy/greedy-algorithms.md",
+      "concepts/dsa/01-foundations/python-and-typescript-for-coding-interviews.md"
+    ],
+    "say_it_like_this": [
+      {
+        "phase": "clarify",
+        "script": "Before I jump in, I want to double-check a few constraints. Can prices contain duplicate values or zero, and are all prices guaranteed to be integers? Also, since the input can have just one day—or defensively even be empty—returning zero whenever no profitable trade exists is right, correct? And just to confirm, we can only make at most one buy and one sell on a strictly later day."
+      },
+      {
+        "phase": "approach",
+        "script": "A brute-force solution checks every pair of buy and sell days in quadratic time, which is too slow for a hundred thousand days. Notice that if we decide to sell on a particular day, the only earlier day that matters is the cheapest day before it. So we can scan the array once from left to right while tracking the lowest price seen so far and the best profit found so far. That brings the runtime down to linear time with constant extra space."
+      },
+      {
+        "phase": "code",
+        "script": "I will maintain two variables: the best profit starting at zero and a buy pointer starting at day zero. As my sell pointer moves through each day in a single loop, if today's price is cheaper than our current buy price, I move the buy pointer to today because a lower price can only improve future sales. Otherwise, I compute today's profit against that buy price and update the best profit if it is higher. I will leave the loop counter untouched inside the loop body so every day is visited cleanly once."
+      },
+      {
+        "phase": "test",
+        "script": "Let me trace four, nine, two, six, one, five step by step. Day zero sets the buy price to four, day one gives a profit of five, day two lowers the buy price to two, day three gives a profit of four which does not beat five, day four lowers the buy price to one, and day five gives four, so we return five. Beyond the examples, I want to check edge cases: strictly decreasing prices like eight, six, five, three should return zero, a single-day or empty array should return zero, flat duplicates like three, three, three should return zero, and a price of zero should work without any falsy-value bugs."
+      },
+      {
+        "phase": "follow_up",
+        "script": "If we can make unlimited transactions while holding one share at a time, we can greedily add every positive day-to-day price increase, because any multi-day gain equals the sum of its daily increases. For an unbounded stream where we also need the winning buy and sell days, we still need only constant space by keeping a day counter, the lowest price so far, and the day that low appeared. The key detail is storing the winning buy and sell days separately and updating them only when a new profit strictly beats our best profit, so a late low like one in our first example does not overwrite the winning trade."
+      }
+    ],
+    "skills": [
+      {
+        "did": "Explained the sliding-window/two-pointer plan before coding (at 14:40), walked through the finished code (26:28), traced the first example step by step when prompted, asked to clarify Follow-up 2 when confused, and proactively asked during wrap-up to hear the streaming solution.",
+        "missing": "Asked zero clarifying questions during the clarify phase (moving on after 0:19 without checking empty/single-day inputs, duplicates, or zero prices), went silent for 90+ seconds repeatedly across approach, coding, debugging, and follow-up instead of thinking aloud, gave terse initial descriptions of the brute-force loop, and waited to be asked before stating space complexity.",
+        "score": 2,
+        "skill": "communication"
+      },
+      {
+        "did": "Described the O(n²) pair-checking brute force with prompting, recognized its quadratic time complexity, and used Hint 1 to formulate a valid O(n) two-pointer algorithm without falling into the global-min-before-max trap.",
+        "missing": "Needed nearly 15 minutes and Hint 1 to reach the O(n) algorithm for an Easy problem, had no approach for Follow-up 1 (unlimited transactions via summing positive daily gains), and on Follow-up 2 (streaming with buy/sell indices) missed the key invariant of keeping candidate `minDay` separate from winning `(bestBuyDay, bestSellDay)` even after being probed on the late-low case.",
+        "score": 2,
+        "skill": "problem_solving"
+      },
+      {
+        "did": "Produced clean, concise TypeScript that passed all 9/9 test cases (including hidden cases), safely handled single-day, empty, decreasing, duplicate, and zero-price inputs, and removed debug `console.log` statements before declaring done.",
+        "missing": "Took 17 minutes and 6 runs to finalize a 12-line solution due to mutating the `for`-loop counter (`right = left + 1`) inside the loop, which caused out-of-bounds `NaN` values and skipped indices; initially tried patching the return with `maxProfit ?? 0` rather than fixing the root cause; needed Hint 2 to locate the bug; and had minor TypeScript style rough edges (local `maxProfit` shadows the function name `maxProfit`, inconsistent semicolons and spacing).",
+        "score": 2,
+        "skill": "coding"
+      },
+      {
+        "did": "Accurately traced `[4, 9, 2, 6, 1, 5]` step by step when asked (aside from a brief slip mentioning profit `-1` when price `1` updated `left` to `right`), correctly stated O(n) time and justified O(1) space complexity using constant scalar variables, and used `console.log` to inspect `NaN` and skipped indices after Hint 2.",
+        "missing": "Did not dry-run code before running tests, tried a guess-and-patch fix (`maxProfit ?? 0`) instead of tracing the failing `[8, 6, 5, 3]` case until prompted twice, and proposed no edge cases when explicitly asked (skipping single-day, empty input, flat duplicates, zero price, and profit on the last day) before asking to move on to follow-ups.",
+        "score": 2,
+        "skill": "verification"
+      }
+    ],
+    "strengths": [
+      "Translated Hint 1 into a clean, optimal O(n) time / O(1) space two-pointer solution that passed all 9/9 test cases (including hidden cases) without falling into the global-min-before-max trap.",
+      "Accurately walked through the non-trivial `[4, 9, 2, 6, 1, 5]` example step by step and clearly justified both O(n) time and O(1) space complexity.",
+      "Stayed persistent and coachable—removed debug logs before finishing, returned in wrap-up to take a shot at the streaming follow-up, and asked to learn the key trick before ending."
+    ],
+    "verdict": "lean no hire"
+  },
+  "mode": "coding",
+  "title": "Coding: Best Time to Buy and Sell Stock",
+  "company_name": "",
+  "company": "",
+  "job_description": "",
+  "source_url": "",
+  "focus": [],
+  "num_questions": 8,
+  "max_follow_ups": 2,
+  "brain": "agy",
+  "model": "",
+  "voice": "af_heart",
+  "problem_source": "specific",
+  "problem": "best-time-to-buy-and-sell-stock",
+  "lang": "ts",
+  "level": "easy",
+  "minutes": 45,
+  "hints": true,
+  "case": "",
+  "problem_note": "the problem you chose",
+  "code": "export function maxProfit(prices: number[]): number {\n  let maxProfit: number = 0;\n  let left = 0;\n  for (let right = 0; right < prices.length; right++) {\n      if (prices[left] > prices[right]) {\n        left = right\n      }\n      const profit = prices[right] - prices[left]\n      maxProfit = Math.max(maxProfit, profit)\n  }\n  return  maxProfit \n}\n",
+  "started_at": "2026-12-15T15:53:12",
+  "phase": "wrap_up",
+  "phase_log": [
+    {
+      "phase": "clarify",
+      "at": 0
+    },
+    {
+      "phase": "approach",
+      "at": 19
+    },
+    {
+      "phase": "code",
+      "at": 580
+    },
+    {
+      "phase": "test",
+      "at": 1604
+    },
+    {
+      "phase": "follow_up",
+      "at": 1979
+    },
+    {
+      "phase": "wrap_up",
+      "at": 2358
+    }
+  ],
+  "runs": [
+    {
+      "at": 1080,
+      "kind": "examples",
+      "summary": "1/2 cases passed",
+      "details": "case 2: input [[8, 6, 5, 3]] expected 0, got null",
+      "new": false
+    },
+    {
+      "at": 1149,
+      "kind": "examples",
+      "summary": "1/2 cases passed",
+      "details": "case 2: input [[8, 6, 5, 3]] expected 0, got null",
+      "new": false
+    },
+    {
+      "at": 1282,
+      "kind": "examples",
+      "summary": "1/2 cases passed",
+      "details": "case 2: input [[8, 6, 5, 3]] expected 0, got null\nprinted: 5\nNaN",
+      "new": false
+    },
+    {
+      "at": 1324,
+      "kind": "examples",
+      "summary": "1/2 cases passed",
+      "details": "case 2: input [[8, 6, 5, 3]] expected 0, got null\nprinted: right 0\nright 1\nright 2\nright 4\n5\nright 0\nright 1\nright 3\nNaN",
+      "new": false
+    },
+    {
+      "at": 1383,
+      "kind": "examples",
+      "summary": "1/2 cases passed",
+      "details": "case 2: input [[8, 6, 5, 3]] expected 0, got null\nprinted: right 0\nright 1\nright 2\nright 4\nright 0\nright 1\nright 3",
+      "new": false
+    },
+    {
+      "at": 1424,
+      "kind": "examples",
+      "summary": "2/2 cases passed",
+      "details": "printed: right 0\nright 1\nright 2\nright 3\nright 4\nright 5\nright 0\nright 1\nright 2\nright 3",
+      "new": false
+    },
+    {
+      "at": 1940,
+      "kind": "examples",
+      "summary": "2/2 cases passed",
+      "details": "",
+      "new": false
+    }
+  ],
+  "hints_given": [
+    {
+      "at": 504,
+      "text": "Sure. In the brute force approach, for any given sell day, you check every earlier day as a possible buy day. If you already decided to sell on a particular day, which single earlier day actually matters?"
+    },
+    {
+      "at": 1284,
+      "text": "Take a look at what happens on the last element of eight, six, five, three. When the right pointer is at the last index, what value does it get set to inside your if statement?"
+    }
+  ],
+  "notes": [
+    {
+      "at": 19,
+      "phase": "approach",
+      "note": "Candidate asked no clarifying questions during clarify phase; nudged forward into approach."
+    },
+    {
+      "at": 133,
+      "phase": "approach",
+      "note": "Candidate silent for 90 seconds during approach; checked in briefly to encourage thinking aloud."
+    },
+    {
+      "at": 225,
+      "phase": "approach",
+      "note": "Candidate began proposing looping through the prices array one by one; asked what they would do at each step."
+    },
+    {
+      "at": 248,
+      "phase": "approach",
+      "note": "Candidate's explanation of the loop body was brief and unclear; asked them to walk through it on the first example."
+    },
+    {
+      "at": 294,
+      "phase": "approach",
+      "note": "Candidate proposed two variables starting at index 0 and index + 1; asked how they move to clarify if this is brute force or linear two-pointer."
+    },
+    {
+      "at": 326,
+      "phase": "approach",
+      "note": "Candidate described the O(n^2) nested-loop brute force and recognized its quadratic time complexity; pushed back to ask if we can do better."
+    },
+    {
+      "at": 444,
+      "phase": "approach",
+      "note": "Candidate silent for 90+ seconds after brute-force pushback; checked in and offered a hint if needed without giving one yet."
+    },
+    {
+      "at": 504,
+      "phase": "approach",
+      "note": "Candidate asked for a hint to optimize past O(n^2); gave Hint 1 asking which single earlier buy day actually matters for a given sell day."
+    },
+    {
+      "at": 580,
+      "phase": "code",
+      "note": "Approach phase passed planned 8 minutes without arriving at O(n) after Hint 1; gave a time check and moved to coding phase so candidate can get started."
+    },
+    {
+      "at": 700,
+      "phase": "code",
+      "note": "Candidate silent with no code edits for 90+ seconds in code phase; checked in briefly to see if they are ready to start coding or want another hint."
+    },
+    {
+      "at": 903,
+      "phase": "code",
+      "note": "Candidate worked out the optimal O(n) sliding window / two-pointer approach using Hint 1 (updating left pointer to right when right price is lower, otherwise computing profit); encouraged them to implement it."
+    },
+    {
+      "at": 1097,
+      "phase": "code",
+      "note": "Candidate stated O(n) time complexity, implemented the two-pointer solution, and ran examples (1/2 passed; case 2 [8, 6, 5, 3] returned null/NaN because mutating right = left + 1 inside the for loop goes out of bounds and skips elements with right++). Staying quiet to let them debug."
+    },
+    {
+      "at": 1166,
+      "phase": "code",
+      "note": "Candidate tried patching return with `maxProfit ?? 0` (which does not catch NaN) instead of tracing the root cause; prompted them to trace the failing second example step by step with their pointers."
+    },
+    {
+      "at": 1284,
+      "phase": "code",
+      "note": "Candidate stuck on the failing case for 3+ minutes (silent for 2 minutes); gave a debugging nudge asking what value the right pointer gets set to inside the if statement on the last element."
+    },
+    {
+      "at": 1336,
+      "phase": "code",
+      "note": "Candidate added console.log statements for right and maxProfit, removed the ?? 0 workaround, and saw NaN along with skipped right indices in the output. Staying quiet while they digest and fix the bug."
+    },
+    {
+      "at": 1396,
+      "phase": "code",
+      "note": "Candidate removed console.log(maxProfit) and re-ran with the same failing result; continuing to listen while they investigate the logged right values."
+    },
+    {
+      "at": 1438,
+      "phase": "code",
+      "note": "Candidate fixed the bug by removing `right = left + 1` and passed 2/2 example cases; debug console.log is still present and they have not announced they are done yet, so listening."
+    },
+    {
+      "at": 1604,
+      "phase": "test",
+      "note": "Candidate removed the debug console.log, walked through their logic, and announced completion. Transitioned to test phase and asked them to trace through the first example step by step and run the updated code."
+    },
+    {
+      "at": 1799,
+      "phase": "test",
+      "note": "Candidate traced [4, 9, 2, 6, 1, 5] step by step accurately (aside from a small slip saying profit is -1 when price=1 moves left to right); they appear mid-sentence and haven't pressed Run yet, so listening."
+    },
+    {
+      "at": 1921,
+      "phase": "test",
+      "note": "Candidate finished the step-by-step trace and checked audio; confirmed I can hear them, asked them to run the cleaned-up code, and asked what edge cases they would test."
+    },
+    {
+      "at": 1949,
+      "phase": "test",
+      "note": "Candidate ran the cleaned-up code and passed 2/2 example cases; listening while they respond to the edge cases question."
+    },
+    {
+      "at": 1979,
+      "phase": "follow_up",
+      "note": "Candidate did not identify edge cases when asked and requested moving to follow-up; moved to follow_up phase and asked for space complexity since they had only stated O(n) time."
+    },
+    {
+      "at": 2042,
+      "phase": "follow_up",
+      "note": "Candidate accurately stated and justified O(1) space complexity using only constant scalar variables. Asked Follow-up 1 (unlimited buy-and-sell transactions holding at most one share at a time)."
+    },
+    {
+      "at": 2161,
+      "phase": "follow_up",
+      "note": "Candidate silent for 90+ seconds on Follow-up 1; checked in briefly and noted they can just talk through their intuition verbally."
+    },
+    {
+      "at": 2188,
+      "phase": "follow_up",
+      "note": "Candidate stated they did not have a solution for Follow-up 1 (unlimited transactions); pivoted cleanly to Follow-up 2 (unbounded stream plus tracking the winning buy and sell day indices)."
+    },
+    {
+      "at": 2225,
+      "phase": "follow_up",
+      "note": "Candidate uttered brief ambiguous words (\"Done. Done.\" — possibly thinking filler or signaling done); listening briefly to see if they continue answering Follow-up 2."
+    },
+    {
+      "at": 2288,
+      "phase": "follow_up",
+      "note": "Candidate asked to clarify Follow-up 2; rephrased the streaming constraint and buy/sell day tracking requirement in simpler, clearer language."
+    },
+    {
+      "at": 2358,
+      "phase": "wrap_up",
+      "note": "Follow-up phase passed planned 5 minutes with silence after clarifying Follow-up 2; moved to wrap_up phase and invited candidate questions."
+    },
+    {
+      "at": 2393,
+      "phase": "wrap_up",
+      "note": "Candidate asked to answer the streaming follow-up; welcomed them to share their idea with time remaining while staying in wrap_up phase."
+    },
+    {
+      "at": 2457,
+      "phase": "wrap_up",
+      "note": "Candidate recognized that tracking two variables works over a stream without storing the array; probed the key subtlety of preserving the winning buy and sell days when a new low arrives late in the stream."
+    },
+    {
+      "at": 2486,
+      "phase": "wrap_up",
+      "note": "Candidate finished explaining their streaming approach (restating updating max on higher profit and moving pointer on new low, without explicitly separating candidate minDay from bestBuyDay); thanked them and asked if they have any questions before wrapping up."
+    },
+    {
+      "at": 2528,
+      "phase": "wrap_up",
+      "note": "Candidate asked during wrap-up how to handle the streaming follow-up; briefly explained keeping the candidate minimum day separate from the winning buy and sell days, and asked if they had any other questions."
+    },
+    {
+      "at": 2570,
+      "phase": "wrap_up",
+      "note": "Candidate had no further questions and asked to end the session; thanked them and ended the interview cleanly."
+    }
+  ],
+  "code_sent": "814192bfa173eb4c6474bcff26af16aead37f900",
+  "last_turn_at": 2570,
+  "ended_at": "2026-12-15T16:36:02",
+  "final_run": {
+    "ok": 9,
+    "judged": 9,
+    "passed": true,
+    "summary": "9/9 cases passed",
+    "details": ""
+  },
+  "phase_times": [
+    {
+      "id": "clarify",
+      "label": "Problem and clarify",
+      "planned": 240,
+      "spent": 19
+    },
+    {
+      "id": "approach",
+      "label": "Approach",
+      "planned": 480,
+      "spent": 561
+    },
+    {
+      "id": "code",
+      "label": "Code",
+      "planned": 1200,
+      "spent": 1024
+    },
+    {
+      "id": "test",
+      "label": "Test",
+      "planned": 300,
+      "spent": 375
+    },
+    {
+      "id": "follow_up",
+      "label": "Follow-up",
+      "planned": 300,
+      "spent": 379
+    },
+    {
+      "id": "wrap_up",
+      "label": "Wrap-up",
+      "planned": 180,
+      "spent": 212
+    }
+  ]
+}
