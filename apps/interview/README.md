@@ -39,11 +39,11 @@ Or run it in Docker with the website: `make run` (after `make interview-setup` o
 | `interview/review_jobs.py` | Runs one Ask or Fix page at a time in the background, for the website's comment cards |
 | `interview/review_server.py` | The comment agent on 127.0.0.1:8767 (`make review-agent`; `make run` and `make fe` start it): `/api/status` and `/api/review/fix`, the same routes this app serves. It runs on the host so claude and agy work when the website is in Docker on macOS |
 | `interview/brains.py` | Runs `claude -p` or `agy -p` headless and continues the conversation (`--resume` / `-r`) |
-| `interview/speech.py` | Kokoro TTS and Parakeet STT, loaded on first use |
+| `interview/speech.py` | Kokoro TTS, loaded on first use. Parakeet STT behind `/api/stt` is no longer used by the page and loads only if called |
 | `interview/handbook.py` | Reads `concepts/`: written pages, TL;DRs, and what each track README plans |
 | `interview/sessions.py` | Saves each interview under `interviews/<date>-<slug>/` |
 | `scripts/vendor.py` | Downloads Excalidraw and React (pinned, sha512-checked) into `static/vendor/`, which git ignores; run by `make interview-setup` |
-| `static/` | The page: plain HTML, CSS and JavaScript, no build step. The coding room's editor is a textarea over a highlighted copy of its text (`CodeEditor` in `app.js`): indentation keys, no autocomplete. Live captions: `LiveTranscript` in `app.js` cuts the mic audio into phrases at 600 ms pauses and transcribes each one while you talk |
+| `static/` | The page: plain HTML, CSS and JavaScript, no build step. The coding room's editor is a textarea over a highlighted copy of its text (`CodeEditor` in `app.js`): indentation keys, no autocomplete. Speech to text: `LiveTranscript` in `app.js` uses Chrome's Web Speech API (`SpeechRecognition`, audio goes to Google's recogniser, so it needs Chrome and the internet) and starts a new listening session whenever Chrome ends one |
 
 ## Settings (`.env`)
 
@@ -66,7 +66,7 @@ Intel i5-11320H (4 cores, 8 threads), 7.6 GB RAM, no GPU, WSL2, 2026-12-06:
 |---|---|
 | Kokoro int8: speak a 10 s question | 3.2 s (first sentence plays after ~0.8 s) |
 | Parakeet int8: transcribe a 35 s answer | 2.5 s, 2.2 % word error rate, ~1.6 GB RAM |
-| Live captions: text behind your voice | ~1 s; final text ready when you stop the mic |
+| Live captions (Parakeet, before Chrome speech): text behind your voice | ~1 s; final text ready when you stop the mic |
 | `claude -p` (Sonnet 5.5), one interview turn | ~4 s |
 | `agy -p`, one interview turn | 10–17 s |
 | Plan from a job description | ~30 s |

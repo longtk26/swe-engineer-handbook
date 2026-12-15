@@ -71,129 +71,102 @@ const voice = {
 };
 
 // ---- speech in: live captions ------------------------------------------------------------------
-// The mic's audio is resampled to 16 kHz in the page and cut into phrases at short pauses. Each finished
-// phrase goes to /api/stt (Parakeet) while you keep talking, and the phrase in progress is re-read about
-// once a second, so your words appear as you speak. You still stop the mic yourself.
+// Speech to text is Chrome's Web Speech API (SpeechRecognition): Chrome sends the audio to Google's recogniser and
+// gives words back while you talk (interim) and in fixed form at each pause (final). Chrome ends a listening session
+// after a pause or about a minute, so a new one starts on its own while the mic is on. You still stop the mic yourself.
 
-const TAP = `registerProcessor("tap", class extends AudioWorkletProcessor {
-  process(inputs) { const ch = inputs[0][0]; if (ch) this.port.postMessage(ch.slice(0)); return true; }
-});`;
-
-function sttPcm(samples) {
-  return fetch("/api/stt", { method: "POST", headers: { "Content-Type": "audio/pcm;rate=16000" }, body: samples.buffer })
-    .then((r) => (r.ok ? r.json() : { text: "" })).then((d) => d.text || "").catch(() => "");
-}
-
-function concat(frames) {
-  const out = new Float32Array(frames.reduce((n, f) => n + f.length, 0));
-  let at = 0;
-  for (const f of frames) { out.set(f, at); at += f.length; }
-  return out;
-}
+const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+const CAN_RECORD = !!Recognition;
+const FATAL = new Set(["not-allowed", "service-not-allowed", "audio-capture", "language-not-supported"]);
 
 class LiveTranscript {
-  static FRAME = 320; // 20 ms at 16 kHz
-  constructor(rate, onText) {
-    this.ratio = rate / 16000; this.pos = 0; this.prev = 0; this.acc = [];
+  constructor(onText) {
     this.onText = onText;
-    this.phrases = []; this.pending = [];
-    this.cur = []; this.preroll = []; this.speaking = false; this.silence = 0; this.noise = 0.003;
-    this.interim = ""; this.interimBusy = false; this.lastInterim = 0;
-    this.gen = 0; // bumped by reset(): transcripts still on their way for cleared speech are dropped
+    this.done = []; // final text from earlier listening sessions
+    this.final = ""; this.interim = ""; // the current session
+    this.on = false; this.rec = null; this.lastHeard = 0;
   }
-  resample(x) { // linear interpolation from the device rate to 16 kHz; v = [prev, ...x]
-    const out = [];
-    const n = x.length;
-    let pos = this.pos;
-    while (pos <= n - 1) {
-      const i = Math.floor(pos), f = pos - i, a = i === 0 ? this.prev : x[i - 1];
-      out.push(a + (x[i] - a) * f);
-      pos += this.ratio;
-    }
-    this.pos = pos - n; this.prev = x[n - 1];
-    return out;
+  start() { // resolves when Chrome is listening; rejects if it can't (mic blocked, no speech service)
+    this.on = true;
+    return new Promise((resolve, reject) => this.listen(resolve, reject));
   }
-  push(chunk) {
-    for (const v of this.resample(chunk)) this.acc.push(v);
-    while (this.acc.length >= LiveTranscript.FRAME) this.frame(Float32Array.from(this.acc.splice(0, LiveTranscript.FRAME)));
+  listen(resolve, reject) {
+    const rec = new Recognition();
+    rec.lang = "en-US"; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 1;
+    let failed = null;
+    this.skip = 0; this.count = 0; // results of this session already handed over, and all results so far
+    rec.onstart = () => resolve?.();
+    rec.onresult = (e) => {
+      if (rec !== this.rec) return;
+      let fin = "", mid = "";
+      for (let i = this.skip; i < e.results.length; i++) {
+        const r = e.results[i];
+        r.isFinal ? (fin += r[0].transcript) : (mid += r[0].transcript);
+      }
+      this.count = e.results.length;
+      this.final = fin.trim(); this.interim = mid.trim(); this.lastHeard = Date.now();
+      this.emit();
+    };
+    rec.onerror = (e) => { failed = e.error; if (FATAL.has(e.error)) { this.on = false; reject?.(new Error(e.error)); } };
+    rec.onend = () => {
+      if (rec !== this.rec) return;
+      this.commit();
+      this.rec = null;
+      this.ended?.(); this.ended = null;
+      if (!this.on) return;
+      // "no-speech" after a long silence is normal; a network error waits a moment before trying again
+      setTimeout(() => this.on && !this.rec && this.listen(), failed === "network" ? 1000 : 50);
+    };
+    this.rec = rec;
+    rec.start();
   }
-  frame(f) {
-    let e = 0;
-    for (const v of f) e += v * v;
-    const rms = Math.sqrt(e / f.length);
-    const loud = rms > Math.max(0.01, this.noise * 3);
-    if (!this.speaking) {
-      if (!loud) this.noise = 0.95 * this.noise + 0.05 * rms;
-      this.preroll.push(f);
-      if (this.preroll.length > 15) this.preroll.shift(); // keep 300 ms before the first sound
-      if (loud) { this.speaking = true; this.silence = 0; this.cur = this.preroll; this.preroll = []; }
-      return;
-    }
-    this.cur.push(f);
-    this.silence = loud ? 0 : this.silence + 20;
-    const ms = this.cur.length * 20;
-    if (this.silence >= 600 || ms >= 20000) return this.endPhrase(); // a pause, or a very long phrase
-    if (ms > 600 && !this.interimBusy && Date.now() - this.lastInterim > 1000) this.refresh();
+  commit() { // the session's words become part of the transcript; a guess still in progress is kept as said
+    const t = [this.final, this.interim].filter(Boolean).join(" ");
+    if (t) this.done.push(t);
+    this.final = ""; this.interim = ""; this.skip = this.count;
   }
-  endPhrase() {
-    const audio = concat(this.cur);
-    this.cur = []; this.speaking = false; this.silence = 0;
-    const phrase = { text: this.interim }; // show the last guess until the final text arrives
-    this.phrases.push(phrase);
-    const gen = this.gen;
-    this.interim = "";
-    this.pending.push(sttPcm(audio).then((t) => { if (gen === this.gen) { phrase.text = t; this.emit(); } }));
+  stopSession(hard) { // end the current session; Chrome first fixes the words it heard (stop), or drops them (abort)
+    const rec = this.rec;
+    if (!rec) return Promise.resolve();
+    return new Promise((resolve) => {
+      const t = setTimeout(() => { // Chrome never said it ended: carry on without it
+        if (this.rec === rec) { this.commit(); this.rec = null; this.ended = null; if (this.on) this.listen(); }
+        resolve();
+      }, 2000);
+      this.ended = () => { clearTimeout(t); resolve(); };
+      hard ? rec.abort() : rec.stop();
+    });
   }
-  refresh() {
-    this.interimBusy = true; this.lastInterim = Date.now();
-    const n = this.phrases.length, gen = this.gen;
-    sttPcm(concat(this.cur)).then((t) => {
-      if (gen === this.gen && this.speaking && this.phrases.length === n) { this.interim = t; this.emit(); }
-    }).finally(() => { this.interimBusy = false; });
-  }
+  get speaking() { return !!this.interim || Date.now() - this.lastHeard < 800; }
+  text() { return [...this.done, this.final, this.interim].filter(Boolean).join(" "); }
   reset() { // forget everything said so far and keep listening
-    this.gen++;
-    this.phrases = []; this.pending = []; this.cur = []; this.preroll = [];
-    this.speaking = false; this.silence = 0; this.interim = "";
+    const rec = this.rec;
+    this.done = []; this.final = ""; this.interim = "";
+    if (rec) { this.rec = null; rec.abort(); this.listen(); }
     this.emit();
   }
-  text() { return [...this.phrases.map((p) => p.text), this.interim].filter(Boolean).join(" "); }
   async take() { // hand over what was said so far and keep listening (the coding interview's mic stays on)
-    if (this.speaking && this.cur.length) this.endPhrase();
-    const taken = this.phrases.splice(0), waits = this.pending.splice(0);
-    await Promise.all(waits);
+    if (this.interim) await this.stopSession(false); // a sentence in progress: let Chrome finish it first
+    else this.commit();
+    const t = this.done.splice(0).join(" ");
     this.emit();
-    return taken.map((p) => p.text).filter(Boolean).join(" ");
+    return t;
   }
-  emit() { this.onText(this.text()); }
   async finish() {
-    if (this.speaking && this.cur.length) this.endPhrase();
-    await Promise.all(this.pending);
-    this.interim = "";
+    this.on = false;
+    await this.stopSession(false);
     return this.text();
   }
+  emit() { this.onText(this.text()); }
 }
 
 const mic = {
-  stream: null, ctx: null, live: null, on: false,
-  async open() {
-    this.stream ||= await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
-    if (!this.ctx) {
-      const ctx = new AudioContext();
-      await ctx.audioWorklet.addModule(URL.createObjectURL(new Blob([TAP], { type: "text/javascript" })));
-      const tap = new AudioWorkletNode(ctx, "tap");
-      const mute = ctx.createGain();
-      mute.gain.value = 0;
-      ctx.createMediaStreamSource(this.stream).connect(tap).connect(mute).connect(ctx.destination); // pulled, silent
-      tap.port.onmessage = (e) => this.on && this.live?.push(e.data);
-      this.ctx = ctx;
-    }
-    await this.ctx.resume();
-  },
+  live: null, on: false,
   async start(onText) {
-    await this.open();
-    this.live = new LiveTranscript(this.ctx.sampleRate, onText);
+    if (!CAN_RECORD) throw new Error("speech recognition needs Chrome");
+    this.live = new LiveTranscript(onText);
     this.on = true;
+    try { await this.live.start(); } catch (e) { this.live = null; this.on = false; throw e; }
   },
   clear() { this.live?.reset(); },
   take() { return this.live ? this.live.take() : Promise.resolve(""); },
@@ -424,7 +397,8 @@ async function startInterview(s, btn) {
   btn.disabled = true;
   btn.textContent = "Connecting to the interviewer…";
   try {
-    await navigator.mediaDevices.getUserMedia({ audio: true }).then((st) => (mic.stream = st)).catch(() => null);
+    // ask for the mic now, so Chrome's permission prompt doesn't interrupt the first answer
+    await navigator.mediaDevices?.getUserMedia({ audio: true }).then((st) => st.getTracks().forEach((t) => t.stop())).catch(() => null);
     const r = await post(`/api/sessions/${s.id}/start`);
     ({ coding: codingRoomView, design: designRoomView, drill: drillRoomView }[s.mode] || roomView)(await api(`/api/sessions/${s.id}`), r.say);
   } catch (e) { alert(e.message); btn.disabled = false; btn.textContent = "Start the interview"; }
@@ -549,7 +523,7 @@ function roomView(s, sayNow) {
 
   s.turns.forEach((t) => addLog(t.role, t.text));
   label();
-  const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
+  const canRecord = CAN_RECORD;
   if (!canRecord) setMode("type", "This browser can't record here, so you can type your answers instead.");
   else setMode(localStorage.answerMode === "type" ? "type" : "speak");
   render(
@@ -1036,7 +1010,7 @@ function codingRoomView(s, sayNow) {
           h("div", { class: "card" }, output)))),
   );
   if (lastSay) speak(lastSay);
-  const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
+  const canRecord = CAN_RECORD;
   if (canRecord && localStorage.answerMode !== "type") toggleMic();
   else micState.textContent = "Type what you would say, then Send.";
 }
@@ -1093,7 +1067,7 @@ function codingReportView(s) {
 (async () => {
   try {
     status = await api("/api/status");
-    document.getElementById("status").textContent = `${status.pages} handbook pages · ${status.brains.join(", ") || "no CLI found"} · ${status.stt_model.replace("nemo-", "")}`;
+    document.getElementById("status").textContent = `${status.pages} handbook pages · ${status.brains.join(", ") || "no CLI found"} · ${CAN_RECORD ? "Chrome speech" : "no speech recognition: type"}`;
   } catch { /* the server is down: the route will show the error */ }
   route();
 })();
@@ -1392,7 +1366,7 @@ function designRoomView(s, sayNow) {
   );
   mountBoard();
   if (lastSay) speak(lastSay);
-  const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
+  const canRecord = CAN_RECORD;
   if (canRecord && localStorage.answerMode !== "type") toggleMic();
   else micState.textContent = "Type what you would say, then Send.";
 }
@@ -1533,7 +1507,7 @@ function drillRoomView(s, sayNow) {
   const micState = h("span", { class: "small muted" });
   const hint = h("p", { class: "small muted" });
   const err = h("p", { class: "error small" });
-  const canRecord = !!(navigator.mediaDevices?.getUserMedia && window.AudioWorkletNode);
+  const canRecord = CAN_RECORD;
 
   async function toggleMic(forceOn) {
     err.textContent = "";

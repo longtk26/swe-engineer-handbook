@@ -78,12 +78,12 @@ def _recognize(wave: np.ndarray, settings: Settings) -> str:
 
 
 def warm_up(settings: Settings) -> None:
-    """Load both models in the background, so the first question and answer don't wait for them."""
+    """Load the voice in the background, so the first question doesn't wait for it. Parakeet isn't preloaded: the
+    page now uses Chrome's speech recognition, and the model loads only if /api/stt is called."""
 
     def run():
         try:
             _kokoro().create("Ready.", voice=settings.tts_voice, speed=1.0, lang="en-us")
-            _parakeet(settings)
         except Exception as e:  # noqa: BLE001 - reported when the model is first really used
             print(f"warm-up skipped: {e}", flush=True)
 
