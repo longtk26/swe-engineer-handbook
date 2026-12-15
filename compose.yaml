@@ -77,8 +77,6 @@ services:
       - ${HOME}/.claude:/home/me/.claude
       - ${CLAUDE_JSON:-/dev/null}:/home/me/.claude.json
       - ${HOME}/.gemini:/home/me/.gemini
-      # The Parakeet speech model, downloaded once by make interview-setup.
-      - ${HOME}/.cache/huggingface:/home/me/.cache/huggingface
     ports:
       - "127.0.0.1:${INTERVIEW_PORT:-8765}:8765"
     healthcheck:

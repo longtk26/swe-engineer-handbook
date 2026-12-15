@@ -47,7 +47,7 @@ help: ## List the targets
 run: ## Everything in Docker: reader :3100, API :8090, interviews :8765 (first run builds images; make stop ends it)
 	@docker info > /dev/null 2>&1 || (echo "Docker is not running" && exit 1)
 	@grep -qsE '^INTERVIEW_ENABLED=(true|1|yes|on)$$' $(INTERVIEW_DIR)/.env || echo "note: interviews are off until apps/interview/.env has INTERVIEW_ENABLED=true (make interview-setup creates it)"
-	@mkdir -p $(HOME)/.claude $(HOME)/.gemini $(HOME)/.cache/huggingface reviews
+	@mkdir -p $(HOME)/.claude $(HOME)/.gemini reviews
 	$(COMPOSE) up -d --build --wait
 	@if [ "$$(uname -s)" = Darwin ]; then $(MAKE) --no-print-directory review-agent-bg; fi
 	@echo
@@ -87,7 +87,7 @@ migrate: ## Apply pending migrations (needs the migrate CLI: brew install golang
 db-stop: ## Stop Postgres (data is kept in a Docker volume)
 	cd $(API_DIR) && docker compose stop postgres
 
-interview-setup: ## One-time setup for interview practice: Python env, Kokoro and Parakeet models, the Excalidraw whiteboard
+interview-setup: ## One-time setup for interview practice: Python env, the Kokoro voice model, the Excalidraw whiteboard
 	bash $(INTERVIEW_DIR)/scripts/setup.sh
 
 interview: ## Interview practice on :8765, local only (needs INTERVIEW_ENABLED=true in apps/interview/.env)

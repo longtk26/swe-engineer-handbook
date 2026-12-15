@@ -1,10 +1,9 @@
 """HTTP API and static page. Local only: binds to 127.0.0.1 by default and never ships with the website."""
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
-from starlette.concurrency import run_in_threadpool
 
 from . import brains, coding, design, drill, dsa, engine, handbook, review_server, sessions, speech
 from .config import STATIC, Settings
@@ -107,7 +106,6 @@ def create_app(settings: Settings) -> FastAPI:
             "default_brain": settings.brain,
             "voice": settings.tts_voice,
             "speed": settings.tts_speed,
-            "stt_model": settings.stt_model,
             "pages": len(handbook.pages()),
             "whiteboard": (STATIC / "vendor" / "excalidraw" / "excalidraw.production.min.js").is_file(),
         }
@@ -134,16 +132,6 @@ def create_app(settings: Settings) -> FastAPI:
             raise HTTPException(400, "nothing to say")
         wav = speech.synthesize(body.text, body.voice or settings.tts_voice, body.speed or settings.tts_speed)
         return Response(wav, media_type="audio/wav")
-
-    @app.post("/api/stt")
-    async def stt(request: Request):
-        audio = await request.body()
-        if not audio:
-            raise HTTPException(400, "no audio")
-        raw = request.headers.get("content-type", "").startswith("audio/pcm")  # live phrases: f32le, 16 kHz
-        if raw and len(audio) % 4:
-            raise HTTPException(400, "raw audio must be float32 samples")
-        return {"text": await run_in_threadpool(speech.transcribe, audio, settings, raw)}
 
     @app.post("/api/extract")
     def extract(body: Import):

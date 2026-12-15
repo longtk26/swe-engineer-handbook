@@ -38,7 +38,6 @@ class Settings:
     brain: str
     claude_model: str
     agy_model: str
-    stt_model: str
     tts_voice: str
     tts_speed: float
 
@@ -56,7 +55,6 @@ def load() -> Settings:
         brain=get("INTERVIEW_BRAIN", "claude"),
         claude_model=get("CLAUDE_MODEL", CLAUDE_MODEL),
         agy_model=env.get("AGY_MODEL", ""),
-        stt_model=get("STT_MODEL", "nemo-parakeet-tdt-0.6b-v2"),
         tts_voice=get("TTS_VOICE", "af_heart"),
         tts_speed=float(get("TTS_SPEED", "1.0")),
     )

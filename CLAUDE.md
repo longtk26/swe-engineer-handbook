@@ -17,7 +17,7 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | `PRODUCT.md`, `DESIGN.md` | Design standard for the website: who it's for and what it can do; tokens and rules for how it looks |
 | `apps/api/` | Go Gin API that reads the Markdown and serves it under `/api/v1` ([F06](docs/features/F06-handbook-website.md)) |
 | `apps/web/` | Next.js website that renders the handbook (F06) |
-| `apps/interview/` | Local mock-interview app: Python, Kokoro TTS, Parakeet STT, `claude`/`agy` as the interviewer; never deployed ([F07](docs/features/F07-interview-practice.md)) |
+| `apps/interview/` | Local mock-interview app: Python, Kokoro TTS, Chrome speech recognition, `claude`/`agy` as the interviewer; never deployed ([F07](docs/features/F07-interview-practice.md)) |
 | `practice/dsa/` | DSA problems: `problem.md`, `tests.json` and the owner's solutions, one folder each; `runner.py` behind `make dsa` ([F08](docs/features/F08-dsa-and-coding-interviews.md), format in its `README.md`) |
 | `interviews/` | Saved interview sessions (plan, transcript, feedback), one folder each (F07) |
 | `reviews/` | The owner's review comments from the local website, one JSON file per page at its path under `concepts/` ([F10](docs/features/F10-local-review.md)) |

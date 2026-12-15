@@ -7,12 +7,12 @@ Runs only on your machine. No API key: the interviewer is your logged-in `claude
 ## Run it
 
 ```bash
-make interview-setup   # once: Python env (uv), Kokoro voice (~120 MB), Parakeet speech model (~650 MB), Excalidraw (~6 MB)
+make interview-setup   # once: Python env (uv), Kokoro voice (~120 MB), Excalidraw (~6 MB)
 # set INTERVIEW_ENABLED=true in apps/interview/.env
 make interview         # then open http://localhost:8765 (from Windows too, under WSL2)
 ```
 
-Needs `uv`, `ffmpeg`, and `claude` or `agy` logged in.
+Needs `uv`, and `claude` or `agy` logged in. Use Chrome: speech to text is its Web Speech API.
 
 Or run it in Docker with the website: `make run` (after `make interview-setup` once, for the models, the whiteboard and `.env`). The container (`Dockerfile`, `docker-entrypoint.sh`) holds Python, ffmpeg, Node and the packages; it mounts the repository, so interviews and drafted pages land in your working folder as your user. It also mounts your `claude` and `agy` binaries with their logins (`~/.claude`, `~/.claude.json`, `~/.gemini`) and the Hugging Face cache with the speech model. In the container, code runs without the network sandbox (`unshare` isn't allowed there); time and memory limits still apply. Use headphones, so the mic doesn't pick up the interviewer's voice.
 
@@ -39,7 +39,7 @@ Or run it in Docker with the website: `make run` (after `make interview-setup` o
 | `interview/review_jobs.py` | Runs one Ask or Fix page at a time in the background, for the website's comment cards |
 | `interview/review_server.py` | The comment agent on 127.0.0.1:8767 (`make review-agent`; `make run` and `make fe` start it): `/api/status` and `/api/review/fix`, the same routes this app serves. It runs on the host so claude and agy work when the website is in Docker on macOS |
 | `interview/brains.py` | Runs `claude -p` or `agy -p` headless and continues the conversation (`--resume` / `-r`) |
-| `interview/speech.py` | Kokoro TTS, loaded on first use. Parakeet STT behind `/api/stt` is no longer used by the page and loads only if called |
+| `interview/speech.py` | Kokoro TTS, loaded on first use |
 | `interview/handbook.py` | Reads `concepts/`: written pages, TL;DRs, and what each track README plans |
 | `interview/sessions.py` | Saves each interview under `interviews/<date>-<slug>/` |
 | `scripts/vendor.py` | Downloads Excalidraw and React (pinned, sha512-checked) into `static/vendor/`, which git ignores; run by `make interview-setup` |
@@ -55,7 +55,6 @@ Or run it in Docker with the website: `make run` (after `make interview-setup` o
 | `INTERVIEW_BRAIN` | `claude` | Default interviewer: `claude` or `agy` (switchable per interview) |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | claude always uses this model, for every step |
 | `AGY_MODEL` | empty | Empty uses agy's own default (`~/.gemini/antigravity-cli/settings.json`); the setup page can override it per interview |
-| `STT_MODEL` | `nemo-parakeet-tdt-0.6b-v2` | Or `whisper-base` on a machine with little free RAM |
 | `TTS_VOICE`, `TTS_SPEED` | `af_heart`, `1.0` | Any Kokoro English voice: `af_*`, `am_*` (American), `bf_*`, `bm_*` (British) |
 
 ## Measured on this machine
@@ -65,8 +64,6 @@ Intel i5-11320H (4 cores, 8 threads), 7.6 GB RAM, no GPU, WSL2, 2026-12-06:
 | Step | Time |
 |---|---|
 | Kokoro int8: speak a 10 s question | 3.2 s (first sentence plays after ~0.8 s) |
-| Parakeet int8: transcribe a 35 s answer | 2.5 s, 2.2 % word error rate, ~1.6 GB RAM |
-| Live captions (Parakeet, before Chrome speech): text behind your voice | ~1 s; final text ready when you stop the mic |
 | `claude -p` (Sonnet 5.5), one interview turn | ~4 s |
 | `agy -p`, one interview turn | 10–17 s |
 | Plan from a job description | ~30 s |

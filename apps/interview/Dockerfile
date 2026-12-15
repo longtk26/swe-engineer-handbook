@@ -1,12 +1,12 @@
 # Interview practice for make run (compose.yaml at the repository root). The image holds only the tools and
-# the Python packages: the handbook is mounted at /handbook, and the claude and agy CLIs, their logins and
-# the speech models come from this machine (see compose.yaml).
+# the Python packages: the handbook is mounted at /handbook, and the claude and agy CLIs and their logins
+# come from this machine (see compose.yaml).
 FROM node:22-bookworm-slim AS node
 FROM ghcr.io/astral-sh/uv:0.11.15 AS uv
 
 FROM python:3.12-slim-bookworm
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ffmpeg ca-certificates \
+    && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 # Node runs TypeScript solutions in the coding interview (practice/dsa/runner.py).
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
