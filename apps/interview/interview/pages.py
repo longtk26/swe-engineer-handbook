@@ -27,14 +27,15 @@ class Result:
     path: str
     summary: str
     notes: list[str] = field(default_factory=list)  # what still needs the owner: unrendered or missing diagrams
+    data: dict = field(default_factory=dict)  # the whole JSON reply, for callers with their own schema
 
 
-def write(brain: str, prompt: str, *, model: str = "", timeout: int = DRAFT_TIMEOUT) -> Result:
+def write(brain: str, prompt: str, *, model: str = "", timeout: int = DRAFT_TIMEOUT, schema: dict | None = None) -> Result:
     reply = brains.ask(
-        brain, prompt, cwd=REPO, model=model, schema=prompts.DRAFT_SCHEMA, tools="edit", timeout=timeout
+        brain, prompt, cwd=REPO, model=model, schema=schema or prompts.DRAFT_SCHEMA, tools="edit", timeout=timeout
     )
     data = reply.data or {}
-    result = Result(path=data.get("path", ""), summary=data.get("summary", ""))
+    result = Result(path=data.get("path", ""), summary=data.get("summary", ""), data=data)
     if result.path and (REPO / result.path).is_file():
         result.notes = _diagrams(brain, model, reply.session, REPO / result.path)
     return result

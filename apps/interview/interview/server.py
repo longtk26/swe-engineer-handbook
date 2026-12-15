@@ -6,7 +6,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
 
-from . import brains, coding, design, drill, dsa, engine, handbook, sessions, speech
+from . import brains, coding, design, drill, dsa, engine, handbook, review_server, sessions, speech
 from .config import STATIC, Settings
 
 
@@ -238,6 +238,9 @@ def create_app(settings: Settings) -> FastAPI:
     def coding_code(sid: str, body: Code):
         run(coding.save_code, sid, body.code)
         return {"ok": True}
+
+    # Local review (F10): on Linux the website's review bar runs claude or agy through this app.
+    review_server.add_routes(app, settings)
 
     @app.get("/health")
     def health():

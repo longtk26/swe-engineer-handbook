@@ -1,0 +1,28 @@
+{
+  "page": "concepts/dsa/02-arrays-and-hashing/frequency-counting-and-bucket-sort.md",
+  "comments": [
+    {
+      "id": "c4ec72c35",
+      "quote": "Count how often each value appears, in a hash map or, for a small alphabet, a fixed array of counters. Equal counts mean the same multiset (anagrams); a canonical key such as the sorted letters or the tuple of counts groups items that are equal up to order. To rank values by frequency, put each value into the bucket of its count and read the buckets from the top: O(n), because no count can exceed n.",
+      "prefix": "TL;DR ",
+      "suffix": " Why it matters \"How many times does eac",
+      "heading": "",
+      "body": "I don't understand the whole of this document. What do it transfer to me, i don't have any context to understand",
+      "status": "resolved",
+      "createdAt": "2026-12-15T06:17:06Z",
+      "resolvedAt": "2026-12-15T06:20:49Z",
+      "thread": [
+        {
+          "by": "agy",
+          "text": "This page teaches one core coding-interview pattern for problems about how often items appear, such as checking anagrams or finding the most frequent values. Instead of recounting inside a loop, you scan the input once to build a count map: for `\"banana\"`, that gives `{a: 3, n: 2, b: 1}`. From there, you can compare two words' counts to check if they are anagrams, or give each word a shared label like its sorted letters (`\"tea\"` and `\"eat\"` both become `\"aet\"`) to group anagrams together. To rank items by frequency faster than sorting, make an array of \"buckets\" numbered by count—put `a` in bucket 3, `n` in bucket 2, and `b` in bucket 1—then read from the highest bucket down. The top of this page packs all three tricks into dense jargon without a warm-up problem, so let me know if you want the page rewritten to build up from a concrete example.",
+          "at": "2026-12-15T06:17:38Z"
+        },
+        {
+          "by": "agy",
+          "text": "I rewrote the page from the top so it builds up from concrete examples instead of opening with dense jargon. The TL;DR now states the core idea in plain words, and a new 'The problem' section shows why recounting in a loop (O(n²)) or sorting (O(n log n)) breaks down on 100,000 items. Under 'How it works', each step walks through a tiny example (\"banana\", \"tea\"/\"eat\", and [4, 4, 4, 6, 6, 9]) before naming terms like anagrams and canonical key, and the bucket-sort diagram now has an 'In short' summary plus numbered steps explaining why it runs in O(n).",
+          "at": "2026-12-15T06:20:49Z"
+        }
+      ]
+    }
+  ]
+}

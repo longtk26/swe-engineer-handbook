@@ -10,6 +10,8 @@ import { PageHeader } from "@/features/handbook/components/PageHeader";
 import { Pager } from "@/features/handbook/components/Pager";
 import { renderMarkdown } from "@/features/handbook/lib/markdown/render";
 import { sectionHref, trackHref } from "@/features/handbook/lib/routes";
+import { ReviewLayer } from "@/features/review/components/ReviewLayer";
+import { isReviewEnabled } from "@/features/review/lib/review-enabled";
 
 /**
  * Reading must work without JavaScript (DESIGN.md Floor, PRODUCT.md principle 5). A Suspense
@@ -91,7 +93,13 @@ export default async function ConceptPage({ params }: PageProps<"/[track]/[secti
       {rendered ? (
         <>
           <MobileToc headings={rendered.headings} />
-          <Article sourcePath={page.sourcePath}>{rendered.content}</Article>
+          {isReviewEnabled() && page.sourcePath ? (
+            <ReviewLayer path={page.sourcePath}>
+              <Article sourcePath={page.sourcePath}>{rendered.content}</Article>
+            </ReviewLayer>
+          ) : (
+            <Article sourcePath={page.sourcePath}>{rendered.content}</Article>
+          )}
         </>
       ) : (
         <p className="mx-auto max-w-[66ch] text-body-lg">

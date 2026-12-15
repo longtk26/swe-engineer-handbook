@@ -1,7 +1,7 @@
 # PRODUCT.md: SWE Engineer Handbook (website)
 
 > Strategy for design decisions. Visual values live in DESIGN.md.
-> Last reviewed: 2026-12-04
+> Last reviewed: 2026-12-15
 
 ## 1. Product in one line
 
@@ -21,7 +21,7 @@ Primary user: **Owner**. When needs conflict, the owner's review and reading flo
 Ranked by importance. Each line: trigger -> steps -> success state.
 
 1. **Refresh a concept:** wants to recall a topic -> home -> track -> section -> concept page -> reads the TL;DR, answers the self-check, opens the answers -> knows the topic again.
-2. **Review a draft:** a new page was written -> opens the track overview -> finds pages marked draft -> reads the page end to end, diagrams included -> decides to approve it or ask for changes (the decision itself is made in git, not on the site, in this version).
+2. **Review a draft:** a new page was written -> opens the track overview -> finds pages marked draft -> reads the page end to end, diagrams included -> decides to approve it or ask for changes. On the owner's machine (local review, [F10](docs/features/F10-local-review.md)) both happen on the page: Approve in the review bar, or highlight text and comment; claude or agy fix the comments and the page reloads with the fix. On the public site the decision is made in git.
 3. **Read a section in order:** wants to study a whole section -> section overview -> first concept -> "next" link through every page of the section -> reaches the end of the section.
 4. **Open a shared link:** a visitor gets a link to one concept -> reads it -> follows a Related link or the sidebar to a nearby concept.
 
@@ -48,12 +48,13 @@ New project: the user's agreed scope is the evidence until the API exists. Swap 
 | Link from a page to its source file on GitHub ("Edit on GitHub") | Inferred | The repository goes to GitHub in W4 of F06 | Helps journey 2: the owner reviews on the site and edits in git |
 | Search | Planned | F06 "Later" | Do not design now |
 | Progress dashboard | Planned | F06 "Later" | Do not design now; the track overview already shows counts |
-| Approve or request changes from the site | Planned | F06 "Later" | Do not design now |
+| Approve a page from the site | Confirmed, local only | Owner request, 2026-12-15; `POST /api/v1/review/approve` in [F10](docs/features/F10-local-review.md), only when `REVIEW_ENABLED` is on | Only on the owner's machine (`make run`, `make be` + `make fe`). Sets `approved` and `last_reviewed` and updates the track README. Never on the public site |
+| Highlight text and leave review comments or questions, and have claude or agy answer and fix them from the page | Confirmed, local only | Owner request, 2026-12-15 ("I will not run any command, just interact on the UI"; "could I talk with it in that window too?"); `/api/v1/review/comments`, `reviews/*.json` and the comment agent's `/api/review/fix` in F10 | Only the owner, only on their machine. A conversation in the comment's own card: Ask answers, Fix page changes the page. Not visitor comments |
 | Quiz mode | Planned | Feature ideas in [docs/features/README.md](docs/features/README.md) | Do not design now |
 | Accounts, login, personal settings beyond theme | Absent | User decision: public, no login, 2026-12-04 | Do not design |
 | "My experience" section on concept pages | Absent | Owner decision, 2026-12-04: pages hold only what helps the reader understand fast | Removed from the template and every page |
-| Comments, likes, ratings, newsletter, analytics banners | Absent | Not in scope | Do not design |
-| Editing content on the site | Absent | F06 rule: the site never changes the Markdown | Do not design |
+| Visitor comments, likes, ratings, newsletter, analytics banners | Absent | Not in scope | Do not design. The owner's local review comments (above) are not shown to visitors |
+| Editing content on the site | Absent | F06 rule: the public site never changes the Markdown | Do not design. Local review changes only a page's status; the text changes come from claude or agy |
 
 ## 5. Surfaces & register
 
@@ -98,7 +99,7 @@ There is no marketing site. The home page is the table of contents, not a pitch.
 
 - **Accessibility:** WCAG 2.2 AA in both light and dark mode (Inferred). The site is fully usable from the keyboard, and fold-out answers work with a screen reader.
 - **Locales:** English only, left to right. Dates written as `YYYY-MM-DD`, as in the frontmatter.
-- **Regulation and trust:** none. The site is public, so it must never show the owner's private notes beyond what the Markdown holds.
+- **Regulation and trust:** none. The site is public, so it must never show the owner's private notes beyond what the Markdown holds, and never offers a control that writes to the repository: those exist only in local review (F10).
 - **Platforms and performance:** current desktop and mobile browsers; pages are server-rendered on Vercel; a phone on a slow network is the performance target (Inferred).
 - **Existing brand:** none; there is no logo. Diagrams already use a fixed calm palette by role ([F04](docs/features/F04-diagrams.md)), and the site must sit well next to it.
 - **Content format:** Markdown files in this repository are the source of truth. The site cannot require extra fields or markup in the pages.
@@ -113,5 +114,5 @@ The UI may show only what comes from the Markdown files and the counts derived f
 ## 11. Open questions & mismatches
 
 - The API host (Render, Fly.io or Railway) is chosen at deploy time (W4); it doesn't affect the design.
-- Search, progress dashboard, review actions and quiz mode are Planned. They get a design when they are scheduled.
+- Search, progress dashboard and quiz mode are Planned. They get a design when they are scheduled. Review actions are designed for local review only (F10).
 - Status emoji in the Markdown tables (⬜ 📝 🔁 ✅ ↪) are for reading in an editor. The site shows status from the frontmatter with its own labels and icons, so the emoji are not rendered as icons.

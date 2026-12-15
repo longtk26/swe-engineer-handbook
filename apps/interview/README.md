@@ -35,6 +35,9 @@ Or run it in Docker with the website: `make run` (after `make interview-setup` o
 | `interview/whiteboard.py` | Reads an Excalidraw scene as text for the interviewer: shapes, labelled arrows, free text, and what changed |
 | `interview/rounds.py` | What the timed rounds (coding, design, drill) share: phase times, the clock line, the per-session turn lock |
 | `interview/prompts.py` | Every prompt and the JSON schema each reply must match |
+| `interview/review_fix.py` | Answers or fixes the owner's review comments on one page ([F10](../../docs/features/F10-local-review.md)) and records the replies in each comment's thread; `make review-fix` runs it from a terminal |
+| `interview/review_jobs.py` | Runs one Ask or Fix page at a time in the background, for the website's comment cards |
+| `interview/review_server.py` | The comment agent on 127.0.0.1:8767 (`make review-agent`; `make run` and `make fe` start it): `/api/status` and `/api/review/fix`, the same routes this app serves. It runs on the host so claude and agy work when the website is in Docker on macOS |
 | `interview/brains.py` | Runs `claude -p` or `agy -p` headless and continues the conversation (`--resume` / `-r`) |
 | `interview/speech.py` | Kokoro TTS and Parakeet STT, loaded on first use |
 | `interview/handbook.py` | Reads `concepts/`: written pages, TL;DRs, and what each track README plans |
@@ -48,6 +51,7 @@ Or run it in Docker with the website: `make run` (after `make interview-setup` o
 |---|---|---|
 | `INTERVIEW_ENABLED` | `false` | The server refuses to start unless `true` |
 | `INTERVIEW_HOST`, `INTERVIEW_PORT` | `127.0.0.1`, `8765` | Where the page is served |
+| `REVIEW_AGENT_HOST`, `REVIEW_AGENT_PORT` | `127.0.0.1`, `8767` | Where the comment agent listens (it doesn't need `INTERVIEW_ENABLED`) |
 | `INTERVIEW_BRAIN` | `claude` | Default interviewer: `claude` or `agy` (switchable per interview) |
 | `CLAUDE_MODEL` | `claude-sonnet-5-5` | claude always uses this model, for every step |
 | `AGY_MODEL` | empty | Empty uses agy's own default (`~/.gemini/antigravity-cli/settings.json`); the setup page can override it per interview |

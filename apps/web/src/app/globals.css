@@ -493,3 +493,18 @@
     }
   }
 }
+
+/*
+ * Local review (F10): text with an open comment, painted with the CSS Custom Highlight API so the
+ * article's DOM is never changed. Warning colours, because a comment asks for a change (DESIGN.md Colors).
+ */
+::highlight(review-open) {
+  background-color: color-mix(in oklch, var(--warning-soft), var(--warning) 12%);
+  text-decoration: underline 2px var(--warning);
+  text-underline-offset: 3px;
+}
+::highlight(review-active) {
+  background-color: color-mix(in oklch, var(--warning-soft), var(--warning) 30%);
+  text-decoration: underline 2px var(--warning);
+  text-underline-offset: 3px;
+}

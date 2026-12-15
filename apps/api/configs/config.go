@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/joho/godotenv"
 )
@@ -35,11 +36,21 @@ func LoadConfig() (*Config, error) {
 			DBName:   getEnv("DB_NAME", "handbook"),
 		},
 		Content: ContentConfig{Dir: contentDir},
+		Review:  ReviewConfig{Enabled: isOn(os.Getenv("REVIEW_ENABLED"))},
 		Logger: LoggerConfig{
 			Level:  getEnv("LOG_LEVEL", "info"),
 			Format: getEnv("LOG_FORMAT", "console"),
 		},
 	}, nil
+}
+
+// isOn reads a yes/no switch: true, 1, yes and on (any case) turn it on.
+func isOn(value string) bool {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "true", "1", "yes", "on":
+		return true
+	}
+	return false
 }
 
 func getEnv(key string, fallback string) string {

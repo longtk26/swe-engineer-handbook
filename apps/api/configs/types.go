@@ -21,6 +21,12 @@ type ContentConfig struct {
 	Dir string
 }
 
+// ReviewConfig turns on local review (F10): approving pages and leaving comments from the website,
+// which writes into concepts/ and reviews/. Only for the owner's own machine, never on Render.
+type ReviewConfig struct {
+	Enabled bool
+}
+
 type LoggerConfig struct {
 	Level  string // debug | info | warn | error
 	Format string // console | json
@@ -30,6 +36,7 @@ type Config struct {
 	Server   ServerConfig
 	Database DatabaseConfig
 	Content  ContentConfig
+	Review   ReviewConfig
 	Logger   LoggerConfig
 }
 

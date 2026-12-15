@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| Done | [F02 Concept page template](F02-concept-template.md), [F05 Progress tracking](F05-progress-tracking.md), [F07 Interview practice](F07-interview-practice.md), [F08 DSA and coding interviews](F08-dsa-and-coding-interviews.md), [F09 System design and design interviews](F09-system-design-and-design-interviews.md) |
+| Done | [F02 Concept page template](F02-concept-template.md), [F05 Progress tracking](F05-progress-tracking.md), [F07 Interview practice](F07-interview-practice.md), [F08 DSA and coding interviews](F08-dsa-and-coding-interviews.md), [F09 System design and design interviews](F09-system-design-and-design-interviews.md), [F10 Local review](F10-local-review.md) |
 
 ## In short
 
@@ -30,9 +30,9 @@ Only you can move a page to approved. Any change from Claude sends it back to dr
 1. Claude writes one section (about 4 to 10 pages) and sets each page to `draft`.
 2. You read them. Git shows exactly what was added or changed.
 3. For each page, either:
-   - accept it: set `status: approved` and `last_reviewed: YYYY-MM-DD` at the top of the page, or ask Claude to do it, or
-   - ask for changes: tell Claude what to change, in chat or as a note in the page (see below).
-4. Claude rewrites the pages you flagged, sets them back to `draft`, and you review again.
+   - accept it: click **Approve** on the local website ([F10](F10-local-review.md)), or set `status: approved` and `last_reviewed: YYYY-MM-DD` at the top of the page yourself, or
+   - ask for changes: highlight the text on the local website and leave a comment ([F10](F10-local-review.md)), or tell Claude what to change in chat, or leave a note in the page (see below).
+4. Claude (or agy) rewrites the pages you flagged, or fixes your comments and marks them resolved (the `handbook-review` skill, `make review-fix`), sets them back to `draft`, and you review again.
 5. Claude updates the progress table in the track's README ([F05](F05-progress-tracking.md)).
 
 **Leaving a note in a page.** Write it where it applies, in this form, and Claude removes it once it's handled:
@@ -44,7 +44,7 @@ Only you can move a page to approved. Any change from Claude sends it back to dr
 
 ## Rules
 
-- Claude never sets `approved`.
+- Claude never sets `approved`. The Approve button on the local website is yours.
 - One section per round, so each review stays small.
 - An approved page that Claude changes goes back to `draft`, even for a small change.
 

@@ -357,6 +357,66 @@ Steps:
 When done, reply with only a JSON object: {{"path": "{path}", "summary": "<one sentence on what changed>"}}."""
 
 
+
+REVIEW_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "path": {"type": "string"},
+        "summary": {"type": "string"},
+        "replies": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {"id": {"type": "string"}, "text": {"type": "string"}, "resolved": {"type": "boolean"}},
+                "required": ["id", "text", "resolved"],
+            },
+        },
+    },
+    "required": ["path", "summary", "replies"],
+}
+
+
+def review_turn(path: str, comments: str, mode: str, page_text: str = "") -> str:
+    """One turn on the owner's review comments (F10). mode "answer": reply only, change nothing.
+    mode "fix": change the page as the conversation asks, then say what changed."""
+    common = f"""The owner is reviewing the handbook page {path} and left comments on it: each quotes the text it is about
+(the rendered text, so Markdown marks such as ** or ` may sit inside it in the source), the heading above it, and a
+conversation: the owner's first message, then any replies and follow-ups.
+
+{comments}
+
+Reply to the owner's latest message in each conversation, like a patient senior engineer: plain words, short
+sentences, 2-5 sentences unless they ask for more. Many messages are questions about something the owner doesn't
+understand yet: answer correctly (check official docs on the web when you aren't sure), with a tiny example when it
+helps. Don't edit reviews/*.json: the app records your replies."""
+    if mode == "answer":
+        return f"""{common}
+
+Only answer: don't change any file. Here is the page as it is now:
+
+<page path="{path}">
+{page_text}
+</page>
+
+Reply with only a JSON object: {{"path": "{path}", "summary": "<one short sentence>", "replies": [{{"id": "<comment
+id>", "text": "<your reply>", "resolved": false}}]}} with one reply per conversation above."""
+    return f"""{common}
+
+Now change the page as the conversations ask. Steps:
+1. Read CLAUDE.md, .agents/skills/handbook-writing/SKILL.md and the page.
+2. For each conversation, find the quoted text under its heading and make the change the owner asks for. If they
+   asked a question, add the explanation to the page where a reader would have the same question. Change only what
+   the conversations ask, plus what that change forces (a Self-check answer, a Related link both ways).
+3. {_DIAGRAM_STEP}
+   Only when a conversation asks for a new or changed diagram.
+4. Set the page's frontmatter status to draft if it was approved or needs-rewrite, and update its row and the
+   **Progress:** line in the track README (CLAUDE.md Review workflow). Never set approved.
+{_HEADLESS_RULES}
+
+When done, reply with only a JSON object: {{"path": "{path}", "summary": "<one sentence on what changed>",
+"replies": [{{"id": "<comment id>", "text": "<what you changed for it, or the answer and where you added it>",
+"resolved": true}}]}} with one reply per conversation; "resolved": false, with the reason, for one you couldn't do."""
+
 CHECK_DIAGRAMS_SCHEMA = {
     "type": "object",
     "properties": {"fixed": {"type": "array", "items": {"type": "string"}}},

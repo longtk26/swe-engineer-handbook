@@ -21,3 +21,7 @@
 
 # Books kept locally: purchased copies, never committed (F09)
 System Design Interview VOL 1 BUY.pdf
+
+# The comment agent that make run and make fe start in the background (F10)
+.review-agent.pid
+.review-agent.log

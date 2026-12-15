@@ -20,19 +20,21 @@ A personal software engineering handbook, written in Markdown. The owner reads i
 | `apps/interview/` | Local mock-interview app: Python, Kokoro TTS, Parakeet STT, `claude`/`agy` as the interviewer; never deployed ([F07](docs/features/F07-interview-practice.md)) |
 | `practice/dsa/` | DSA problems: `problem.md`, `tests.json` and the owner's solutions, one folder each; `runner.py` behind `make dsa` ([F08](docs/features/F08-dsa-and-coding-interviews.md), format in its `README.md`) |
 | `interviews/` | Saved interview sessions (plan, transcript, feedback), one folder each (F07) |
-| `Makefile` | `make run` starts everything in Docker (`compose.yaml`: Postgres, API :8090, website :3100, interviews :8765; `make stop`, `make logs`); `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3100) run the website for development; `make check`, `make test`; `make interview-setup` and `make interview` run interview practice on :8765 (off unless `INTERVIEW_ENABLED=true`); `make dsa p=<slug>` runs a DSA problem |
+| `reviews/` | The owner's review comments from the local website, one JSON file per page at its path under `concepts/` ([F10](docs/features/F10-local-review.md)) |
+| `Makefile` | `make run` starts everything in Docker (`compose.yaml`: Postgres, API :8090, website :3100, interviews :8765; `make stop`, `make logs`); `make be` (Postgres + migrations + API on :8090) and `make fe` (website on :3100) run the website for development; `make check`, `make test`; `make interview-setup` and `make interview` run interview practice on :8765 (off unless `INTERVIEW_ENABLED=true`); `make dsa p=<slug>` runs a DSA problem; `make review-fix` fixes open review comments headless (F10). `make run` and `make be` + `make fe` turn on local review (`REVIEW_ENABLED`) and start the comment agent on :8767 (`make review-agent`), which runs claude/agy on the host for the comment cards |
 | `render.yaml`, `apps/web/vercel.json`, `.github/workflows/ci.yml` | Deploy (API on Render, web on Vercel) and CI; steps in F06 "Deploy" |
-| `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json`, and the handbook's own `handbook-writing` (linked into `.claude/skills/`) |
+| `.agents/skills/` | Installed skills (`drawio`, `nextjs-skills`, `gin-skills`, `product-design`), locked in `skills-lock.json`, and the handbook's own `handbook-writing` and `handbook-review` (linked into `.claude/skills/`) |
 | `scripts/diagrams.py` | `make diagrams`: renders `diagrams/*.mmd` into `.drawio.svg`, with PNGs to check in `.diagram-check/` ([F04](docs/features/F04-diagrams.md)) |
 | `AGENTS.md` | A link to this file, so agy reads the same rules |
 
 ## Skills
 
-Claude Code doesn't load the skills in `.agents/skills/` on its own (only `handbook-writing`, linked into `.claude/skills/`). agy finds them there. Before starting work, read the `SKILL.md` of every skill the task touches:
+Claude Code doesn't load the skills in `.agents/skills/` on its own (only `handbook-writing` and `handbook-review`, linked into `.claude/skills/`). agy finds them there. Before starting work, read the `SKILL.md` of every skill the task touches:
 
 | Task | Skill |
 |---|---|
 | Writing or rewriting any handbook page | `handbook-writing`: problem first, short blocks, a diagram with an **In short:** summary |
+| Fixing the owner's review comments (`reviews/`) | `handbook-review`: find the quote, fix it, add a reply to the comment's thread and mark it resolved |
 | Any diagram | `drawio` (and the Mermaid or XML reference it links to) |
 | A docs website or other Next.js code | `nextjs-skills` |
 | Go backend code or examples | `gin-skills` |
@@ -56,12 +58,13 @@ Claude Code doesn't load the skills in `.agents/skills/` on its own (only `handb
 
 ## Review workflow
 
-- A new or rewritten page gets `status: draft`. Only the owner sets `approved`.
+- A new or rewritten page gets `status: draft`. Only the owner sets `approved` (in the page, or with the Approve button of local review, [F10](docs/features/F10-local-review.md)).
 - Adding or updating links in a page's Related section keeps its status, approved included. Any other change to an approved page sets it back to `draft` for the owner to review again.
 - When the owner asks for changes, set `needs-rewrite`, rewrite, then set `draft` again.
 - After changing a page's status, update the progress table in the track's README.
 - Deliver one section per round, so each review stays small.
 - `make redraft p=<page> [brain=claude|agy] [notes="…"]` rewrites a draft or needs-rewrite page headless with either CLI, diagrams included.
+- The owner's comments from the local website live in `reviews/`. The owner usually talks to claude or agy in the comment's card (Ask answers, Fix page changes the page), through the comment agent; in a chat, use the `handbook-review` skill: reply in each comment's thread and resolve it, never delete one, and a changed page goes back to `draft`.
 - Details: [docs/features/F03-review-workflow.md](docs/features/F03-review-workflow.md).
 
 ## Diagrams

@@ -1,6 +1,6 @@
 # Everything on this machine, in Docker: `make run` (it fills in the variables below), `make stop`.
 #   reader     http://localhost:3100   Next.js, built from the API when the container starts
-#   API        http://localhost:8090   Go, reads concepts/ and README.md from this folder at start
+#   API        http://localhost:8090   Go, reads concepts/ and README.md from this folder; local review on (F10)
 #   interview  http://localhost:8765   F07 interview practice, with your claude and agy logins
 # These three listen on 127.0.0.1 only. The project name matches apps/api/docker-compose.yml, so make db and
 # make run share one Postgres and its data volume.
@@ -14,13 +14,20 @@ services:
     build:
       context: .
       dockerfile: apps/api/Dockerfile
+    # Your user, so pages approved and comments saved from the website (F10) are yours.
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
     environment:
       DATABASE_URL: postgres://postgres:postgres@postgres:5432/handbook?sslmode=disable
       ENV: production
       LOG_FORMAT: console
+      # Local review (F10): approve pages and comment on them from the website. Never set on Render.
+      REVIEW_ENABLED: ${REVIEW_ENABLED:-true}
     volumes:
-      # The live content instead of the copy baked into the image: restart the api to pick up edits.
-      - ./concepts:/content/concepts:ro
+      # The live content instead of the copy baked into the image. In review mode the API writes here
+      # (approved pages, track progress, comments) and reloads pages changed on disk by itself;
+      # with REVIEW_ENABLED=false, restart the api to pick up edits.
+      - ./concepts:/content/concepts
+      - ./reviews:/content/reviews
       - ./README.md:/content/README.md:ro
     ports:
       - "127.0.0.1:${API_PORT:-8090}:8090"
@@ -37,6 +44,11 @@ services:
     build: apps/web
     environment:
       HANDBOOK_API_URL: http://api:8090
+      # Shows the review bar (F10); read when the container builds the site at start.
+      REVIEW_ENABLED: ${REVIEW_ENABLED:-true}
+      # The comment agent that runs claude or agy for the review bar: on macOS make run starts it on this
+      # machine (host.docker.internal); on Linux the interview container serves it.
+      REVIEW_AGENT_URL: ${REVIEW_AGENT_URL:-http://interview:8765}
     ports:
       - "127.0.0.1:${FE_PORT:-3100}:3100"
     depends_on:

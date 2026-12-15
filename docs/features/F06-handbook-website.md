@@ -2,7 +2,7 @@
 
 | Status | Related features |
 |---|---|
-| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F02 Concept page template](F02-concept-template.md), [F04 Diagrams](F04-diagrams.md), [F05 Progress tracking](F05-progress-tracking.md), [F08 DSA and coding interviews](F08-dsa-and-coding-interviews.md) |
+| In progress | [F01 Handbook structure](F01-handbook-structure.md), [F02 Concept page template](F02-concept-template.md), [F04 Diagrams](F04-diagrams.md), [F05 Progress tracking](F05-progress-tracking.md), [F08 DSA and coding interviews](F08-dsa-and-coding-interviews.md), [F10 Local review](F10-local-review.md) |
 
 ## In short
 
@@ -27,7 +27,7 @@ Pushing to GitHub redeploys both apps, so the site always shows what's in the re
 
 **Decisions made (2026-12-04):**
 
-- **First version: reader only.** Progress dashboard, review actions, search and quiz mode come later.
+- **First version: reader only.** Progress dashboard, search and quiz mode come later. Review actions (approve, comments) exist only on your machine: [F10](F10-local-review.md).
 - **Public, no login.** The template's users and auth modules are removed.
 - **Markdown is the source of truth.** Postgres stores only data derived from it, or data that isn't content.
 - **Look: a calm docs reader.** Quiet, readable, sidebar navigation, light and dark mode. Written down in `PRODUCT.md` and `DESIGN.md` at the repository root.
@@ -111,4 +111,4 @@ Things to know:
 | W3 Local stack ✓ | Postgres in Docker Compose, `make be` and `make fe` at the repository root |
 | W4 Deploy (in progress) | API Dockerfile, GitHub repository, Neon database, API on Render, Fly.io or Railway, web on Vercel, CI for lint and tests |
 
-Later: progress dashboard ([F05](F05-progress-tracking.md) on the web), review from the UI ([F03](F03-review-workflow.md)), search, quiz mode.
+Later: progress dashboard ([F05](F05-progress-tracking.md) on the web), search, quiz mode. Review from the UI is local only ([F10](F10-local-review.md)).
