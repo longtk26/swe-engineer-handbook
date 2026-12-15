@@ -10,46 +10,69 @@ last_reviewed:
 
 # Frequency counting and bucket sort
 
-> **TL;DR:** Count how often each value appears, in a hash map or, for a small alphabet, a fixed array of counters. Equal counts mean the same multiset (anagrams); a canonical key such as the sorted letters or the tuple of counts groups items that are equal up to order. To rank values by frequency, put each value into the bucket of its count and read the buckets from the top: O(n), because no count can exceed n.
+> **TL;DR:** Many interview problems ask how often each item appears — checking anagrams, grouping matching words, or finding the most common values. Scan the input once to build a count table (a hash map, or a 26-slot array for lowercase letters) in O(n) time instead of recounting inside a loop. To rank items by frequency faster than sorting, place each item into a "bucket" indexed by its count and read from the highest bucket down: O(n), because no count can exceed n.
 
-## Why it matters
+## The problem
 
-"How many times does each thing appear?" sits under a large family of problems: anagrams, the most common items, the first unique character, whether one string can be built from another's letters. Counting in one O(n) pass replaces nested loops and repeated `count()` calls, and bucket sort turns "sort by frequency" from O(n log n) into O(n), which is the usual follow-up question.
+Suppose you have 100,000 product IDs, or a list of words, and need to answer questions about how often each item appears. Do two words use the exact same letters in a different order (like `"listen"` and `"silent"`, called **anagrams**)? Which 3 IDs show up most?
+
+The obvious ways get slow fast. Calling `nums.count(x)` inside a loop scans the whole list for every item — up to 10 billion checks for 100,000 items, or O(n²). Sorting the data first (or sorting `(value, count)` pairs to find the top 3) costs O(n log n), and interviewers usually ask if you can reach O(n).
+
+*How do we count, compare, group, and rank items by frequency in linear time?*
 
 ## How it works
 
-### Count once
+Start by counting every item in one pass. From that count table, you can compare two inputs, group matching items under a shared label, or rank items by frequency without sorting.
 
-Walk the input once and add one to the value's counter: `Counter(items)` in Python, or `m.set(x, (m.get(x) ?? 0) + 1)` in TypeScript. For lowercase English letters, a 26-slot array indexed by `ord(c) - ord("a")` does the same in O(1) space, since its size doesn't grow with the input.
+### 1. Count once
 
-### Compare counts
+Recounting an item inside a loop repeats the same scan. Walk the input once and add 1 to each value's counter: for `"banana"`, one pass gives `{b: 1, a: 3, n: 2}` in O(n) time.
 
-Two strings are anagrams exactly when they have the same length and the same count for every letter. Comparing two 26-slot arrays is O(26) = O(1); building them is O(n). Sorting both strings and comparing also works, but costs O(n log n).
+| Storage | How it works | Space | When to use |
+|---|---|---|---|
+| **Hash map** (`Counter` / `Map`) | Maps each distinct value to its count | O(n) worst case | Numbers, strings, or any characters |
+| **26-slot array** | Maps `'a'`–`'z'` to `0`–`25` via `ord(ch) - ord("a")` | O(1) — fixed size | Lowercase English letters only |
 
-### Group by a canonical key
+### 2. Compare two inputs by their counts
 
-To group items that are "the same up to order", map each one to a **canonical key** that is equal for all members of a group, then collect the items in a hash map from key to list:
+Sorting two words to check if they are anagrams costs O(n log n). Instead, build each word's count table in O(n) time and compare the tables.
 
-| Key | Cost per word of length k | Example for `"tea"` |
+Two strings are anagrams if they have the same length and the same count for every letter. `"tea"` and `"eat"` both give `{a: 1, e: 1, t: 1}`, so they match; `"tab"` has `b: 1` instead of `e: 1`. Comparing two 26-slot arrays always checks 26 slots — O(1) — keeping the whole check O(n).
+
+### 3. Group matching items with a canonical key
+
+Given `["tea", "eat", "tan", "nat", "bat"]`, comparing every pair of words to group anagrams takes O(n²) work.
+
+Instead, map each word to a **canonical key** — a shared label that is identical for every word in a group and different for other groups. Store a hash map from `key -> list of words`, so `"tea"` and `"eat"` land in the same list in one pass.
+
+| Canonical key | Cost per word of length k | Example for `"tea"` and `"eat"` |
 |---|---|---|
-| The sorted letters | O(k log k) | `"aet"` |
-| The 26 letter counts | O(k) | `(1, 0, 0, 0, 1, …, 1, …)` as a tuple in Python, or `"1,0,0,0,1,…"` as a string in TypeScript |
+| **Sorted letters** | O(k log k) | Both become `"aet"` |
+| **26 letter counts** | O(k) | `(1, 0, 0, 0, 1, …, 1, …)` tuple (Python) or `"1,0,0,0,1,…"` string (TypeScript) |
 
-### Bucket sort by frequency
+### 4. Rank by frequency with bucket sort
+
+Once you have a count table, sorting all `(value, count)` pairs to find the `k` most frequent values costs O(n log n). You can reach O(n) by using the counts themselves as array indexes.
 
 ![Counting 4 4 4 6 6 9, putting each value in the bucket of its count, and reading the top two](diagrams/bucket-sort-top-k.drawio.svg)
 
-Counts run from 1 to n, so an array of n + 1 buckets has a place for every possible count, and reading it from the end visits values from most to least frequent.
+**In short:** no item can appear more than `n` times in an input of length `n`, so drop each item into the bucket numbered by its count and read from the highest bucket down instead of sorting.
 
-| Way to get the k most frequent | Time | When |
+1. **Count (`nums → counts`):** scan `[4, 4, 4, 6, 6, 9]` once to build `{4: 3, 6: 2, 9: 1}` in O(n).
+2. **Bucket (`counts → buckets by count`):** make `n + 1` empty lists (buckets `0..6`) and put each value in its count's bucket — `4` in bucket `3`, `6` in `2`, `9` in `1`.
+3. **Read from the top (`buckets → k = 2`):** walk buckets from `n` down to `1` and stop after `k` items: bucket `3` gives `4`, bucket `2` gives `6`, returning `[4, 6]`.
+
+Even with a loop over buckets and an inner loop over each bucket's items, step 3 is O(n) total. Each distinct value sits in only one bucket, so the inner loop visits at most `n` items across all buckets combined.
+
+| Way to get the k most frequent | Time | When to use |
 |---|---|---|
-| Sort all (value, count) pairs by count | O(n log n) | Simplest to write |
-| A heap that keeps the k best | O(n log k) | k is much smaller than n, or the data streams in |
+| Sort all `(value, count)` pairs by count | O(n log n) | Simplest to write first |
+| A heap that keeps the k best | O(n log k) | `k` is much smaller than `n`, or the data streams in |
 | Buckets indexed by count | O(n) | The follow-up asks for better than O(n log n) |
 
 ## In practice
 
-Order the characters of a string from most to least frequent, using buckets. Characters with the same count can come in any order.
+Order the characters of a string from most to least frequent, using buckets. Characters with the same count can appear in any order.
 
 ```python
 from collections import Counter
@@ -75,15 +98,17 @@ function byFrequency(s: string): string {
   const buckets: string[][] = Array.from({ length: s.length + 1 }, () => []);
   for (const [ch, c] of counts) buckets[c].push(ch);
   let out = "";
-  for (let c = s.length; c > 0; c--) for (const ch of buckets[c]) out += ch.repeat(c);
+  for (let c = s.length; c > 0; c--) {
+    for (const ch of buckets[c]) out += ch.repeat(c);
+  }
   return out;
 }
 console.log(byFrequency("banana")); // aaannb
 ```
 
-The same three steps (count, bucket, read from the top) solve "the k most frequent values" by stopping after k values.
+The same three steps (count, bucket, read from the top) solve "the k most frequent values" by stopping as soon as you collect `k` items.
 
-Grouping with a count key, in Python:
+Grouping anagrams with a 26-count canonical key, in Python and TypeScript:
 
 ```python
 from collections import defaultdict
@@ -101,11 +126,26 @@ print(group_by_letters(["tea", "eat", "tan", "nat", "bat"]))
 # [['tea', 'eat'], ['tan', 'nat'], ['bat']]
 ```
 
+```typescript
+function groupByLetters(words: string[]): string[][] {
+  const groups = new Map<string, string[]>();
+  for (const w of words) {
+    const counts = new Array<number>(26).fill(0);
+    for (const ch of w) counts[ch.charCodeAt(0) - 97]++;
+    const key = counts.join(",");       // arrays compare by reference; strings by value
+    const list = groups.get(key) ?? [];
+    list.push(w);
+    groups.set(key, list);
+  }
+  return [...groups.values()];
+}
+```
+
 ## Pitfalls
 
 - **Calling `count()` in a loop.** `nums.count(x)` for every `x` is O(n²). Count everything once.
 - **Sorting the whole map when only the top k are needed.** Fine as a first answer; mention the heap or buckets when asked to improve.
-- **Using a list as the group key in Python.** Lists aren't hashable; convert to a tuple or a string.
+- **Using a list or array as a map key.** Python lists aren't hashable (convert to a `tuple`), and a TypeScript `Map` compares arrays by reference (join into a string).
 - **Forgetting ties.** If two values share a count at the cut-off, check whether the problem guarantees a unique answer or accepts any.
 - **Counting with a plain object in TypeScript.** Integer-like keys come back in numeric order, not insertion order, and inherited keys can get in the way. Use `Map`.
 
