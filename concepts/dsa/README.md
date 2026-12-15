@@ -10,7 +10,7 @@ Data structures and algorithms for coding interviews: the core data structures, 
 
 The order follows the [NeetCode roadmap](https://neetcode.io/roadmap), with a Foundations section added before it. Read the sections in order the first time; later, jump to any page. Each section's overview ends with its NeetCode 150 problems: solve the core ones before moving on, in Python or TypeScript.
 
-**Progress:** 0 approved · 45 draft · 0 needs-rewrite · 0 not-started (45 pages)
+**Progress:** 1 approved · 44 draft · 0 needs-rewrite · 0 not-started (45 pages)
 
 **Problems:** 0/150 solved (core 0/78)
 
@@ -58,7 +58,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 |---|---|---|---|
 | [Arrays and strings](02-arrays-and-hashing/arrays-and-strings.md) | Data structure | Static and dynamic arrays, amortised append, string immutability, encoding strings | 📝 draft |
 | [Hash maps and sets](02-arrays-and-hashing/hash-maps-and-sets.md) | Data structure | Hashing, collisions, load factor, average vs worst case | 📝 draft |
-| [Frequency counting and bucket sort](02-arrays-and-hashing/frequency-counting-and-bucket-sort.md) | Pattern | Counting characters, grouping by a key, bucket sort for top k | 📝 draft |
+| [Frequency counting and bucket sort](02-arrays-and-hashing/frequency-counting-and-bucket-sort.md) | Pattern | Counting characters, grouping by a key, bucket sort for top k | ✅ approved |
 | [Prefix sums and products](02-arrays-and-hashing/prefix-sums-and-products.md) | Pattern | Prefix sums, prefix and suffix products, range queries | 📝 draft |
 
 ### 03 Two Pointers

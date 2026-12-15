@@ -4,8 +4,8 @@ track: dsa
 section: 02-arrays-and-hashing
 group: Pattern
 roadmap: https://neetcode.io/roadmap
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-15
 ---
 
 # Frequency counting and bucket sort
