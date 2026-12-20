@@ -124,6 +124,7 @@ SELECT * FROM customers WHERE id IN (7, 12, 31, ...);
 - [Database indexes](../16-scaling-databases/database-indexes.md): indexing foreign keys and reading query plans once the N+1 round trips are removed.
 - [Database design patterns: SQL and NoSQL](../17-nosql-databases/database-design-patterns.md): the same problem in document stores when related data is joined in application code.
 - [Observability: instrumentation, monitoring and telemetry](../18-building-for-scale/observability.md): spotting N+1 queries in production as repeated database spans in a distributed trace.
+- [APIs, caching and scaling traps](../19-interview-questions/apis-caching-and-scaling-traps.md): senior interview questions on query amplification, indexes and connection pools.
 
 ## References
 

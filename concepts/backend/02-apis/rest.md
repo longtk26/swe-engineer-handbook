@@ -294,6 +294,8 @@ func (r *DatasetRouter) Register(engine *gin.Engine) {
 - JWT (section 03, not written yet): the self-contained token format often carried in `Authorization: Bearer`.
 - [Caching basics](../04-caching/caching-basics.md): caching patterns, invalidation trade-offs, TTLs and stampede mitigation behind read endpoints.
 - HTTP caching (section 04, not written yet): `Cache-Control`, `ETag` and `304` in depth.
+- [Fresher basics mid-level engineers forget](../19-interview-questions/fresher-basics-mid-engineers-forget.md): interview warm-ups on `PUT` vs `PATCH`, idempotency and status codes (`401`/`403`, `409`/`422`).
+- [APIs, caching and scaling traps](../19-interview-questions/apis-caching-and-scaling-traps.md): senior interview scenarios on `Idempotency-Key` storage, retries and payload mismatches.
 
 ## References
 

@@ -238,6 +238,8 @@ The counter update alone isn't idempotent; the `processed_events` insert in the 
 - [Search autocomplete](../../system-design/03-case-studies/search-autocomplete.md): carrying search logs to a streaming job for trending queries.
 - [Web crawler](../../system-design/03-case-studies/web-crawler.md): queues between the crawler's stages.
 - [Video streaming platform](../../system-design/03-case-studies/video-streaming.md): queues between the steps of a transcoding pipeline.
+- [Concurrency, transactions and data consistency](../19-interview-questions/concurrency-and-data-consistency.md): senior interview scenarios on transactional outboxes, sagas and idempotent consumers.
+- [Networking, OS and production reliability](../19-interview-questions/networking-os-and-production-reliability.md): senior interview questions on Kafka consumer OOMs, backpressure and DLQs.
 
 ## References
 

@@ -118,6 +118,7 @@ Other tools worth knowing:
 - [Domain names and DNS](domain-names-and-dns.md): how a name becomes an IP address.
 - [Hosting](hosting.md): where the servers you're talking to live.
 - [How browsers work](how-browsers-work.md): what the browser does with the data once it arrives.
+- [Fresher basics mid-level engineers forget](../../backend/19-interview-questions/fresher-basics-mid-engineers-forget.md): interview warm-ups on TCP flow control vs congestion control and `TIME_WAIT`.
 
 ## References
 

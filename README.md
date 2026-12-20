@@ -11,7 +11,7 @@ Each role track follows the structure of a [roadmap.sh](https://roadmap.sh) road
 | [Basics](concepts/basics/) | Shared topics of the Frontend, Backend and DevOps roadmaps | In progress: section 01 approved |
 | [AI Engineer](concepts/ai/) | [roadmap.sh/ai-engineer](https://roadmap.sh/ai-engineer) | In progress: section 01 approved; section 14 started |
 | [Frontend](concepts/frontend/) | [roadmap.sh/frontend](https://roadmap.sh/frontend) | Indexed; no section written yet |
-| [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: section 01 approved; sections 02, 03, 04, 06, 09, 12, 16, 17 and 18 started |
+| [Backend](concepts/backend/) | [roadmap.sh/backend](https://roadmap.sh/backend) | In progress: section 01 approved; sections 02, 03, 04, 06, 09, 12, 13, 16, 17, 18 and 19 started |
 | [DevOps](concepts/devops/) | [roadmap.sh/devops](https://roadmap.sh/devops) | In progress: section 15 approved |
 | [DSA](concepts/dsa/) | [neetcode.io/roadmap](https://neetcode.io/roadmap) | Drafted, to review: all 19 sections (45 pages); all 150 problems ready to run with `make dsa`; coding, system design and explain-drill modes in `make interview` |
 | [System Design](concepts/system-design/) | *System Design Interview*, vol. 1 (Alex Xu) | In progress: sections 01–03 drafted (all 15 pages) |

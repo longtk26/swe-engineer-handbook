@@ -321,6 +321,7 @@ Suppose an alert fires: *p99 latency on `POST /api/v1/orders` jumped from 150 ms
 - [Cost and latency monitoring](../../ai/13-llm-observability/cost-and-latency-monitoring.md): extending OTel metrics, traces and cardinality discipline to LLM streaming latency (TTFT, TPOT, ITL), token buckets, prompt caching and GPU saturation.
 - Tracing and logging and Production monitoring (AI track, section 13, not written yet): prompt/tool traces and ongoing quality monitoring in AI-powered services.
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): logs and metrics once there are many servers.
+- [Networking, OS and production reliability](../19-interview-questions/networking-os-and-production-reliability.md): debugging `TIME_WAIT`, FD exhaustion, `SIGTERM` `502` waves and Kafka consumer lag in interviews.
 
 ## References
 

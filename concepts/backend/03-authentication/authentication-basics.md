@@ -341,6 +341,7 @@ Notice the failure mode: if the revocation store times out on a security-critica
 - Hashing passwords (section 06, not written yet): how Argon2id, scrypt and bcrypt work inside, salts and tuning parameters.
 - HTTPS and TLS (section 06, not written yet): transport encryption that passwords, cookies and bearer tokens all depend on.
 - Server-side caching: Redis and Memcached (section 04, not written yet): storing sessions, TTLs and revocation lists in Redis.
+- [Fresher basics mid-level engineers forget](../19-interview-questions/fresher-basics-mid-engineers-forget.md): interview traps mixing up hashing, encryption, encoding and password salting.
 
 ## References
 

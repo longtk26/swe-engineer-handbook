@@ -114,6 +114,7 @@ Most of the time you don't choose a version in code. You turn HTTP/2 and HTTP/3 
 - [How the internet works](how-the-internet-works.md): TCP, UDP and the layers below HTTP.
 - [Hosting](hosting.md): CDNs and hosts are where HTTP/2 and HTTP/3 are usually turned on.
 - gRPC, REST and GraphQL compared (not written yet): choosing an API style.
+- [Networking, OS and production reliability](../../backend/19-interview-questions/networking-os-and-production-reliability.md): senior interview traps on HTTP/2 TCP head-of-line blocking and why HTTP/3 uses QUIC.
 
 ## References
 

@@ -350,6 +350,7 @@ A circuit breaker you cannot see is a silent outage waiting to happen:
 - [Monoliths, SOA and microservices](../13-architectural-patterns/monoliths-soa-and-microservices.md): why network calls between services turn local slowdowns into cascading failures.
 - Database failure modes (section 09, not written yet): handling database timeouts, connection pool exhaustion and failover.
 - [Rate limiter](../../system-design/02-building-blocks/rate-limiter.md): failing fast when the limiter's counter store is slow.
+- [Networking, OS and production reliability](../19-interview-questions/networking-os-and-production-reliability.md): senior interview questions on cascading failures, wrapper ordering and graceful shutdown.
 
 ## References
 

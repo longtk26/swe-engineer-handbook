@@ -361,6 +361,7 @@ Include a **schema version**, **tenant/scope**, **entity**, and **ID** in every 
 - [Video streaming platform](../../system-design/03-case-studies/video-streaming.md): caching metadata read on every watch, and CDN caching of segments.
 - [File storage and sync](../../system-design/03-case-studies/file-storage-sync.md): invalidating cached metadata after a commit.
 - [Combining a hash map and a linked list](../../dsa/07-linked-list/combining-a-hash-map-and-a-linked-list.md): how an LRU cache gets O(1) lookups and evictions.
+- [APIs, caching and scaling traps](../19-interview-questions/apis-caching-and-scaling-traps.md): senior interview questions on cache-aside stale races, `singleflight` and stampedes.
 
 ## References
 

@@ -150,6 +150,7 @@ In DevTools, the **Network** tab shows every request with its method, status, si
 - [REST](../../backend/02-apis/rest.md): designing APIs on top of HTTP methods and status codes.
 - HTTP caching, HTTPS and TLS (not written yet): caching headers and the encryption layer in depth.
 - [URL shortener](../../system-design/03-case-studies/url-shortener.md): choosing between 301 and 302 redirects.
+- [Fresher basics mid-level engineers forget](../../backend/19-interview-questions/fresher-basics-mid-engineers-forget.md): interview warm-ups on `PUT` vs `PATCH`, idempotency and status codes.
 
 ## References
 

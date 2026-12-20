@@ -256,6 +256,7 @@ When asked "monolith or microservices?" in a system design interview, walk throu
 - Service mesh (this section, not written yet): moving mTLS, retries, traffic routing and observability into sidecar proxies.
 - Serverless and Twelve-factor apps (this section, not written yet): alternative deployment models and operational habits for independent services.
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): splitting a growing web tier into services.
+- [Concurrency, transactions and data consistency](../19-interview-questions/concurrency-and-data-consistency.md): senior interview scenarios on sagas, compensating transactions and outboxes across services.
 
 ## References
 

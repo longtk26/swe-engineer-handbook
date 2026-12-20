@@ -40,4 +40,5 @@ Suggested reading order: building for scale → observability → graceful degra
 
 ## After this section
 
+- [19 Interview Questions](../19-interview-questions/): above-mid-level backend interview traps plus fresher fundamentals mid-level engineers forget.
 - DevOps 16 Observability (not written yet): comparing Prometheus, Jaeger, OpenTelemetry, Datadog and other observability tools in production.

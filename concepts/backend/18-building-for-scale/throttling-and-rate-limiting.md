@@ -303,6 +303,7 @@ Without `nodelay`, NGINX queues burst requests and releases them at a strict `10
 - Web servers compared (section 05, not written yet): enforcing edge rate limits in NGINX, Caddy and other reverse proxies.
 - [Rate limiter](../../system-design/02-building-blocks/rate-limiter.md): the whole system around these algorithms, as a design interview answer.
 - [Cost and latency monitoring](../../ai/13-llm-observability/cost-and-latency-monitoring.md): applying token buckets, concurrency limits and jittered backoff to LLM provider RPM/TPM quotas and per-tenant spend caps.
+- [Networking, OS and production reliability](../19-interview-questions/networking-os-and-production-reliability.md): senior interview scenarios on overload protection, retry budgets and backpressure.
 
 ## References
 

@@ -243,6 +243,7 @@ Every query inside `fn` must use `txCtx`, the context that carries the transacti
 - Database failure modes (this section, not written yet): what happens to transactions when a database or replica fails.
 - The CAP theorem (section 16, not written yet): a different meaning of "consistency".
 - [File storage and sync](../../system-design/03-case-studies/file-storage-sync.md): writing a file version and its change-log entry in one transaction.
+- [Concurrency, transactions and data consistency](../19-interview-questions/concurrency-and-data-consistency.md): senior interview scenarios on lost updates, write skew, `SKIP LOCKED` and outboxes.
 
 ## References
 

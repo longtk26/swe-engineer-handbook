@@ -1,0 +1,22 @@
+flowchart LR
+  L["Lock service<br/>Issues tokens 33, 34"]:::data
+  C1["Client 1<br/>Gets token 33"]:::step
+  GC["GC pause 35s<br/>Lease expires"]:::bad
+  C2["Client 2<br/>Gets token 34"]:::step
+  S1["Storage writes<br/>last_token = 34"]:::result
+  S2["Storage rejects<br/>stale token 33"]:::decision
+
+  L --> C1 --> GC --> S2
+  L --> C2 --> S1 --> S2
+
+  classDef data fill:#F3EEFF,stroke:#B9A6F0,color:#1F2937
+  classDef step fill:#EEF4FF,stroke:#9DB8F2,color:#1F2937
+  classDef bad fill:#FDECEC,stroke:#E58C8C,color:#1F2937
+  classDef result fill:#E7F6EC,stroke:#8BCB9F,color:#1F2937
+  classDef decision fill:#FFF6E0,stroke:#E8C36A,color:#1F2937
+
+  %% step: L,C1 | Client 1 acquires a 30s lease with fencing token 33
+  %% step: GC | Client 1 pauses 35s in GC and its lease expires
+  %% step: L,C2 | Lock service grants Client 2 a new lease with token 34
+  %% step: S1 | Client 2 writes to storage, which saves last_token = 34
+  %% step: S2 | Client 1 wakes and sends token 33; storage rejects 33 < 34

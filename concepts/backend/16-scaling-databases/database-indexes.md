@@ -273,6 +273,7 @@ Before dropping any row with `idx_scan = 0`: confirm stats weren't reset recentl
 - Sharding (this section, not written yet): splitting writes and storage horizontally across servers once one primary hits its limit.
 - Search engines: Elasticsearch and Solr (section 14, not written yet): inverted indexes built specifically for full-text search at scale.
 - [Unique ID generator](../../system-design/02-building-blocks/unique-id-generator.md): choosing primary keys that insert well at scale.
+- [APIs, caching and scaling traps](../19-interview-questions/apis-caching-and-scaling-traps.md): senior interview traps on composite leftmost prefixes and index write amplification.
 
 ## References
 

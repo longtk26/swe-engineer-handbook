@@ -267,6 +267,8 @@ PostgreSQL resolves the conflict using `max_standby_streaming_delay` (default `3
 - [Scaling from one server to millions of users](../../system-design/01-foundations/scaling-from-one-server-to-millions-of-users.md): replicas as one step on the path from one server to many.
 - [Key-value store](../../system-design/02-building-blocks/key-value-store.md): leaderless replication with quorums, hinted handoff and Merkle trees in a full design.
 - [File storage and sync](../../system-design/03-case-studies/file-storage-sync.md): promoting a replica when the metadata primary fails.
+- [Concurrency, transactions and data consistency](../19-interview-questions/concurrency-and-data-consistency.md): async failover breaking Redis locks and PACELC consistency trade-offs.
+- [APIs, caching and scaling traps](../19-interview-questions/apis-caching-and-scaling-traps.md): offloading heavy reporting queries onto read replicas.
 
 ## References
 
