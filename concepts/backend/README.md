@@ -10,7 +10,7 @@ How to build the server side of applications: databases, APIs, authentication, c
 
 The order follows the [Backend roadmap](https://roadmap.sh/backend). Read the sections in order the first time; later, jump to any page. Start with the [Basics](../basics/): how the internet works, which every role needs, is explained there and not repeated here.
 
-**Progress:** 8 approved · 13 draft · 0 needs-rewrite · 33 not-started (54 pages)
+**Progress:** 9 approved · 12 draft · 0 needs-rewrite · 33 not-started (54 pages)
 
 Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approved · ↪ covered on a page in another section or track. The **Covers** column lists the roadmap topics a page includes when it combines several of them.
 
@@ -176,7 +176,7 @@ Status legend: ⬜ not-started · 📝 draft · 🔁 needs-rewrite · ✅ approv
 
 | Concept | Group | Covers | Status |
 |---|---|---|---|
-| [Fresher basics mid-level engineers forget](19-interview-questions/fresher-basics-mid-engineers-forget.md) | Fundamentals | SQL execution order, NULLs, HTTP PUT/PATCH, TCP flow vs congestion, processes vs threads, hashing vs encryption | 📝 draft |
+| [Fresher basics mid-level engineers forget](19-interview-questions/fresher-basics-mid-engineers-forget.md) | Fundamentals | SQL execution order, NULLs, HTTP PUT/PATCH, TCP flow vs congestion, processes vs threads, hashing vs encryption | ✅ approved |
 | [Concurrency, transactions and data consistency](19-interview-questions/concurrency-and-data-consistency.md) | Above Mid-Level | Lost updates, SKIP LOCKED, fencing tokens, transactional outbox, sagas, write skew | 📝 draft |
 | [APIs, caching and scaling traps](19-interview-questions/apis-caching-and-scaling-traps.md) | Above Mid-Level | Idempotency keys, cache-aside races, stampedes, B-tree write cost, PgBouncer, hot shards | 📝 draft |
 | [Networking, OS and production reliability](19-interview-questions/networking-os-and-production-reliability.md) | Above Mid-Level | TIME_WAIT, file descriptors, HTTP/2 HoL, stale DNS, Kubernetes SIGTERM, backpressure | 📝 draft |

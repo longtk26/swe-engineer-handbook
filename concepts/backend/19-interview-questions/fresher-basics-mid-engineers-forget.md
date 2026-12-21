@@ -4,8 +4,8 @@ track: backend
 section: 19-interview-questions
 group: Fundamentals
 roadmap: https://roadmap.sh/backend
-status: draft
-last_reviewed:
+status: approved
+last_reviewed: 2026-12-21
 ---
 
 # Fresher basics mid-level engineers forget
