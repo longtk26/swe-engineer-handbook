@@ -13,7 +13,7 @@ STATIC = APP_DIR / "static"
 # The CLIs keep their conversations per working directory, so every interview turn runs from this
 # one folder, outside the repository (so the handbook's CLAUDE.md doesn't load into the interviewer).
 # claude always runs this model (fast enough for live turns, strong enough to plan and draft).
-CLAUDE_MODEL = "claude-sonnet-5-5"
+CLAUDE_MODEL = "claude-sonnet-5-6"
 CLI_HOME = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "handbook-interview"
 
 

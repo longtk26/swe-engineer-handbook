@@ -221,7 +221,7 @@ async function newView() {
     n: h("input", { type: "number", value: 8, min: 3, max: 20 }),
     fu: h("select", {}, [0, 1, 2, 3].map((n) => h("option", { value: n, selected: n === 2 }, `${n} follow-ups per question`))),
     brain: h("select", {}, status.brains.map((b) => h("option", { value: b, selected: b === status.default_brain }, b === "claude" ? "Claude Code (claude)" : "agy"))),
-    model: h("input", { type: "text", placeholder: "agy default (claude: Sonnet 5.5)" }),
+    model: h("input", { type: "text", placeholder: "agy default (claude: Sonnet 5.6)" }),
     voice: h("select", {}, voices.map((v) => h("option", { value: v, selected: v === (localStorage.voice || status.voice) }, v))),
   };
   const checks = [];

@@ -31,7 +31,7 @@ Each interview is saved in `interviews/<yyyy-mm-dd>-<company or role>/`: `inputs
 
 | Part | Choice | Why |
 |---|---|---|
-| Interviewer | `claude -p` (pinned to Claude Sonnet 5.5) or `agy -p` (its default model, or one you pick), headless, conversation kept with `--resume` / `-r`. Both get the prompt on stdin (agy as one `stream-json` message), so a long job plan fits. Outside drafting, agy may not run shell commands: when importing a posting it researches with its web search only | Uses your existing CLI login: no API key, no extra cost. Sonnet answers a turn in ~4 s |
+| Interviewer | `claude -p` (pinned to Claude Sonnet 5.6) or `agy -p` (its default model, or one you pick), headless, conversation kept with `--resume` / `-r`. Both get the prompt on stdin (agy as one `stream-json` message), so a long job plan fits. Outside drafting, agy may not run shell commands: when importing a posting it researches with its web search only | Uses your existing CLI login: no API key, no extra cost. Sonnet answers a turn in ~4 s |
 | Text to speech | [Kokoro-82M](https://github.com/hexgrad/kokoro) as ONNX ([kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx)), int8 | Apache 2.0, natural voice, ~3× faster than real time on a laptop CPU |
 | Speech to text | Chrome's [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition) (`SpeechRecognition`, audio goes to Google's recogniser) | Hears accented English far better than the local Parakeet model it replaced, with no model to download or keep in RAM. Needs Chrome and the internet |
 | Page and mic | A plain web page in the browser | The browser handles the microphone, so WSL2 needs no audio setup |

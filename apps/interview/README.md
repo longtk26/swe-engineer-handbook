@@ -53,7 +53,7 @@ Or run it in Docker with the website: `make run` (after `make interview-setup` o
 | `INTERVIEW_HOST`, `INTERVIEW_PORT` | `127.0.0.1`, `8765` | Where the page is served |
 | `REVIEW_AGENT_HOST`, `REVIEW_AGENT_PORT` | `127.0.0.1`, `8767` | Where the comment agent listens (it doesn't need `INTERVIEW_ENABLED`) |
 | `INTERVIEW_BRAIN` | `claude` | Default interviewer: `claude` or `agy` (switchable per interview) |
-| `CLAUDE_MODEL` | `claude-sonnet-5-5` | claude always uses this model, for every step |
+| `CLAUDE_MODEL` | `claude-sonnet-5-6` | claude always uses this model, for every step |
 | `AGY_MODEL` | empty | Empty uses agy's own default (`~/.gemini/antigravity-cli/settings.json`); the setup page can override it per interview |
 | `TTS_VOICE`, `TTS_SPEED` | `af_heart`, `1.0` | Any Kokoro English voice: `af_*`, `am_*` (American), `bf_*`, `bm_*` (British) |
 
