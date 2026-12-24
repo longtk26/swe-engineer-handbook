@@ -127,10 +127,11 @@ review-agent: ## The comment agent in the foreground on :8767: lets the review b
 	@test -d $(INTERVIEW_DIR)/.venv || (echo "run make interview-setup first" && exit 1)
 	cd $(INTERVIEW_DIR) && REVIEW_AGENT_PORT=$(REVIEW_AGENT_PORT) HANDBOOK_API_URL=$(API_URL) .venv/bin/python -m interview.review_server
 
+# exec makes the background shell become the agent, so the saved PID is the agent's own.
 review-agent-bg:
 	@if curl -fsS -o /dev/null http://127.0.0.1:$(REVIEW_AGENT_PORT)/health 2>/dev/null; then :; \
 	elif [ ! -d $(INTERVIEW_DIR)/.venv ]; then echo "note: run make interview-setup once so claude and agy can answer review comments"; \
-	else (cd $(INTERVIEW_DIR) && REVIEW_AGENT_PORT=$(REVIEW_AGENT_PORT) HANDBOOK_API_URL=$(API_URL) \
+	else (cd $(INTERVIEW_DIR) && exec env REVIEW_AGENT_PORT=$(REVIEW_AGENT_PORT) HANDBOOK_API_URL=$(API_URL) \
 		nohup .venv/bin/python -m interview.review_server > ../../.review-agent.log 2>&1 & echo $$! > $(REVIEW_AGENT_PID)) \
 		&& echo "  Comment agent: http://127.0.0.1:$(REVIEW_AGENT_PORT) (log in .review-agent.log)"; fi
 
