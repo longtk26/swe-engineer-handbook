@@ -82,6 +82,13 @@ Use the `drawio` skill (`.agents/skills/drawio/SKILL.md`). draw.io desktop is in
 - **Edit later:** open the `.drawio.svg` in draw.io and save. Don't hand-edit the SVG.
 - Details: [docs/features/F04-diagrams.md](docs/features/F04-diagrams.md).
 
+## Checking your work
+
+- For app code, run the tests for what you changed, once, then `make check` and `make test` once at the end. A change to Markdown pages only needs neither.
+- Don't benchmark, compare old and new, or re-run passing tests unless the owner asks.
+- Do what was asked. The follow-up edits these rules call for (Related links, progress tables, feature docs) are part of the task. List any other work worth doing at the end and leave it alone.
+- For a bug that's hard to reproduce, or a risky change such as a database migration, check as much as you need to.
+
 ## Feature docs
 
 `docs/features/` describes how the handbook itself works, in plain language. When you add or change how the handbook works (structure, template, workflow, tooling), update the feature page and the table of contents in `docs/features/README.md`, including the Related column on both sides. New features use `templates/feature.md` and the next free ID (`F06`, `F07`, …).
